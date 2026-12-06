@@ -1295,12 +1295,47 @@ export default function QuizClient({
           </div>
 
           {/* MCQ Options */}
-          {!isSubjective && (
+          {!isSubjective && (() => {
+            const currentVal = stagedMcq[current] ?? savedMcq[current];
+            const hasSelected = currentVal !== undefined;
+            const correctKey = (q.correct || '').toLowerCase();
+            const isUserRight = hasSelected && currentVal.toLowerCase() === correctKey;
+            return (
             <div className="bg-white divide-y divide-gray-200 flex-1">
               {optionKeys.map((key, optIdx) => {
-                const currentVal = stagedMcq[current] ?? savedMcq[current];
-                const isSelected = currentVal === key;
+                const isSelected = currentVal?.toLowerCase() === key.toLowerCase();
+                const isCorrectOption = key.toLowerCase() === correctKey;
                 const letter = String.fromCharCode(65 + optIdx);
+
+                let rowClasses = 'hover:bg-purple-50 border-l-4 border-transparent';
+                let circleClasses = 'border-gray-400 bg-white';
+                let badge = null;
+
+                if (hasSelected) {
+                  if (isCorrectOption) {
+                    rowClasses = 'bg-emerald-50 border-l-4 border-emerald-500';
+                    circleClasses = 'border-emerald-600 bg-emerald-600';
+                    badge = (
+                      <span className="text-xs font-bold text-emerald-700 flex items-center gap-1 shrink-0 ml-2">
+                        <Check className="w-3.5 h-3.5" />
+                        <span>Correct</span>
+                      </span>
+                    );
+                  } else if (isSelected) {
+                    rowClasses = 'bg-red-50 border-l-4 border-red-500';
+                    circleClasses = 'border-red-600 bg-red-600';
+                    badge = (
+                      <span className="text-xs font-bold text-red-700 flex items-center gap-1 shrink-0 ml-2">
+                        <X className="w-3.5 h-3.5" />
+                        <span>Wrong</span>
+                      </span>
+                    );
+                  }
+                } else if (isSelected) {
+                  rowClasses = 'bg-purple-50 border-l-4 border-purple-500';
+                  circleClasses = 'border-purple-600 bg-purple-600';
+                }
+
                 return (
                   <label
                     key={key}
@@ -1308,22 +1343,43 @@ export default function QuizClient({
                       setStagedMcq((prev) => ({ ...prev, [current]: key }));
                       setSaveWarning(null);
                     }}
-                    className={`flex items-center gap-3 px-4 py-3 cursor-pointer transition-colors ${
-                      isSelected ? 'bg-purple-50' : 'hover:bg-purple-50'
-                    }`}
+                    className={`flex items-center gap-3 px-4 py-3 cursor-pointer transition-colors ${rowClasses}`}
                   >
-                    <div className={`mt-0.5 w-4 h-4 rounded-full border-2 flex-shrink-0 flex items-center justify-center ${
-                      isSelected ? 'border-purple-600 bg-purple-600' : 'border-gray-400 bg-white'
-                    }`}>
-                      {isSelected && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
+                    <div className={`mt-0.5 w-4 h-4 rounded-full border-2 flex-shrink-0 flex items-center justify-center ${circleClasses}`}>
+                      {(isSelected || (hasSelected && isCorrectOption)) && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
                     </div>
                     <span className="text-gray-800 text-sm flex-1 min-h-[2.5rem] flex items-center">
                       <span className="font-semibold text-gray-500 mr-2">{letter}.</span>
                       <MathText text={parsedOptions[key]} />
                     </span>
+                    {badge}
                   </label>
                 );
               })}
+
+              {hasSelected && (
+                <div className={`p-3 border-t text-xs space-y-1 ${isUserRight ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-red-50 border-red-200 text-red-900'}`}>
+                  <div className="font-bold flex items-center gap-1.5">
+                    {isUserRight ? (
+                      <>
+                        <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                        <span>Correct! Option {correctKey.toUpperCase()} is the right answer.</span>
+                      </>
+                    ) : (
+                      <>
+                        <X className="w-4 h-4 text-red-600 shrink-0" />
+                        <span>Wrong! You selected {currentVal.toUpperCase()}. Correct answer is {correctKey.toUpperCase()}.</span>
+                      </>
+                    )}
+                  </div>
+                  {q.explanation && (
+                    <div className="text-slate-700 leading-relaxed pt-0.5">
+                      <strong>Explanation:</strong> <MathText text={q.explanation} />
+                    </div>
+                  )}
+                </div>
+              )}
+
               {saveWarning && (
                 <div className="p-3 bg-amber-50 border-t border-amber-200 text-amber-800 text-xs font-semibold flex items-center justify-between">
                   <span>{saveWarning}</span>
@@ -1334,7 +1390,8 @@ export default function QuizClient({
                 <div className="p-2 bg-emerald-50 border-t border-emerald-200 text-emerald-800 text-xs font-semibold">{saveNotification}</div>
               )}
             </div>
-          )}
+            );
+          })()}
 
           {/* Subjective Area */}
           {isSubjective && (

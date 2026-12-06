@@ -1129,11 +1129,49 @@ export default function ExamClient({
           </div>
 
           {/* ── MCQ Options ── */}
-          {section === 'mcq' && mcqQ && (
+          {section === 'mcq' && mcqQ && (() => {
+            const currentVal = stagedMcq[currentMcq] ?? savedMcq[currentMcq];
+            const hasSelected = currentVal !== undefined;
+            const correctKey = (mcqQ.correct || '').toLowerCase();
+            const isUserRight = hasSelected && currentVal.toLowerCase() === correctKey;
+            return (
             <div className="flex-1 divide-y divide-gray-200 bg-white">
               {Object.entries(mcqOpts).map(([key, val]) => {
-                const currentVal = stagedMcq[currentMcq] ?? savedMcq[currentMcq];
-                const isSelected = currentVal === key;
+                const isSelected = currentVal?.toLowerCase() === key.toLowerCase();
+                const isCorrectOption = key.toLowerCase() === correctKey;
+
+                let rowClasses = 'hover:bg-purple-50 border-l-4 border-transparent';
+                let circleClasses = 'border-gray-400 bg-white';
+                let dotColor = 'bg-purple-600';
+                let badge = null;
+
+                if (hasSelected) {
+                  if (isCorrectOption) {
+                    rowClasses = 'bg-emerald-50 border-l-4 border-emerald-500';
+                    circleClasses = 'border-emerald-600 bg-emerald-600';
+                    dotColor = 'bg-white';
+                    badge = (
+                      <span className="text-xs font-bold text-emerald-700 flex items-center gap-1 shrink-0 self-center">
+                        <Check className="w-3.5 h-3.5" />
+                        <span>Correct</span>
+                      </span>
+                    );
+                  } else if (isSelected) {
+                    rowClasses = 'bg-red-50 border-l-4 border-red-500';
+                    circleClasses = 'border-red-600 bg-red-600';
+                    dotColor = 'bg-white';
+                    badge = (
+                      <span className="text-xs font-bold text-red-700 flex items-center gap-1 shrink-0 self-center">
+                        <X className="w-3.5 h-3.5" />
+                        <span>Wrong</span>
+                      </span>
+                    );
+                  }
+                } else if (isSelected) {
+                  rowClasses = 'bg-yellow-50 border-l-4 border-yellow-400';
+                  circleClasses = 'border-purple-600';
+                }
+
                 return (
                   <label
                     key={key}
@@ -1141,19 +1179,43 @@ export default function ExamClient({
                       setStagedMcq(a => ({ ...a, [currentMcq]: key }));
                       setSaveWarning(null);
                     }}
-                    className={`flex items-start gap-3 px-4 cursor-pointer transition-colors group ${isSelected ? 'bg-yellow-50 border-l-4 border-yellow-400' : 'hover:bg-purple-50 border-l-4 border-transparent'}`}
+                    className={`flex items-start gap-3 px-4 cursor-pointer transition-colors group ${rowClasses}`}
                   >
                     {/* Radio */}
-                    <div className={`mt-3.5 w-4 h-4 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition-all ${isSelected ? 'border-purple-600' : 'border-gray-400 bg-white'}`}>
-                      {isSelected && <div className="w-2 h-2 rounded-full bg-purple-600" />}
+                    <div className={`mt-3.5 w-4 h-4 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition-all ${circleClasses}`}>
+                      {(isSelected || (hasSelected && isCorrectOption)) && <div className={`w-2 h-2 rounded-full ${dotColor}`} />}
                     </div>
                     {/* Option text in box */}
-                    <div className={`flex-1 text-sm text-gray-800 py-2 min-h-[52px] flex items-center border-b border-gray-100 ${isSelected ? 'text-gray-900 font-medium' : ''}`}>
+                    <div className={`flex-1 text-sm text-gray-800 py-2 min-h-[52px] flex items-center border-b border-gray-100 ${(isSelected || (hasSelected && isCorrectOption)) ? 'text-gray-900 font-medium' : ''}`}>
                       <MathText text={val} />
                     </div>
+                    {badge}
                   </label>
                 );
               })}
+
+              {hasSelected && (
+                <div className={`p-3 border-t text-xs space-y-1 ${isUserRight ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-red-50 border-red-200 text-red-900'}`}>
+                  <div className="font-bold flex items-center gap-1.5">
+                    {isUserRight ? (
+                      <>
+                        <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                        <span>Correct! Option {correctKey.toUpperCase()} is the right answer.</span>
+                      </>
+                    ) : (
+                      <>
+                        <X className="w-4 h-4 text-red-600 shrink-0" />
+                        <span>Wrong! You selected {currentVal.toUpperCase()}. Correct answer is {correctKey.toUpperCase()}.</span>
+                      </>
+                    )}
+                  </div>
+                  {mcqQ.explanation && (
+                    <div className="text-slate-700 leading-relaxed pt-0.5">
+                      <strong>Explanation:</strong> <MathText text={mcqQ.explanation} />
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* Status & Save Banner for MCQ */}
               {saveWarning && (
@@ -1178,7 +1240,8 @@ export default function ExamClient({
                 </div>
               )}
             </div>
-          )}
+            );
+          })()}
 
           {/* ── Subjective Answer Area ── */}
           {section !== 'mcq' && subjQ && (
