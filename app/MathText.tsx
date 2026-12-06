@@ -2,6 +2,7 @@
 
 import React, { useMemo } from 'react';
 import katex from 'katex';
+import MermaidDiagram from './MermaidDiagram';
 
 interface MathTextProps {
   text: string;
@@ -289,13 +290,40 @@ export function renderMathToHtml(rawText: string): string {
   return result.join('');
 }
 
+const MERMAID_BLOCK_REGEX = /(```mermaid\s*[\r\n]+[\s\S]*?```)/g;
+
 export default function MathText({ text, className = '', as }: MathTextProps) {
-  const html = useMemo(() => renderMathToHtml(text), [text]);
+  const hasMermaid = typeof text === 'string' && /```mermaid\s*[\r\n]+[\s\S]*?```/.test(text);
+
+  const html = useMemo(() => (hasMermaid ? '' : renderMathToHtml(text)), [text, hasMermaid]);
 
   const hasBlock = useMemo(
     () => HAS_BLOCK_HTML_REGEX.test(text || '') || (typeof text === 'string' && text.includes('\n')),
     [text]
   );
+
+  if (hasMermaid) {
+    const segments = text.split(MERMAID_BLOCK_REGEX);
+    return (
+      <div className={`math-content space-y-2 ${className}`.trim()}>
+        {segments.map((seg, idx) => {
+          const m = seg.match(/^```mermaid\s*[\r\n]+([\s\S]*?)```$/);
+          if (m) {
+            return <MermaidDiagram key={idx} chart={m[1]} />;
+          }
+          const trimmed = seg.trim();
+          if (!trimmed) return null;
+          return (
+            <div
+              key={idx}
+              dangerouslySetInnerHTML={{ __html: renderMathToHtml(trimmed) }}
+            />
+          );
+        })}
+      </div>
+    );
+  }
+
   const Tag = as || (hasBlock ? 'div' : 'span');
 
   return (
