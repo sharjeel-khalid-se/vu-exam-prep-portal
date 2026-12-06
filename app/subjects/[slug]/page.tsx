@@ -51,8 +51,8 @@ export default async function SubjectPage({ params }: { params: Promise<{ slug: 
   const isCs504 = subject.slug === 'cs504';
   const isMgt501 = subject.slug === 'mgt501';
 
-  const midtermSyllabus = isSta301 ? 'Lectures 1 to 21' : 'Lectures 1 to 22';
-  const finaltermSyllabus = isSta301 ? 'Lectures 22 to 45' : 'Lectures 23 to 45';
+  const midtermSyllabus = isSta301 ? 'Lectures 1 to 21' : isCs504 ? 'Lectures 1 to 18' : 'Lectures 1 to 22';
+  const finaltermSyllabus = isSta301 ? 'Lectures 22 to 45' : isCs504 ? 'Lectures 19 to 45' : 'Lectures 23 to 45';
   const totalQuestions = lectures.reduce((acc, l) => acc + (l.question_count || 0), 0);
 
   return (
@@ -212,15 +212,15 @@ export default async function SubjectPage({ params }: { params: Promise<{ slug: 
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div className="flex items-center gap-2 font-bold text-sm text-sky-950">
               <Info className="w-4 h-4 text-sky-600 shrink-0" />
-              <span>Official Course Information &amp; Grading Scheme (CS504 — Fall 2026)</span>
+              <span>Official Midterm Syllabus &amp; Assessment Scheme (CS504 — Fall 2026)</span>
             </div>
-            <span className="text-[11px] text-sky-700 font-medium">Team CS504 (cs504@vu.edu.pk)</span>
+            <span className="text-[11px] text-sky-700 font-medium">Instructor: Komal Khawer (cs504@vu.edu.pk)</span>
           </div>
           <p className="leading-relaxed">
-            <strong>Tentative Grading Scheme:</strong> Midterm Exams (20–30%) &nbsp;&bull;&nbsp; Final Term Exams (50–60%) &nbsp;&bull;&nbsp; Assignments (10–15%) &nbsp;&bull;&nbsp; GDB / Viva (5–10%) &nbsp;&bull;&nbsp; Quizzes (5%).
+            <strong>Midterm Pattern (Commencing Dec 07, 2026):</strong> Syllabus: <strong>Lectures 1 to 18</strong> &nbsp;&bull;&nbsp; Total Marks: 38 (60 Mins) &nbsp;&bull;&nbsp; Section A: 27 MCQs (Best 22 = 22m) &nbsp;&bull;&nbsp; Section B: 3 Short (3m, Attempt max 2) &amp; 3 Long (5m, Attempt max 2).
           </p>
           <p className="text-sky-800 leading-relaxed">
-            <strong>Mandatory 20% Passing Rule:</strong> Semester Work is calculated based on Assignments, Quizzes, GDB &amp; Midterm Exams. If a student fails to obtain a minimum 20% in Semester Work, they will <strong>NOT</strong> be allowed to appear in Final Term Exams.
+            <strong>Assessment Scheme (100%):</strong> Semester Work (40%: Quizzes/GDBs/Assignments/Projects 10–20% + Mid Semester Exam 20–30%) &nbsp;&bull;&nbsp; End Semester Examination (60%).
           </p>
         </div>
       )}

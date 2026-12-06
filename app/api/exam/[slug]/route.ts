@@ -38,6 +38,10 @@ const SUBJECT_EXAM_OVERRIDES: Record<string, {
     midterm: { minLecture: 1, maxLecture: 21, syllabus: 'Lectures 1 to 21' },
     finalterm: { minLecture: 22, maxLecture: 45, syllabus: 'Lectures 22 to 45' },
   },
+  cs504: {
+    midterm: { minLecture: 1, maxLecture: 18, syllabus: 'Lectures 1 to 18' },
+    finalterm: { minLecture: 19, maxLecture: 45, syllabus: 'Lectures 19 to 45' },
+  },
 };
 
 // Fisher-Yates array shuffle

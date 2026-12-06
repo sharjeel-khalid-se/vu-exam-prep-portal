@@ -358,7 +358,8 @@ export default function HomeSearch({ initialSubjects }: { initialSubjects: Subje
               const faculty = getFaculty(subject.code);
               const badge = getFacultyBadge(faculty);
               const isSta301 = subject.slug === 'sta301';
-              const midtermScope = isSta301 ? 'Lec 1 to 21' : 'Lec 1 to 22';
+              const isCs504 = subject.slug === 'cs504';
+              const midtermScope = isSta301 ? 'Lec 1 to 21' : isCs504 ? 'Lec 1 to 18' : 'Lec 1 to 22';
 
               return (
                 <div
