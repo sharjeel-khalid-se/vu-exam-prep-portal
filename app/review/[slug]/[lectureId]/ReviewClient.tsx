@@ -6,7 +6,7 @@ import {
   BookOpen, CheckCircle2, RotateCcw, ArrowLeft, ArrowRight,
   Lightbulb, Eye, HelpCircle, Layers, Sparkles, ChevronRight
 } from 'lucide-react';
-import MathText from '@/app/MathText';
+import MathText, { splitRomanUrdu } from '@/app/MathText';
 
 interface Question {
   id: number;
@@ -289,15 +289,32 @@ export default function ReviewClient({
         ) : (
           <div className="pt-4 border-t border-slate-100 space-y-4">
             {/* Verified Answer Card */}
-            <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 text-emerald-950 space-y-2 shadow-xs">
-              <div className="flex items-center gap-2 text-xs font-bold text-emerald-800 uppercase tracking-wider">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                <span>Verified Solution / Key</span>
-              </div>
-              <div className="text-sm font-semibold leading-relaxed text-emerald-900">
-                <MathText text={q?.correct || ''} />
-              </div>
-            </div>
+            {(() => {
+              const { english, romanUrdu } = splitRomanUrdu(q?.correct || '');
+              return (
+                <>
+                  <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 text-emerald-950 space-y-2 shadow-xs">
+                    <div className="flex items-center gap-2 text-xs font-bold text-emerald-800 uppercase tracking-wider">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                      <span>Verified Solution / Key</span>
+                    </div>
+                    <div className="text-sm font-semibold leading-relaxed text-emerald-900">
+                      <MathText text={english} />
+                    </div>
+                  </div>
+                  {romanUrdu && (
+                    <div className="rounded-2xl border border-violet-200 bg-violet-50/70 p-5 text-violet-950 space-y-2 shadow-xs">
+                      <div className="text-xs font-bold text-violet-800 uppercase tracking-wider">
+                        Roman Urdu
+                      </div>
+                      <div className="text-sm leading-relaxed text-violet-950">
+                        <MathText text={romanUrdu} />
+                      </div>
+                    </div>
+                  )}
+                </>
+              );
+            })()}
 
             {/* In-Depth Explanation */}
             {q?.explanation && (

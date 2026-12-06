@@ -9,7 +9,7 @@ import {
   AlertTriangle, CheckCircle2, Undo, Redo, Clock,
   Layers, ChevronLeft, ChevronRight,
 } from 'lucide-react';
-import MathText from '@/app/MathText';
+import MathText, { splitRomanUrdu } from '@/app/MathText';
 
 /* ─── Types ──────────────────────────────────────────────── */
 interface MCQ {
@@ -915,13 +915,28 @@ export default function ExamClient({
                         </div>
 
                         {/* Verified Model Answer */}
-                        <div className="p-4 rounded-xl border border-emerald-800/40 bg-emerald-950/30 text-emerald-200 text-sm leading-relaxed">
-                          <div className="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1.5 flex items-center gap-1">
-                            <BookOpen className="w-3.5 h-3.5" />
-                            <span>Official Model Answer:</span>
-                          </div>
-                          <div><MathText text={item.modelAnswer} /></div>
-                        </div>
+                        {(() => {
+                          const { english, romanUrdu } = splitRomanUrdu(item.modelAnswer);
+                          return (
+                            <>
+                              <div className="p-4 rounded-xl border border-emerald-800/40 bg-emerald-950/30 text-emerald-200 text-sm leading-relaxed">
+                                <div className="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1.5 flex items-center gap-1">
+                                  <BookOpen className="w-3.5 h-3.5" />
+                                  <span>Official Model Answer:</span>
+                                </div>
+                                <div><MathText text={english} /></div>
+                              </div>
+                              {romanUrdu && (
+                                <div className="p-4 rounded-xl border border-violet-800/40 bg-violet-950/30 text-violet-200 text-sm leading-relaxed">
+                                  <div className="text-xs font-bold uppercase tracking-wider text-violet-400 mb-1.5">
+                                    Roman Urdu:
+                                  </div>
+                                  <div><MathText text={romanUrdu} /></div>
+                                </div>
+                              )}
+                            </>
+                          );
+                        })()}
                       </div>
                     )}
 
@@ -1212,10 +1227,23 @@ export default function ExamClient({
                 </button>
               ) : (
                 <div className="mt-3 space-y-3">
-                  <div className="bg-emerald-50 border border-emerald-300 rounded-lg p-4 text-emerald-900 text-sm leading-relaxed">
-                    <strong className="text-emerald-700 flex items-center gap-1 mb-2"><Check className="w-4 h-4" /> Model Answer:</strong>
-                    <MathText text={subjQ.correct} />
-                  </div>
+                  {(() => {
+                    const { english, romanUrdu } = splitRomanUrdu(subjQ.correct);
+                    return (
+                      <>
+                        <div className="bg-emerald-50 border border-emerald-300 rounded-lg p-4 text-emerald-900 text-sm leading-relaxed">
+                          <strong className="text-emerald-700 flex items-center gap-1 mb-2"><Check className="w-4 h-4" /> Model Answer:</strong>
+                          <MathText text={english} />
+                        </div>
+                        {romanUrdu && (
+                          <div className="bg-violet-50 border border-violet-300 rounded-lg p-4 text-violet-950 text-sm leading-relaxed">
+                            <strong className="text-violet-800 block mb-2">Roman Urdu:</strong>
+                            <MathText text={romanUrdu} />
+                          </div>
+                        )}
+                      </>
+                    );
+                  })()}
                   {subjQ.explanation && (
                     <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 text-blue-800 text-xs flex gap-1.5">
                       <Lightbulb className="w-3.5 h-3.5 mt-0.5 shrink-0" />

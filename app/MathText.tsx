@@ -292,6 +292,34 @@ export function renderMathToHtml(rawText: string): string {
 
 const MERMAID_BLOCK_REGEX = /(```mermaid\s*[\r\n]+[\s\S]*?```)/g;
 
+export function splitRomanUrdu(rawText: string): { english: string; romanUrdu: string | null } {
+  if (!rawText || typeof rawText !== 'string') {
+    return { english: '', romanUrdu: null };
+  }
+  const match = rawText.match(/(?:^|\n+)Roman Urdu:\s*\n([\s\S]*)$/);
+  if (!match || match.index === undefined) {
+    return { english: rawText, romanUrdu: null };
+  }
+
+  const englishBefore = rawText.slice(0, match.index).trim();
+  const after = match[1].trim();
+  const mermaidIdx = after.indexOf('```mermaid');
+
+  if (mermaidIdx !== -1) {
+    const romanOnly = after.slice(0, mermaidIdx).trim();
+    const mermaidPart = after.slice(mermaidIdx).trim();
+    return {
+      english: `${englishBefore}\n\n${mermaidPart}`.trim(),
+      romanUrdu: romanOnly || null,
+    };
+  }
+
+  return {
+    english: englishBefore,
+    romanUrdu: after || null,
+  };
+}
+
 export default function MathText({ text, className = '', as }: MathTextProps) {
   const hasMermaid = typeof text === 'string' && /```mermaid\s*[\r\n]+[\s\S]*?```/.test(text);
 

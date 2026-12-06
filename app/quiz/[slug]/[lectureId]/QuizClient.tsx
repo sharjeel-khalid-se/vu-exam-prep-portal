@@ -38,7 +38,7 @@ import {
   Layers,
   ChevronLeft,
 } from 'lucide-react';
-import MathText from '@/app/MathText';
+import MathText, { splitRomanUrdu } from '@/app/MathText';
 
 /* ─── Interfaces ─────────────────────────────────────────── */
 interface Question {
@@ -1064,15 +1064,32 @@ export default function QuizClient({
                             </div>
                           )}
 
-                          <div className="bg-[#eff6ff] rounded-xl p-4 border border-blue-200">
-                            <div className="text-xs font-bold text-blue-800 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-                              <BookOpen className="w-3.5 h-3.5 text-blue-700" />
-                              <span>Model Answer:</span>
-                            </div>
-                            <div className="text-sm text-slate-800 leading-relaxed">
-                              <MathText text={item.correct} />
-                            </div>
-                          </div>
+                          {(() => {
+                            const { english, romanUrdu } = splitRomanUrdu(item.correct);
+                            return (
+                              <>
+                                <div className="bg-[#eff6ff] rounded-xl p-4 border border-blue-200">
+                                  <div className="text-xs font-bold text-blue-800 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                                    <BookOpen className="w-3.5 h-3.5 text-blue-700" />
+                                    <span>Model Answer:</span>
+                                  </div>
+                                  <div className="text-sm text-slate-800 leading-relaxed">
+                                    <MathText text={english} />
+                                  </div>
+                                </div>
+                                {romanUrdu && (
+                                  <div className="bg-violet-50 rounded-xl p-4 border border-violet-200">
+                                    <div className="text-xs font-bold text-violet-800 uppercase tracking-wider mb-1.5">
+                                      Roman Urdu:
+                                    </div>
+                                    <div className="text-sm text-violet-950 leading-relaxed">
+                                      <MathText text={romanUrdu} />
+                                    </div>
+                                  </div>
+                                )}
+                              </>
+                            );
+                          })()}
                         </div>
                       )}
 
@@ -1345,13 +1362,28 @@ export default function QuizClient({
                 </button>
               ) : (
                 <div className="mt-3 space-y-3">
-                  <div className="bg-emerald-50 border border-emerald-300 rounded-lg p-4 text-emerald-900 text-sm leading-relaxed">
-                    <div className="font-bold text-emerald-800 mb-1 flex items-center gap-1">
-                      <Check className="w-4 h-4" />
-                      <span>Model Answer:</span>
-                    </div>
-                    <div><MathText text={q.correct} /></div>
-                  </div>
+                  {(() => {
+                    const { english, romanUrdu } = splitRomanUrdu(q.correct);
+                    return (
+                      <>
+                        <div className="bg-emerald-50 border border-emerald-300 rounded-lg p-4 text-emerald-900 text-sm leading-relaxed">
+                          <div className="font-bold text-emerald-800 mb-1 flex items-center gap-1">
+                            <Check className="w-4 h-4" />
+                            <span>Model Answer:</span>
+                          </div>
+                          <div><MathText text={english} /></div>
+                        </div>
+                        {romanUrdu && (
+                          <div className="bg-violet-50 border border-violet-300 rounded-lg p-4 text-violet-950 text-sm leading-relaxed">
+                            <div className="font-bold text-violet-800 mb-1">
+                              Roman Urdu:
+                            </div>
+                            <div><MathText text={romanUrdu} /></div>
+                          </div>
+                        )}
+                      </>
+                    );
+                  })()}
                   {q.explanation && (
                     <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 text-blue-800 text-xs">
                       <strong>Key Concept:</strong> <MathText text={q.explanation} />
