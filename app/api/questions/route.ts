@@ -13,35 +13,37 @@ export async function GET(req: Request) {
 
     let resolvedLectureId: number | null = null;
 
-    if (lectureIdParam) {
+    if (subjectParam && lectureNumParam) {
+      const lecNum = Number(lectureNumParam);
+      if (!isNaN(lecNum)) {
+        const matched = await queryOne<{ id: number }>(`
+          SELECT l.id FROM lectures l
+          JOIN subjects s ON l.subject_id = s.id
+          WHERE (s.slug = ? OR s.code = ?) AND l.number = ?
+          LIMIT 1
+        `, [subjectParam, subjectParam.toUpperCase(), lecNum]);
+        if (matched) {
+          resolvedLectureId = matched.id;
+        }
+      }
+    }
+
+    if (resolvedLectureId === null && lectureIdParam) {
       const num = Number(lectureIdParam);
       if (!isNaN(num)) {
         resolvedLectureId = num;
-        // If subject is also provided, verify if lectureIdParam was meant as lecture number or db id!
+        // If subject is also provided, prefer exact DB id match first, then lecture number fallback
         if (subjectParam) {
           const matched = await queryOne<{ id: number }>(`
             SELECT l.id FROM lectures l
             JOIN subjects s ON l.subject_id = s.id
-            WHERE (s.slug = ? OR s.code = ?) AND (l.number = ? OR l.id = ?)
-            ORDER BY (CASE WHEN l.number = ? THEN 1 ELSE 2 END)
+            WHERE (s.slug = ? OR s.code = ?) AND (l.id = ? OR l.number = ?)
+            ORDER BY (CASE WHEN l.id = ? THEN 1 ELSE 2 END)
             LIMIT 1
           `, [subjectParam, subjectParam.toUpperCase(), num, num, num]);
           if (matched) {
             resolvedLectureId = matched.id;
           }
-        }
-      }
-    } else if (subjectParam && lectureNumParam) {
-      const num = Number(lectureNumParam);
-      if (!isNaN(num)) {
-        const matched = await queryOne<{ id: number }>(`
-          SELECT l.id FROM lectures l
-          JOIN subjects s ON l.subject_id = s.id
-          WHERE (s.slug = ? OR s.code = ?) AND (l.number = ? OR l.id = ?)
-          LIMIT 1
-        `, [subjectParam, subjectParam.toUpperCase(), num, num]);
-        if (matched) {
-          resolvedLectureId = matched.id;
         }
       }
     }
