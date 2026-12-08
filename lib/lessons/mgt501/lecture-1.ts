@@ -344,6 +344,17 @@ export const mgt501Lecture1: InteractiveLesson = {
             'Think about it: rivals can buy the exact same computers, capital, and raw materials. The ONLY differentiator is an innovative, motivated workforce! Successful HRM rewards all three stakeholders:',
         },
       ],
+      keyTerm: {
+        term: 'Competitive Advantage',
+        meaning: {
+          roman: 'Koi bhi factor jo organization ko apni product/service competitors se alag karne aur market share barhane mein madad de (People sab se bada source hain).',
+          en: 'Any factor allowing an organization to differentiate its products/services from competitors to grow market share.',
+        },
+      },
+      quickRecap: {
+        roman: 'HRM managers ko doosron se results dilwata hai, 7 ghaltiyon se bachata hai, aur teeno stakeholders (Org, Employee, Society) ke liye Competitive Advantage banata hai.',
+        en: 'HRM gets results through others, prevents 7 personnel mistakes, and creates Competitive Advantage benefiting Org, Employees, and Society.',
+      },
       visual: {
         kind: 'mermaid',
         caption: {
@@ -356,23 +367,36 @@ export const mgt501Lecture1: InteractiveLesson = {
   S --> SO["Society: Higher Standard of Living & Stronger Ethics"]`,
       },
       task: {
-        kind: 'true-false',
+        kind: 'find-error',
         prompt: {
-          roman: 'True or False: Do companies ke paas same technology aur paisa ho to machine hi unhein long-term Competitive Advantage deti hai, employees nahi.',
-          en: 'True or False: When two companies have identical technology and capital, machinery gives the real Competitive Advantage rather than people.',
+          roman: 'Spot the Error: Neeche ek student ke note mein ek concept ghalat likha hai — ghalati pehchanein:',
+          en: 'Spot the Error: Identify the inaccurate claim inside this student note:',
         },
-        correct: false,
+        statementOrCode: {
+          roman: '"Aaj ki companies mein raw materials aur latest machinery sab se bara Competitive Advantage banati hain kyunki workforce ko to aasani se copy kiya ja sakta hai."',
+          en: '"In modern firms, raw materials and identical machinery create the real Competitive Advantage, while employees are easily copied."',
+        },
+        options: [
+          { id: 'a', text: { roman: 'Raw materials aur machines copy ho sakti hain — asli Competitive Advantage sirf Workforce banati hai', en: 'Machines/materials can be copied — ONLY Workforce creates real Competitive Advantage' } },
+          { id: 'b', text: { roman: 'Competitive Advantage ka talluq sirf marketing budget se hota hai', en: 'Competitive Advantage depends strictly on advertising budget' } },
+          { id: 'c', text: { roman: 'Is statement mein koi ghalati nahi hai', en: 'There is no error in this statement' } },
+        ],
+        correctId: 'a',
+        hint: {
+          roman: 'Sochein: do competitors ek hi factory machine kharid sakte hain ya ek jaisi creative team?',
+          en: 'Think: can two competitors buy the exact same machine or clone creative, skilled people?',
+        },
         reactionRight: {
-          roman: 'Bilkul durust (False)! Machines aur paisa koi bhi kharid sakta hai; asli Competitive Advantage sirf creative aur skilled Workforce deti hai.',
-          en: 'Correct (False)! Competitors can copy technology and finance, whereas skilled, innovative employees create true Competitive Advantage.',
+          roman: 'Bilkul sahi error pakra! Tamam companies same tech aur raw material le sakti hain, sirf Workforce innovation aur Competitive Advantage banati hai.',
+          en: 'Exact catch! Rivals can copy technology and raw materials; only Human Resources generate lasting Competitive Advantage.',
         },
         reactionWrong: {
-          roman: 'Ghalat! Yeh FALSE hai kyunki raw material, tech aur finance sab companies le sakti hain — asli farq sirf Manpower (Human Resources) banati hai.',
-          en: 'Incorrect! This is FALSE — raw materials, tech, and capital can all be copied; only Manpower/Human Resources creates the real difference.',
+          roman: 'Dubara dekhein! Raw materials aur machines copy ho sakti hain — logon (Manpower) ki creativity copy nahi ho sakti.',
+          en: 'Look closer! Raw materials and machines are easily duplicated — only people create unmatched differentiation.',
         },
         simpleReexplanation: {
-          roman: 'Misaal: do restaurants mein ek jaisa choolha aur bartan hon, magar behtareen chef aur friendly staff hi customers ko khinch kar laata hai!',
-          en: 'Analogy: two restaurants can buy the exact same ovens, yet the talented chef and welcoming staff create the winning advantage.',
+          roman: 'Misaal: do restaurants ek jaisa oven kharid lein, magar chef ki skill hi customer ko wapas laati hai!',
+          en: 'Analogy: two restaurants can buy identical ovens, yet skilled chefs create the real competitive advantage.',
         },
         xp: 25,
       },

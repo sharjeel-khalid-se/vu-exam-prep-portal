@@ -129,23 +129,72 @@ export const cs504Lecture1: InteractiveLesson = {
           en: 'The Software Crisis appeared in the early 1960s, primarily caused by unsystematic software development techniques — not failing hardware.',
         },
       },
+      keyTerm: {
+        term: 'Software Crisis (1960s)',
+        meaning: {
+          roman: 'Baray aur complex software projects ka late hona, budget se bahar jana aur unreliable hona kyunki unsystematic coding techniques use ki gayin.',
+          en: 'Failure of large-scale 1960s software projects (over-budget, delayed, buggy) caused by unsystematic development techniques.',
+        },
+      },
+      quickRecap: {
+        roman: 'Hardware tez hua -> baray software mange gaye -> bina discipline coding fail hui (Software Crisis) -> Software Engineering shuru hui.',
+        en: 'Faster hardware -> complex demands -> ad-hoc coding failed (Software Crisis) -> Software Engineering was born.',
+      },
       visual: {
-        kind: 'mermaid',
+        kind: 'diagram-explorer',
         caption: {
-          roman: 'Figure 1: Hardware ki taraqqi se Software Crisis aur Software Engineering tak ka safar',
-          en: 'Figure 1: How hardware power triggered the Software Crisis and led to Software Engineering',
+          roman: 'Interactive Diagram: Har stage par click kar ke uska role dekhein',
+          en: 'Interactive Diagram: Click any stage below to inspect its role',
         },
         chart: `flowchart LR
-  A["Powerful Hardware"] --> B["Huge & Complex Demands"]
-  B --> C["Ad-Hoc / Unplanned Coding"]
-  C --> D["Software Crisis (Late, Over-Budget, Buggy)"]
-  D --> E["Software Engineering (Systematic & Disciplined)"]`,
+  A["1. Powerful Hardware"] --> B["2. Complex Demands"]
+  B --> C["3. Ad-Hoc Coding"]
+  C --> D["4. Software Crisis"]
+  D --> E["5. Software Engineering"]`,
+        nodes: [
+          {
+            id: 'hw',
+            title: { roman: '1. Powerful Hardware', en: '1. Powerful Hardware' },
+            role: {
+              roman: 'Computers saste aur tez hue, jis se logon ne baray software mangna shuru kiye.',
+              en: 'Rapid hardware growth created demand for massive, complex software systems.',
+            },
+          },
+          {
+            id: 'adhoc',
+            title: { roman: '3. Ad-Hoc Coding', en: '3. Ad-Hoc Coding' },
+            role: {
+              roman: 'Bina documentation, planning ya testing strategy ke seedha coding karna.',
+              en: 'Writing code without architecture, planning, or quality discipline.',
+            },
+          },
+          {
+            id: 'crisis',
+            title: { roman: '4. Software Crisis', en: '4. Software Crisis' },
+            role: {
+              roman: 'Projects time aur budget se bahar nikal gaye aur crashes barh gaye (early 1960s).',
+              en: 'Projects ran over budget, missed schedules, and suffered poor quality.',
+            },
+          },
+          {
+            id: 'se',
+            title: { roman: '5. Software Engineering', en: '5. Software Engineering' },
+            role: {
+              roman: 'Systematic, disciplined aur quantifiable tareeqa jis se crisis solve hua.',
+              en: 'Systematic, disciplined, quantifiable approach introduced to tame complexity.',
+            },
+          },
+        ],
       },
       task: {
         kind: 'guess',
         prompt: {
           roman: 'Quick Class Poll: 1960s mein Software Crisis ki SAB SE BARI wajah kya thi?',
           en: 'Quick Class Poll: What was the PRIMARY underlying cause of the 1960s Software Crisis?',
+        },
+        hint: {
+          roman: 'Sochein: masla computer ki hardware speed mein tha ya software banane ke tareeqay mein?',
+          en: 'Think: was the failure inside computer chips or in how humans built software?',
         },
         options: [
           { id: 'a', text: { roman: 'Hardware jaldi jal jata tha', en: 'Hardware physically burned out too fast' } },

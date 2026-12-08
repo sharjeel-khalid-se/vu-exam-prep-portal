@@ -189,46 +189,78 @@ export const mgt501Lecture2: InteractiveLesson = {
             'Exams frequently test the EXACT OUTCOME produced by each function — inspect the loop below and lock them in with the matching task:',
         },
       ],
-      visual: {
-        kind: 'mermaid',
-        caption: {
-          roman: 'Figure 1: Management Process Cycle aur Har Function ka Outcome',
-          en: 'Figure 1: The 4 Management Functions and Their Exact Outcomes',
+      keyTerm: {
+        term: 'POLC Management Functions',
+        meaning: {
+          roman: 'Planning (Strategy), Organizing (Structure), Leading (Motivation & Commitment), aur Controlling (Performance measurement & adjustment).',
+          en: 'Planning (Strategy), Organizing (Structure), Leading (Motivation & Commitment), and Controlling (Performance measurement & regulation).',
         },
-        chart: `flowchart LR
-  P["1. Planning -> Strategy"] --> O["2. Organizing -> Org Structure"]
-  O --> L["3. Leading -> Motivation & Commitment"]
-  L --> C["4. Controlling -> Performance Measurement & Regulation"]
-  C --> P`,
       },
-      task: {
-        kind: 'match',
-        prompt: {
-          roman: 'Match-the-Following: Har Management Function ko uske exact Outcome se milayein:',
-          en: 'Match-the-Following: Pair each Management Function with its exact handout Outcome:',
+      quickRecap: {
+        roman: 'Pehle Plan (Strategy), phir Organize (Structure), phir Lead (Motivate), aur aakhir mein Control (Measure & Fix)!',
+        en: 'First Plan (Strategy), then Organize (Structure), then Lead (Motivate), and finally Control (Measure & Adjust)!',
+      },
+      visual: {
+        kind: 'stepper',
+        caption: {
+          roman: 'Step-by-Step Walkthrough: 4 Management Functions',
+          en: 'Step-by-Step Walkthrough: 4 Management Functions',
         },
-        pairs: [
+        steps: [
           {
-            id: 'fn1',
-            left: { roman: 'Planning', en: 'Planning' },
-            right: { roman: 'Organization’s Strategy (Goals & actions)', en: 'Organization’s Strategy' },
+            badge: '1',
+            title: { roman: 'Planning -> Strategy', en: 'Planning -> Strategy' },
+            detail: {
+              roman: 'Goals tay karna, current situation analyze karna aur future actions decide karna. Outcome: Organization’s Strategy.',
+              en: 'Specifying goals to achieve and deciding actions in advance. Outcome: Organization’s Strategy.',
+            },
           },
           {
-            id: 'fn2',
-            left: { roman: 'Organizing', en: 'Organizing' },
-            right: { roman: 'Organizational Structure (Jobs & resources)', en: 'Organizational Structure' },
+            badge: '2',
+            title: { roman: 'Organizing -> Org Structure', en: 'Organizing -> Org Structure' },
+            detail: {
+              roman: 'Human, financial, physical resources ko jama kar ke jobs aur units mein baantna. Outcome: Organizational Structure.',
+              en: 'Assembling and coordinating resources, grouping jobs into units. Outcome: Organizational Structure.',
+            },
           },
           {
-            id: 'fn3',
-            left: { roman: 'Leading', en: 'Leading' },
-            right: { roman: 'High Motivation & Commitment', en: 'High Level of Motivation & Commitment' },
+            badge: '3',
+            title: { roman: 'Leading -> Motivation', en: 'Leading -> Motivation' },
+            detail: {
+              roman: 'Logon ko direct, communicate aur inspire karna taake woh high performers banein. Outcome: High Motivation & Commitment.',
+              en: 'Stimulating, directing, and motivating people toward goals. Outcome: High Motivation & Commitment.',
+            },
           },
           {
-            id: 'fn4',
-            left: { roman: 'Controlling', en: 'Controlling' },
-            right: { roman: 'Performance Measurement & Regulation', en: 'Performance Measurement & Regulation' },
+            badge: '4',
+            title: { roman: 'Controlling -> Regulation', en: 'Controlling -> Regulation' },
+            detail: {
+              roman: 'Progress monitor karna ("Kya results goals ke mutabiq hain?") aur masail theek karna. Outcome: Performance measurement & regulation.',
+              en: 'Monitoring progress against standards and correcting problems. Outcome: Performance measurement & regulation.',
+            },
           },
         ],
+      },
+      task: {
+        kind: 'order-steps',
+        prompt: {
+          roman: 'Order the Steps: Management Process ke 4 functions ko sahi logical tarteeb (Step 1 se Step 4) mein lagayein:',
+          en: 'Order the Steps: Arrange the 4 Management Functions in their logical process sequence (1 to 4):',
+        },
+        steps: [
+          { id: 's1', text: { roman: 'Planning (Goals aur strategy tay karna)', en: 'Planning (Specify goals & strategy)' } },
+          { id: 's2', text: { roman: 'Organizing (Structure aur resources arrange karna)', en: 'Organizing (Build structure & allocate resources)' } },
+          { id: 's3', text: { roman: 'Leading (Team ko motivate aur guide karna)', en: 'Leading (Motivate & direct people)' } },
+          { id: 's4', text: { roman: 'Controlling (Performance check aur adjust karna)', en: 'Controlling (Monitor & correct deviations)' } },
+        ],
+        reactionRight: {
+          roman: 'Perfect order! Planning -> Organizing -> Leading -> Controlling har manager ka golden loop hai!',
+          en: 'Perfect order! Planning -> Organizing -> Leading -> Controlling is the classic management cycle!',
+        },
+        reactionWrong: {
+          roman: 'Abhi tarteeb sahi nahi hai — yaad rakhein pehle Plan banta hai, phir Organize, phir Lead, aur end par Control!',
+          en: 'Not quite in order — remember: first Plan, then Organize, then Lead, and finally Control!',
+        },
         xp: 35,
       },
     },

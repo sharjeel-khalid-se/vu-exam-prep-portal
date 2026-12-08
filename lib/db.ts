@@ -117,6 +117,23 @@ function initSchema(db: Database.Database) {
       lesson_json TEXT NOT NULL,
       updated_at TEXT DEFAULT (datetime('now'))
     );
+    CREATE TABLE IF NOT EXISTS study_progress (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      client_id TEXT NOT NULL,
+      lecture_id INTEGER NOT NULL REFERENCES lectures(id),
+      lang TEXT DEFAULT 'roman',
+      current_step INTEGER DEFAULT 0,
+      xp INTEGER DEFAULT 0,
+      seconds_spent INTEGER DEFAULT 0,
+      completed_segments TEXT DEFAULT '[]',
+      task_answers TEXT DEFAULT '{}',
+      final_quiz_answers TEXT DEFAULT '{}',
+      bookmarks TEXT DEFAULT '[]',
+      notes_json TEXT DEFAULT '{}',
+      show_summary INTEGER DEFAULT 0,
+      updated_at TEXT DEFAULT (datetime('now')),
+      UNIQUE(client_id, lecture_id)
+    );
   `);
 
   const cols = db.prepare('PRAGMA table_info(questions)').all() as { name: string }[];

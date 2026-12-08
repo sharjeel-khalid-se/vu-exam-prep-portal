@@ -49,6 +49,17 @@ export type LessonVisual =
       rows: ComparisonRow[];
     }
   | {
+      kind: 'stepper';
+      caption: BilingualText;
+      steps: { badge: string; title: BilingualText; detail: BilingualText }[];
+    }
+  | {
+      kind: 'diagram-explorer';
+      caption: BilingualText;
+      chart?: string;
+      nodes: { id: string; title: BilingualText; role: BilingualText }[];
+    }
+  | {
       kind: 'widget';
       widgetId: 'balancing-act' | 'wear-out-curve' | 'diminishing-returns' | 'managerial-skills';
       caption: BilingualText;
@@ -60,6 +71,7 @@ export type LessonTask =
       prompt: BilingualText;
       options: { id: string; text: BilingualText }[];
       correctId: string;
+      hint?: BilingualText;
       reactionRight: BilingualText;
       reactionWrong: BilingualText;
       simpleReexplanation?: BilingualText;
@@ -69,6 +81,7 @@ export type LessonTask =
       kind: 'true-false';
       prompt: BilingualText;
       correct: boolean;
+      hint?: BilingualText;
       reactionRight: BilingualText;
       reactionWrong: BilingualText;
       simpleReexplanation?: BilingualText;
@@ -79,6 +92,7 @@ export type LessonTask =
       prompt: BilingualText;
       wordBank: string[];
       correctWord: string;
+      hint?: BilingualText;
       reactionRight: BilingualText;
       reactionWrong: BilingualText;
       simpleReexplanation?: BilingualText;
@@ -99,11 +113,46 @@ export type LessonTask =
       xp: number;
     }
   | {
+      kind: 'order-steps';
+      prompt: BilingualText;
+      steps: { id: string; text: BilingualText }[]; // Ordered from step 1 -> N
+      hint?: BilingualText;
+      reactionRight: BilingualText;
+      reactionWrong: BilingualText;
+      xp: number;
+    }
+  | {
+      kind: 'find-error';
+      prompt: BilingualText;
+      statementOrCode: BilingualText;
+      isCode?: boolean;
+      options: { id: string; text: BilingualText }[];
+      correctId: string;
+      hint?: BilingualText;
+      reactionRight: BilingualText;
+      reactionWrong: BilingualText;
+      simpleReexplanation?: BilingualText;
+      xp: number;
+    }
+  | {
+      kind: 'diagram-identify';
+      prompt: BilingualText;
+      chart: string;
+      options: { id: string; text: BilingualText }[];
+      correctId: string;
+      hint?: BilingualText;
+      reactionRight: BilingualText;
+      reactionWrong: BilingualText;
+      simpleReexplanation?: BilingualText;
+      xp: number;
+    }
+  | {
       kind: 'predict-output';
       prompt: BilingualText;
       code: string;
       options: { id: string; text: BilingualText }[];
       correctId: string;
+      hint?: BilingualText;
       reactionRight: BilingualText;
       reactionWrong: BilingualText;
       simpleReexplanation?: BilingualText;
@@ -122,7 +171,15 @@ export interface LessonSegment {
   minutes: number;
   tag: BilingualText;
   title: BilingualText;
+  hook?: BilingualText;
+  simpleExplanation?: BilingualText;
+  realWorldExample?: BilingualText;
   teacherTalk: BilingualText[];
+  keyTerm?: {
+    term: string;
+    meaning: BilingualText;
+  };
+  quickRecap?: BilingualText;
   callout?: {
     tone: 'story' | 'pause' | 'tip' | 'warning';
     badge?: RevisionCategory;

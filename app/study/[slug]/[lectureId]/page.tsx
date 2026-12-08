@@ -90,6 +90,7 @@ export default async function StudyLecturePage({
 
   return (
     <StudyClient
+      lectureId={data.lecture.id}
       subjectCode={data.subject.code}
       subjectName={data.subject.name}
       subjectSlug={data.subject.slug}

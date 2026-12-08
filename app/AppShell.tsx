@@ -64,7 +64,10 @@ function NavigationProgress() {
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isExamOrQuiz = pathname.startsWith('/quiz') || pathname.startsWith('/exam');
+  const isExamOrQuiz =
+    pathname.startsWith('/quiz') ||
+    pathname.startsWith('/exam') ||
+    pathname.startsWith('/study');
 
   // Full-screen dedicated exam mode: Focus view without website chrome
   if (isExamOrQuiz) {

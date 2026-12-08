@@ -230,6 +230,17 @@ export const mgt501Lecture3: InteractiveLesson = {
             'In reality, ALL organizations are "Open Systems": drawing Inputs from outside, transforming them into Goods/Services (Outputs), and learning from External Environment Feedback (customers, competitors, suppliers, investors) for the next cycle!',
         },
       ],
+      keyTerm: {
+        term: 'Open System & Feedback Loop',
+        meaning: {
+          roman: 'Aisa system jo bahar se inputs le, outputs de aur external environment se feedback loop ke zariye seekh kar khud ko adjust kare.',
+          en: 'A system interacting continuously with its environment via inputs, transformation outputs, and an external feedback loop.',
+        },
+      },
+      quickRecap: {
+        roman: 'Closed system environment ko ignore karta hai; Open system customers aur market ke feedback se aglay cycle ko behtar banata hai.',
+        en: 'Closed systems ignore the outside world; Open systems adapt continuously through external environment feedback.',
+      },
       visual: {
         kind: 'mermaid',
         caption: {
@@ -237,32 +248,45 @@ export const mgt501Lecture3: InteractiveLesson = {
           en: 'Figure 1: The Open-System Model & External Environment Feedback Loop',
         },
         chart: `flowchart LR
-  IN["External Inputs (Raw Material, People, Capital)"] --> TR["Transformation Process (Organization)"]
-  TR --> OUT["Outputs (Goods & Services)"]
-  OUT --> ENV["External Environment (Customers, Suppliers, Investors)"]
-  ENV -->|"Feedback Loop"| IN`,
+  IN["A. External Inputs"] --> TR["B. Transformation Process"]
+  TR --> OUT["C. Outputs (Goods/Services)"]
+  OUT --> ENV["External Environment"]
+  ENV -->|"D. ??? (Returns to Cycle)"| IN`,
       },
       task: {
-        kind: 'fill-blank',
+        kind: 'diagram-identify',
         prompt: {
-          roman: 'Quick Check: All real organizations are ______ systems that interact with the external environment for inputs, outputs, and feedback.',
-          en: 'Quick Check: All real organizations are ______ systems that interact with the external environment for inputs, outputs, and feedback.',
+          roman: 'Diagram Challenge: Upar Open-System diagram mein edge "D" (jo External Environment se wapas Inputs ki taraf ja rahi hai) kya kehlati hai?',
+          en: 'Diagram Challenge: In the Open-System diagram above, what is component "D" returning from the External Environment back to Inputs?',
         },
-        wordBank: ['closed', 'open', 'isolated', 'mechanical'],
-        correctWord: 'open',
+        chart: `flowchart LR
+  IN["External Inputs"] --> TR["Transformation Process"]
+  TR --> OUT["Goods & Services"]
+  OUT --> ENV["External Environment"]
+  ENV -->|"Component D"| IN`,
+        options: [
+          { id: 'a', text: { roman: 'Closed Boundary', en: 'Closed Boundary' } },
+          { id: 'b', text: { roman: 'Feedback Loop', en: 'Feedback Loop' } },
+          { id: 'c', text: { roman: 'Hawthorne Effect', en: 'Hawthorne Effect' } },
+        ],
+        correctId: 'b',
+        hint: {
+          roman: 'Sochain: environment outputs par react kar ke system ko naya input kis ke zariye deta hai?',
+          en: 'Think: how does market reaction travel back as an input for the next business cycle?',
+        },
         reactionRight: {
-          roman: 'Bilkul durust! Koi bhi organization environment se kat kar zinda nahi reh sakti — har organization ek Open System hoti hai.',
-          en: 'Correct! No business survives in isolation — every real organization is an Open System.',
+          roman: 'Bilkul durust! Component D "Feedback Loop" hai — jo customer reaction ko aglay cycle ke input mein badalta hai!',
+          en: 'Spot on! Component D is the Feedback Loop — turning external reactions into fresh inputs for the next cycle!',
         },
         reactionWrong: {
-          roman: 'Ghalat! Classical theory closed system maanti thi, magar haqeeqat mein tamam organizations "open" systems hoti hain.',
-          en: 'Not quite! Classical approaches assumed closed systems, whereas real organizations are all "open" systems.',
+          roman: 'Ghalat! Open System mein environment outputs par "Feedback Loop" ke zariye react karta hai.',
+          en: 'Not quite! In an Open System, the environment sends signals back through a Feedback Loop.',
         },
         simpleReexplanation: {
-          roman: 'Agar market se customer feedback na lein (Closed mindset), to chahe factory kitni bhi fast ho, galat cheez bana kar doob jayegi!',
-          en: 'Even if internal efficiency is high, ignoring customer feedback (closed mindset) causes failure.',
+          roman: 'Jaise customer review (Output reaction) dekh kar company apni agli product design (Input) badalti hai — yahi Feedback Loop hai!',
+          en: 'Just like customer reviews guide a company’s next product update — that cycle is the Feedback Loop.',
         },
-        xp: 20,
+        xp: 25,
       },
     },
     {
