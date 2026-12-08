@@ -8,7 +8,7 @@ import {
   ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Clock, Flame,
   GraduationCap, Languages, Lightbulb, Pause, Play,
   Sparkles, Target, Trophy, XCircle, Eye, FileText, RotateCcw,
-  AlertCircle, Award, Layers
+  AlertCircle, Award, Layers, Terminal
 } from 'lucide-react';
 import MermaidDiagram from '@/app/MermaidDiagram';
 import MathText from '@/app/MathText';
@@ -629,6 +629,78 @@ function LessonTaskBlock({
     );
   }
 
+  if (task.kind === 'predict-output') {
+    const selected = typeof savedValue === 'string' ? savedValue : null;
+    const isRight = selected === task.correctId;
+    return (
+      <div className="rounded-2xl border-2 border-slate-300 bg-slate-50 p-4 sm:p-5 space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-xs font-extrabold uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
+            <Terminal className="w-4 h-4 text-violet-700" />
+            <span>{lang === 'roman' ? 'Predict the Output' : 'Predict the Output'}</span>
+          </span>
+          <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200">
+            +{task.xp} XP
+          </span>
+        </div>
+
+        <p className="text-sm font-bold text-slate-900">{tx(task.prompt, lang)}</p>
+
+        <pre className="rounded-xl bg-[#0f172a] text-emerald-300 p-3.5 text-xs font-mono overflow-x-auto border border-slate-700 leading-relaxed">
+          <code>{task.code}</code>
+        </pre>
+
+        <div className="space-y-2">
+          {task.options.map((opt) => {
+            const picked = selected === opt.id;
+            const correct = opt.id === task.correctId;
+            let cls = 'bg-white border-slate-200 hover:border-violet-400 text-slate-800';
+            if (selected) {
+              if (correct) cls = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold';
+              else if (picked) cls = 'bg-rose-50 border-rose-400 text-rose-950';
+            }
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => {
+                  onSaveValue(opt.id);
+                  if (opt.id === task.correctId && !completed) {
+                    fireConfetti();
+                    onComplete(task.xp);
+                  }
+                }}
+                className={`w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-mono flex items-center justify-between gap-2 transition-all cursor-pointer ${cls}`}
+              >
+                <span>{tx(opt.text, lang)}</span>
+                {selected && correct && <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />}
+                {selected && picked && !correct && <XCircle className="w-4 h-4 text-rose-600 shrink-0" />}
+              </button>
+            );
+          })}
+        </div>
+
+        {selected && (
+          <div
+            className={`rounded-xl p-3 text-xs space-y-1.5 border ${
+              isRight
+                ? 'bg-emerald-100/80 border-emerald-300 text-emerald-950 font-semibold'
+                : 'bg-rose-50 border-rose-300 text-rose-950'
+            }`}
+          >
+            <div className="font-bold">{isRight ? tx(task.reactionRight, lang) : tx(task.reactionWrong, lang)}</div>
+            {!isRight && task.simpleReexplanation && (
+              <div className="text-slate-800 bg-white/80 rounded-lg p-2 border border-rose-200">
+                <strong>{lang === 'roman' ? 'Step-by-Step Trace: ' : 'Step-by-Step Trace: '}</strong>
+                {tx(task.simpleReexplanation, lang)}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    );
+  }
+
   const revealed = savedValue === true;
   return (
     <div className="rounded-2xl border-2 border-emerald-200 bg-emerald-50/50 p-4 sm:p-5 space-y-3">
@@ -706,31 +778,35 @@ export default function StudyClient({
   const [timerRunning, setTimerRunning] = useState(true);
   const [resumedBanner, setResumedBanner] = useState(false);
   const [hydrated, setHydrated] = useState(false);
+  const [stepWarning, setStepWarning] = useState(false);
 
   // Restore saved progress on mount
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(storageKey);
-      if (raw) {
-        const parsed = JSON.parse(raw) as Partial<PersistedStudyState>;
-        if (parsed.lang === 'roman' || parsed.lang === 'en') setLang(parsed.lang);
-        if (typeof parsed.stepIdx === 'number' && parsed.stepIdx >= 0 && parsed.stepIdx < lesson.segments.length) {
-          setStepIdx(parsed.stepIdx);
+    const timer = setTimeout(() => {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (raw) {
+          const parsed = JSON.parse(raw) as Partial<PersistedStudyState>;
+          if (parsed.lang === 'roman' || parsed.lang === 'en') setLang(parsed.lang);
+          if (typeof parsed.stepIdx === 'number' && parsed.stepIdx >= 0 && parsed.stepIdx < lesson.segments.length) {
+            setStepIdx(parsed.stepIdx);
+          }
+          if (typeof parsed.xp === 'number') setXp(parsed.xp);
+          if (Array.isArray(parsed.completedTasks)) setCompletedTasks(new Set(parsed.completedTasks));
+          if (parsed.taskAnswers && typeof parsed.taskAnswers === 'object') setTaskAnswers(parsed.taskAnswers);
+          if (parsed.finalQuizAnswers && typeof parsed.finalQuizAnswers === 'object') setFinalQuizAnswers(parsed.finalQuizAnswers);
+          if (typeof parsed.showSummary === 'boolean') setShowSummary(parsed.showSummary);
+          if (typeof parsed.secondsLeft === 'number' && parsed.secondsLeft > 0) setSecondsLeft(parsed.secondsLeft);
+          if ((parsed.stepIdx ?? 0) > 0 || (parsed.xp ?? 0) > 0 || parsed.showSummary) {
+            setResumedBanner(true);
+          }
         }
-        if (typeof parsed.xp === 'number') setXp(parsed.xp);
-        if (Array.isArray(parsed.completedTasks)) setCompletedTasks(new Set(parsed.completedTasks));
-        if (parsed.taskAnswers && typeof parsed.taskAnswers === 'object') setTaskAnswers(parsed.taskAnswers);
-        if (parsed.finalQuizAnswers && typeof parsed.finalQuizAnswers === 'object') setFinalQuizAnswers(parsed.finalQuizAnswers);
-        if (typeof parsed.showSummary === 'boolean') setShowSummary(parsed.showSummary);
-        if (typeof parsed.secondsLeft === 'number' && parsed.secondsLeft > 0) setSecondsLeft(parsed.secondsLeft);
-        if ((parsed.stepIdx ?? 0) > 0 || (parsed.xp ?? 0) > 0 || parsed.showSummary) {
-          setResumedBanner(true);
-        }
+      } catch {
+        // ignore storage errors
       }
-    } catch {
-      // ignore storage errors
-    }
-    setHydrated(true);
+      setHydrated(true);
+    }, 0);
+    return () => clearTimeout(timer);
   }, [storageKey, lesson.segments.length]);
 
   // Persist progress whenever state changes
@@ -1253,13 +1329,15 @@ export default function StudyClient({
                 lang={lang}
                 savedValue={taskAnswers[seg.id]}
                 completed={completedTasks.has(seg.id)}
-                onSaveValue={(val) =>
+                onSaveValue={(val) => {
+                  setStepWarning(false);
                   setTaskAnswers((prev) => ({
                     ...prev,
                     [seg.id]: val,
-                  }))
-                }
+                  }));
+                }}
                 onComplete={(earned) => {
+                  setStepWarning(false);
                   if (!completedTasks.has(seg.id)) {
                     setCompletedTasks((prev) => new Set(prev).add(seg.id));
                     setXp((x) => x + earned);
@@ -1268,12 +1346,36 @@ export default function StudyClient({
               />
             )}
 
+            {stepWarning && (
+              <div className="rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs font-bold text-amber-950 flex flex-wrap items-center justify-between gap-2">
+                <span>
+                  {lang === 'roman'
+                    ? 'Aage barhne se pehle upar wali knowledge check activity zaroor try karein!'
+                    : 'Try the quick knowledge check above before moving to the next topic!'}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStepWarning(false);
+                    if (stepIdx < segments.length - 1) setStepIdx((i) => i + 1);
+                    else setShowSummary(true);
+                  }}
+                  className="text-amber-800 underline hover:text-amber-950 cursor-pointer"
+                >
+                  {lang === 'roman' ? 'Skip for now' : 'Skip for now'}
+                </button>
+              </div>
+            )}
+
             {/* Segment Footer Navigation */}
             <div className="flex items-center justify-between pt-4 border-t border-slate-100">
               <button
                 type="button"
                 disabled={stepIdx === 0}
-                onClick={() => setStepIdx((i) => Math.max(0, i - 1))}
+                onClick={() => {
+                  setStepWarning(false);
+                  setStepIdx((i) => Math.max(0, i - 1));
+                }}
                 className="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-xs font-bold text-slate-700 inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
@@ -1283,7 +1385,14 @@ export default function StudyClient({
               {stepIdx < segments.length - 1 ? (
                 <button
                   type="button"
-                  onClick={() => setStepIdx((i) => i + 1)}
+                  onClick={() => {
+                    if (seg.task && taskAnswers[seg.id] === undefined) {
+                      setStepWarning(true);
+                      return;
+                    }
+                    setStepWarning(false);
+                    setStepIdx((i) => i + 1);
+                  }}
                   className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-violet-700 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <span>{lang === 'roman' ? 'Agla Topic' : 'Next Topic'}</span>
@@ -1292,7 +1401,14 @@ export default function StudyClient({
               ) : (
                 <button
                   type="button"
-                  onClick={() => setShowSummary(true)}
+                  onClick={() => {
+                    if (seg.task && taskAnswers[seg.id] === undefined) {
+                      setStepWarning(true);
+                      return;
+                    }
+                    setStepWarning(false);
+                    setShowSummary(true);
+                  }}
                   className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <Trophy className="w-4 h-4" />

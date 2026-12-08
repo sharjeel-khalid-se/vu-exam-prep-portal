@@ -171,24 +171,55 @@ export function buildLessonFromDbQuestions(params: {
       try {
         const opts = JSON.parse(mcqMatch.options) as Record<string, string>;
         const correctId = (mcqMatch.correct || 'a').toLowerCase();
-        segTask = {
-          kind: 'guess',
-          prompt: { roman: `Quick Check: ${mcqMatch.stem}`, en: `Quick Check: ${mcqMatch.stem}` },
-          options: Object.entries(opts).map(([k, v]) => ({ id: k.toLowerCase(), text: { roman: v, en: v } })),
-          correctId,
-          reactionRight: {
-            roman: `Bilkul durust! ${cleanPlain(mcqMatch.explanation)}`,
-            en: `Correct! ${cleanPlain(mcqMatch.explanation)}`,
-          },
-          reactionWrong: {
-            roman: `Ghalat! Sahi jawab "${correctId.toUpperCase()}" hai. ${cleanPlain(mcqMatch.explanation)}`,
-            en: `Incorrect! The right answer is "${correctId.toUpperCase()}". ${cleanPlain(mcqMatch.explanation)}`,
-          },
-          simpleReexplanation: mcqMatch.urdu_answer
-            ? { roman: mcqMatch.urdu_answer, en: cleanPlain(mcqMatch.explanation) || 'Review this concept card above.' }
-            : undefined,
-          xp: 25,
-        };
+        const codeMatch = mcqMatch.stem.match(/```[\w]*\n([\s\S]*?)```/);
+        const looksLikeCode =
+          Boolean(codeMatch) ||
+          /cout\s*<<|printf\s*\(|#include|int\s+main\s*\(|output of the following/i.test(mcqMatch.stem);
+
+        if (looksLikeCode) {
+          const codeBody = codeMatch ? codeMatch[1].trim() : mcqMatch.stem;
+          const promptOnly = codeMatch
+            ? mcqMatch.stem.replace(/```[\w]*\n[\s\S]*?```/, '').trim() || 'Predict the output of the code below:'
+            : 'Predict the output / result for this programming snippet:';
+          segTask = {
+            kind: 'predict-output',
+            prompt: { roman: promptOnly, en: promptOnly },
+            code: codeBody,
+            options: Object.entries(opts).map(([k, v]) => ({ id: k.toLowerCase(), text: { roman: v, en: v } })),
+            correctId,
+            reactionRight: {
+              roman: `Bilkul sahi output predict kiya! ${cleanPlain(mcqMatch.explanation)}`,
+              en: `Exact output prediction! ${cleanPlain(mcqMatch.explanation)}`,
+            },
+            reactionWrong: {
+              roman: `Ghalat! Sahi output "${correctId.toUpperCase()}" hai. ${cleanPlain(mcqMatch.explanation)}`,
+              en: `Incorrect! The right output is "${correctId.toUpperCase()}". ${cleanPlain(mcqMatch.explanation)}`,
+            },
+            simpleReexplanation: mcqMatch.urdu_answer
+              ? { roman: mcqMatch.urdu_answer, en: cleanPlain(mcqMatch.explanation) || 'Trace line by line from top to bottom.' }
+              : undefined,
+            xp: 30,
+          };
+        } else {
+          segTask = {
+            kind: 'guess',
+            prompt: { roman: `Quick Check: ${mcqMatch.stem}`, en: `Quick Check: ${mcqMatch.stem}` },
+            options: Object.entries(opts).map(([k, v]) => ({ id: k.toLowerCase(), text: { roman: v, en: v } })),
+            correctId,
+            reactionRight: {
+              roman: `Bilkul durust! ${cleanPlain(mcqMatch.explanation)}`,
+              en: `Correct! ${cleanPlain(mcqMatch.explanation)}`,
+            },
+            reactionWrong: {
+              roman: `Ghalat! Sahi jawab "${correctId.toUpperCase()}" hai. ${cleanPlain(mcqMatch.explanation)}`,
+              en: `Incorrect! The right answer is "${correctId.toUpperCase()}". ${cleanPlain(mcqMatch.explanation)}`,
+            },
+            simpleReexplanation: mcqMatch.urdu_answer
+              ? { roman: mcqMatch.urdu_answer, en: cleanPlain(mcqMatch.explanation) || 'Review this concept card above.' }
+              : undefined,
+            xp: 25,
+          };
+        }
       } catch {
         segTask = undefined;
       }

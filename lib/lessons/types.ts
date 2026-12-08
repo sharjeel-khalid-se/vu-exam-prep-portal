@@ -99,6 +99,17 @@ export type LessonTask =
       xp: number;
     }
   | {
+      kind: 'predict-output';
+      prompt: BilingualText;
+      code: string;
+      options: { id: string; text: BilingualText }[];
+      correctId: string;
+      reactionRight: BilingualText;
+      reactionWrong: BilingualText;
+      simpleReexplanation?: BilingualText;
+      xp: number;
+    }
+  | {
       kind: 'reveal-check';
       prompt: BilingualText;
       hint: BilingualText;
