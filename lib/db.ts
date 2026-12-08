@@ -110,6 +110,13 @@ function initSchema(db: Database.Database) {
       is_correct INTEGER,
       attempted_at TEXT DEFAULT (datetime('now'))
     );
+    CREATE TABLE IF NOT EXISTS lecture_lessons (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      lecture_id INTEGER NOT NULL UNIQUE REFERENCES lectures(id),
+      duration_minutes INTEGER DEFAULT 35,
+      lesson_json TEXT NOT NULL,
+      updated_at TEXT DEFAULT (datetime('now'))
+    );
   `);
 
   const cols = db.prepare('PRAGMA table_info(questions)').all() as { name: string }[];

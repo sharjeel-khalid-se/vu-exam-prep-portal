@@ -1,6 +1,8 @@
 import { notFound } from 'next/navigation';
-import { queryOne } from '@/lib/db';
+import { queryAll, queryOne } from '@/lib/db';
 import { getInteractiveLesson } from '@/lib/lessons';
+import { buildLessonFromDbQuestions, type DbQuestionRow } from '@/lib/lessons/builder';
+import type { InteractiveLesson } from '@/lib/lessons/types';
 import StudyClient from './StudyClient';
 
 interface SubjectRow {
@@ -14,6 +16,10 @@ interface LectureRow {
   id: number;
   number: number;
   title: string;
+}
+
+interface StoredLessonRow {
+  lesson_json: string;
 }
 
 async function getData(slug: string, lectureParam: string) {
@@ -50,7 +56,37 @@ export default async function StudyLecturePage({
   const data = await getData(slug, lectureId);
   if (!data || !data.lecture) notFound();
 
-  const lesson = getInteractiveLesson(slug, data.lecture.number);
+  let lesson: InteractiveLesson | null = null;
+
+  try {
+    const stored = await queryOne<StoredLessonRow>(
+      'SELECT lesson_json FROM lecture_lessons WHERE lecture_id = ?',
+      [data.lecture.id]
+    );
+    if (stored?.lesson_json) {
+      lesson = JSON.parse(stored.lesson_json) as InteractiveLesson;
+    }
+  } catch {
+    // Table may not exist on older snapshots; fall back cleanly
+  }
+
+  if (!lesson) {
+    lesson = getInteractiveLesson(slug, data.lecture.number);
+  }
+
+  if (!lesson) {
+    const questions = await queryAll<DbQuestionRow>(
+      'SELECT id, type, stem, options, correct, explanation, urdu_answer, marks FROM questions WHERE lecture_id = ? ORDER BY id',
+      [data.lecture.id]
+    );
+    lesson = buildLessonFromDbQuestions({
+      subjectSlug: data.subject.slug,
+      subjectCode: data.subject.code,
+      lectureNumber: data.lecture.number,
+      lectureTitle: data.lecture.title,
+      questions,
+    });
+  }
 
   return (
     <StudyClient

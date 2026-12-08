@@ -436,7 +436,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ slug: 
                     className="text-xs font-bold text-white bg-violet-700 hover:bg-violet-800 px-3 py-1 rounded-lg transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
                   >
                     <GraduationCap className="w-3.5 h-3.5" />
-                    <span>Study Lecture</span>
+                    <span>Study</span>
                   </Link>
                   <Link
                     href={`/review/${subject.slug}/${lecture.number}`}

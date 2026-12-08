@@ -1,0 +1,51 @@
+import Database from 'better-sqlite3';
+import fs from 'fs';
+import path from 'path';
+import { pathToFileURL } from 'url';
+
+const examPortalDir = fs.existsSync(path.join(process.cwd(), 'data', 'exam.db'))
+  ? process.cwd()
+  : path.join(process.cwd(), 'exam-portal');
+
+const dbPath = path.join(examPortalDir, 'data', 'exam.db');
+const db = new Database(dbPath);
+
+db.exec(`
+  CREATE TABLE IF NOT EXISTS lecture_lessons (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    lecture_id INTEGER NOT NULL UNIQUE REFERENCES lectures(id),
+    duration_minutes INTEGER DEFAULT 35,
+    lesson_json TEXT NOT NULL,
+    updated_at TEXT DEFAULT (datetime('now'))
+  );
+`);
+
+const lessonModUrl = pathToFileURL(
+  path.join(examPortalDir, 'lib', 'lessons', 'cs504', 'lecture-1.ts')
+).href;
+const { cs504Lecture1 } = await import(lessonModUrl);
+
+const lec = db.prepare(`
+  SELECT l.id
+  FROM lectures l
+  JOIN subjects s ON l.subject_id = s.id
+  WHERE s.slug = ? AND l.number = ?
+`).get(cs504Lecture1.subjectSlug, cs504Lecture1.lectureNumber);
+
+if (!lec) {
+  throw new Error('Target lecture not found in database');
+}
+
+db.prepare(`
+  INSERT INTO lecture_lessons (lecture_id, duration_minutes, lesson_json, updated_at)
+  VALUES (?, ?, ?, datetime('now'))
+  ON CONFLICT(lecture_id) DO UPDATE SET
+    duration_minutes = excluded.duration_minutes,
+    lesson_json = excluded.lesson_json,
+    updated_at = datetime('now')
+`).run(lec.id, cs504Lecture1.durationMinutes, JSON.stringify(cs504Lecture1));
+
+db.pragma('wal_checkpoint(TRUNCATE)');
+db.close();
+
+console.log(`Seeded interactive lesson for ${cs504Lecture1.subjectSlug} Lecture ${cs504Lecture1.lectureNumber} (lecture_id=${lec.id}).`);

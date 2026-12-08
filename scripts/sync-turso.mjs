@@ -98,6 +98,15 @@ async function sync() {
         attempted_at TEXT DEFAULT (datetime('now'))
       );
     `);
+    await turso.execute(`
+      CREATE TABLE IF NOT EXISTS lecture_lessons (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        lecture_id INTEGER NOT NULL UNIQUE REFERENCES lectures(id),
+        duration_minutes INTEGER DEFAULT 35,
+        lesson_json TEXT NOT NULL,
+        updated_at TEXT DEFAULT (datetime('now'))
+      );
+    `);
   }, 'Initialize tables');
 
   console.log('Tables initialized in Turso.');
@@ -159,6 +168,25 @@ async function sync() {
     );
     process.stdout.write(`  Uploaded ${Math.min(i + batchSize, questions.length)} / ${questions.length} questions...\r`);
     await new Promise(r => setTimeout(r, 50));
+  }
+
+  console.log('\nSyncing interactive lecture lessons...');
+  const hasLocalLessons = localDb.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='lecture_lessons'").get();
+  if (hasLocalLessons) {
+    const lessons = localDb.prepare('SELECT * FROM lecture_lessons ORDER BY id').all();
+    if (lessons.length > 0) {
+      const lessonStatements = lessons.map(ll => ({
+        sql: `INSERT INTO lecture_lessons (id, lecture_id, duration_minutes, lesson_json, updated_at)
+              VALUES (?, ?, ?, ?, ?)
+              ON CONFLICT(lecture_id) DO UPDATE SET
+                duration_minutes=excluded.duration_minutes,
+                lesson_json=excluded.lesson_json,
+                updated_at=excluded.updated_at`,
+        args: [ll.id, ll.lecture_id, ll.duration_minutes, ll.lesson_json, ll.updated_at]
+      }));
+      await withRetry(() => turso.batch(lessonStatements, 'write'), 'Sync lecture_lessons');
+      console.log(`  Synced ${lessons.length} interactive lecture lessons.`);
+    }
   }
 
   console.log('\nVerifying Turso row counts...');

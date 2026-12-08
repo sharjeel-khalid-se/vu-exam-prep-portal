@@ -1,9 +1,10 @@
-import { InteractiveLesson } from '../types';
+import type { InteractiveLesson } from '../types';
 
 export const cs504Lecture1: InteractiveLesson = {
   subjectSlug: 'cs504',
   lectureNumber: 1,
   durationMinutes: 35,
+  source: 'authored',
   title: {
     roman: 'Software Engineering ka Taaruf, Software Crisis & Bunyadi Asool',
     en: 'Introduction to Software Engineering, Software Crisis & Core Principles',
@@ -18,6 +19,24 @@ export const cs504Lecture1: InteractiveLesson = {
     en:
       'Welcome to class! Today we are not memorizing dry definitions. Instead, we will discover why the tech industry hit a massive wall in the 1960s, why "Software Engineering" was born, and how engineers balance cost, time, and quality in 35 crisp minutes.',
   },
+  objectives: [
+    {
+      roman: '1960s ke Software Crisis ki asli wajah samajhna aur IEEE definition seekhna.',
+      en: 'Understand the root cause of the 1960s Software Crisis and the IEEE definition of Software Engineering.',
+    },
+    {
+      roman: 'Software ke 3 ajza (Program + Data + Documentation) pehchanna.',
+      en: 'Identify the three constituents of software (Program + Data + Documentation).',
+    },
+    {
+      roman: 'Hardware wear-out vs. Software deterioration ka farq live curve se dekhna.',
+      en: 'Compare Hardware physical wear-out vs. Software change-based deterioration.',
+    },
+    {
+      roman: 'Balancing Act aur Law of Diminishing Returns ko numerical/real examples se samajhna.',
+      en: 'Apply the Law of Balancing Act and Law of Diminishing Returns to project quality and cost.',
+    },
+  ],
   takeaways: [
     {
       roman: 'Software Crisis (1960s): Hardware tez ho gaya magar software late, mehnga aur buggy ban raha tha.',
@@ -36,6 +55,48 @@ export const cs504Lecture1: InteractiveLesson = {
       en: 'Balancing Act & Diminishing Returns: Chasing 100% perfection spikes cost exponentially, so engineers aim for optimal "good enough" quality.',
     },
   ],
+  revisionItems: [
+    {
+      category: 'MUST_MEMORIZE',
+      title: { roman: 'IEEE Software Engineering Definition', en: 'IEEE Definition of Software Engineering' },
+      detail: {
+        roman: 'Systematic, disciplined, quantifiable approach ka itlaq software ki development, operation aur maintenance par.',
+        en: 'The application of a systematic, disciplined, quantifiable approach to the development, operation, and maintenance of software.',
+      },
+    },
+    {
+      category: 'MUST_MEMORIZE',
+      title: { roman: 'Software ke 3 Constituents', en: 'Three Constituents of Software' },
+      detail: {
+        roman: 'Software = Programs (Code) + Data Structures + Documentation.',
+        en: 'Software = Programs (instructions) + Data structures + Documentation.',
+      },
+    },
+    {
+      category: 'MUST_UNDERSTAND',
+      title: { roman: 'Software Deterioration vs Wear Out', en: 'Software Deterioration vs. Wear Out' },
+      detail: {
+        roman: 'Hardware zang/friction se ghista hai; software bar bar Change Requests aur complex interactions se kharab hota hai.',
+        en: 'Hardware wears out physically; software deteriorates logically when repeated change requests introduce bugs.',
+      },
+    },
+    {
+      category: 'EXAM_IMPORTANT',
+      title: { roman: 'Law of Balancing Act & Diminishing Returns', en: 'Law of Balancing Act & Diminishing Returns' },
+      detail: {
+        roman: 'Balancing pairs: Cost vs Quality, Time vs Functionality, Maintainability vs Speed. Diminishing returns par "good enough" quality target hoti hai.',
+        en: 'Balance Cost vs Quality, Time vs Functionality, Maintainability vs Speed. Aim for "good enough" quality before cost spikes exponentially.',
+      },
+    },
+    {
+      category: 'EXTRA_KNOWLEDGE',
+      title: { roman: 'Hardware Bathtub Curve', en: 'Hardware Bathtub Curve' },
+      detail: {
+        roman: 'Bathtub shape mein shuru mein infant mortality, beech mein useful life, aur aakhir mein physical wear-out aata hai.',
+        en: 'Shows early infant-mortality defects, a flat useful-life plateau, and rising failures during physical wear-out.',
+      },
+    },
+  ],
   segments: [
     {
       id: 'crisis-story',
@@ -48,23 +109,24 @@ export const cs504Lecture1: InteractiveLesson = {
       teacherTalk: [
         {
           roman:
-            'Sochain aap ek builder hain. Kal tak aap sirf 1-kamray ki jhopri banate thay (bina naqshay ke). Achanak client kehta hai: "Mujhe 50-manzila plaza chahiye!" Agar aap wohi jhopri wala bina plan tareeqa lagayein, to building giray gi ya nahi?',
+            'Sochain aap ek builder hain. Kal tak aap sirf 1-kamray ki jhopri banate thay (bina naqshay ke). Achanak client kehta hai: "Mujhe 50-manzila plaza chahiye!" Agar aap wohi bina plan tareeqa lagayein, to building giray gi ya nahi?',
           en:
-            'Imagine you are a builder used to constructing 1-room huts without blueprints. Suddenly, clients demand 50-story skyscrapers! If you use the same ad-hoc habits without engineering discipline, what happens? Cost explodes and walls collapse.',
+            'Imagine you are a builder used to constructing 1-room huts without blueprints. Suddenly, clients demand 50-story skyscrapers! If you use the same ad-hoc habits without engineering discipline, cost explodes and walls collapse.',
         },
         {
           roman:
             '1960s mein bilkul yahi hua! Hardware super powerful ho gaya, logon ne baray software mangay, magar programmers bina kisi discipline ke coding karte thay. Nateeja: projects late, budget se bahar, aur crashes — isay "Software Crisis" kaha gaya!',
           en:
-            'That exact disaster hit computing in the early 1960s. Hardware became much more powerful, triggering huge, complex software demands. Ad-hoc, unsystematic coding led to delayed schedules, blown budgets, and unreliable software — known as the Software Crisis.',
+            'That exact disaster hit computing in the early 1960s. Hardware became much more powerful, triggering huge, complex software demands. Ad-hoc coding led to delayed schedules, blown budgets, and unreliable software — known as the Software Crisis.',
         },
       ],
       callout: {
         tone: 'pause',
+        badge: 'EXAM_IMPORTANT',
         label: { roman: 'Rukein aur Sochein!', en: 'Wait — Pause & Think!' },
         body: {
-          roman: 'Kya "Software Crisis" ka matlab yeh tha ke computers kharab ho gaye thay? Nahi! Asal masla software banane ka ghair-munazzam tareeqa tha.',
-          en: 'Did "Software Crisis" mean hardware was failing? No! The root cause was unsystematic software development techniques.',
+          roman: 'Software Crisis early 60s mein aaya aur iski bunyadi wajah "unsystematic software development technique" thi — na ke hardware ki kharabi.',
+          en: 'The Software Crisis appeared in the early 1960s, primarily caused by unsystematic software development techniques — not failing hardware.',
         },
       },
       visual: {
@@ -86,21 +148,15 @@ export const cs504Lecture1: InteractiveLesson = {
           en: 'Quick Class Poll: What was the PRIMARY underlying cause of the 1960s Software Crisis?',
         },
         options: [
-          {
-            id: 'a',
-            text: { roman: 'Hardware jaldi jal jata tha', en: 'Hardware physically burned out too fast' },
-          },
+          { id: 'a', text: { roman: 'Hardware jaldi jal jata tha', en: 'Hardware physically burned out too fast' } },
           {
             id: 'b',
             text: {
-              roman: 'Bina plan aur discipline ke software banana (unsystamatic techniques)',
+              roman: 'Bina plan aur discipline ke software banana (unsystematic techniques)',
               en: 'Unsystematic software development techniques for large complex systems',
             },
           },
-          {
-            id: 'c',
-            text: { roman: 'Internet ki speed kam thi', en: 'Slow internet bandwidth' },
-          },
+          { id: 'c', text: { roman: 'Internet ki speed kam thi', en: 'Slow internet bandwidth' } },
         ],
         correctId: 'b',
         reactionRight: {
@@ -108,8 +164,12 @@ export const cs504Lecture1: InteractiveLesson = {
           en: 'Spot on! Hardware capability raced ahead, while unsystematic coding habits collapsed under complexity.',
         },
         reactionWrong: {
-          roman: 'Qareeb thay, magar asli wajah "bina plan aur discipline ke coding" thi jab systems baray ho gaye.',
-          en: 'Not quite — the real culprit was unsystematic coding techniques failing as systems grew large.',
+          roman: 'Ghalat! Asli wajah hardware ya internet nahi balke bina plan aur discipline ke software banana tha.',
+          en: 'Not quite! Hardware and bandwidth were not the cause — ad-hoc, unsystematic coding was.',
+        },
+        simpleReexplanation: {
+          roman: 'Aasan lafzon mein: jab projects baray hue to bina naqshay aur planning ke code likhne se projects fail hone lagay — isi ko Software Crisis kehte hain.',
+          en: 'In simple words: writing large systems without blueprints, planning, or discipline caused delays and crashes.',
         },
         xp: 20,
       },
@@ -131,9 +191,9 @@ export const cs504Lecture1: InteractiveLesson = {
         },
         {
           roman:
-            'IEEE ke mutabiq Software Engineering ek "systematic, disciplined, quantifiable approach" hai jo software ki development, operation aur maintenance par lagayi jati hai. Neeche cards par click kar ke har hissay ko khol kar dekhein:',
+            'IEEE ke mutabiq Software Engineering ek "systematic, disciplined, quantifiable approach" hai. Neeche cards par click kar ke har pillar aur uska exam tag dekhein:',
           en:
-            'According to IEEE, Software Engineering is the application of a systematic, disciplined, quantifiable approach to developing, operating, and maintaining software. Click each card below to inspect the core building blocks:',
+            'According to IEEE, Software Engineering applies a systematic, disciplined, quantifiable approach. Click each card below to inspect every core pillar:',
         },
       ],
       visual: {
@@ -145,6 +205,7 @@ export const cs504Lecture1: InteractiveLesson = {
         items: [
           {
             badge: '01',
+            tag: 'MUST_MEMORIZE',
             accent: 'violet',
             title: { roman: 'Programs (Code)', en: 'Programs (Code)' },
             detail: {
@@ -154,6 +215,7 @@ export const cs504Lecture1: InteractiveLesson = {
           },
           {
             badge: '02',
+            tag: 'MUST_MEMORIZE',
             accent: 'blue',
             title: { roman: 'Data Structures', en: 'Data Structures' },
             detail: {
@@ -163,6 +225,7 @@ export const cs504Lecture1: InteractiveLesson = {
           },
           {
             badge: '03',
+            tag: 'MUST_MEMORIZE',
             accent: 'emerald',
             title: { roman: 'Documentation', en: 'Documentation' },
             detail: {
@@ -172,39 +235,35 @@ export const cs504Lecture1: InteractiveLesson = {
           },
           {
             badge: '04',
+            tag: 'EXAM_IMPORTANT',
             accent: 'amber',
-            title: { roman: 'Engineering Approach', en: 'Engineering Approach' },
+            title: { roman: 'Tools + Techniques + Processes', en: 'Tools + Techniques + Processes' },
             detail: {
-              roman: 'Processes, methods aur tools ka systematic istemal — sirf coding nahi!',
-              en: 'Combination of tools, techniques, and processes (never random trial-and-error).',
+              roman: 'Software Engineering bunyadi tor par tools, techniques aur processes ka majmooa hai!',
+              en: 'Software Engineering is fundamentally the combination of tools, techniques, and processes.',
             },
           },
         ],
       },
       task: {
-        kind: 'guess',
+        kind: 'fill-blank',
         prompt: {
-          roman: 'Sochain: Agar developer client ko sirf compiled code de de aur user manual / design docs gayab kar de, to kya yeh mukammal software kehlayega?',
-          en: 'Think: If a developer hands over compiled code with zero documentation or manuals, is it complete software?',
+          roman: 'Fill in the Blank (VU Exam Favorite): Software consists of Data, Program, and ______.',
+          en: 'Fill in the Blank (VU Exam Favorite): Software consists of Data, Program, and ______.',
         },
-        options: [
-          { id: 'yes', text: { roman: 'Haan, bas code chalna chahiye', en: 'Yes, running code is all that matters' } },
-          {
-            id: 'no',
-            text: {
-              roman: 'Nahi, software mein Data aur Documentation dono lazmi shamil hote hain',
-              en: 'No — software requires Code, Data, and Documentation together',
-            },
-          },
-        ],
-        correctId: 'no',
+        wordBank: ['Hardware', 'Documentation', 'Network', 'Compiler'],
+        correctWord: 'Documentation',
         reactionRight: {
-          roman: 'Bilkul! Bina documentation ke software ko maintain aur use karna almost namumkin ho jata hai.',
-          en: 'Correct! Without documentation and structured data, maintaining or operating software becomes chaotic.',
+          roman: 'Perfect! Data + Program + Documentation — yeh teeno mil kar mukammal software banate hain.',
+          en: 'Perfect! Data + Program + Documentation together constitute complete software.',
         },
         reactionWrong: {
-          roman: 'Yaad rakhein: Software = Code + Data + Documentation. Sirf code adhooora hai!',
-          en: 'Remember the VU formula: Software = Code + Data + Documentation. Code alone is incomplete.',
+          roman: 'Ghalat! Hardware, Network ya Compiler software ke constituents nahi hain. Sahi jawab "Documentation" hai.',
+          en: 'Incorrect! Hardware, Network, and Compiler are separate infrastructure/tools. The third constituent is Documentation.',
+        },
+        simpleReexplanation: {
+          roman: 'Aasan misaal: bina user manual aur design docs ke code ko baad mein koi doosra developer samajh ya maintain nahi kar sakta.',
+          en: 'Simple idea: without user guides and design documents, future engineers cannot safely maintain the code.',
         },
         xp: 20,
       },
@@ -242,8 +301,8 @@ export const cs504Lecture1: InteractiveLesson = {
       task: {
         kind: 'classify',
         prompt: {
-          roman: 'Mini Task: Har statement par click kar ke batayein ke yeh Traditional Hardware hai ya Software:',
-          en: 'Mini Task: Classify each trait as Traditional Hardware or Software:',
+          roman: 'Drag or Tap Task: Har statement ko sahi box (Traditional Hardware vs Software) mein daalein:',
+          en: 'Drag or Tap Task: Classify each trait into Traditional Hardware or Software:',
         },
         categoryA: { roman: 'Traditional Hardware', en: 'Traditional Hardware' },
         categoryB: { roman: 'Software', en: 'Software' },
@@ -283,7 +342,7 @@ export const cs504Lecture1: InteractiveLesson = {
       teacherTalk: [
         {
           roman:
-            'Class ka sab se mazedar hissa! Sochain client aata hai aur kehta hai: "Mujhe 100% Ferrari level ki quality chahiye, budget sirf Mehrans jitna hai, aur delivery kal subah chahiye!" Kya yeh mumkin hai? Kabhi nahi!',
+            'Class ka sab se mazedar hissa! Sochain client aata hai aur kehta hai: "Mujhe 100% Ferrari level ki quality chahiye, budget sirf cycle jitna hai, aur delivery kal subah chahiye!" Kya yeh mumkin hai? Kabhi nahi!',
           en:
             'Imagine a client demands Ferrari-grade quality on a bicycle budget by tomorrow morning. Impossible! Software Engineering is literally a Balancing Act between conflicting constraints.',
         },
@@ -304,11 +363,33 @@ export const cs504Lecture1: InteractiveLesson = {
       },
       callout: {
         tone: 'tip',
+        badge: 'MUST_MEMORIZE',
         label: { roman: 'Exam Tip', en: 'Exam Tip' },
         body: {
           roman: 'Short question aaye ke "Software Engineering is a Balancing Act" — to yeh 3 pairs zaroor likhein: Cost vs Quality, Time vs Functionality, Maintainability vs Execution Speed.',
           en: 'If asked how Software Engineering is a "Balancing Act", always list: Cost vs Quality, Time-to-Market vs Functionality, and Maintainability vs Speed.',
         },
+      },
+      task: {
+        kind: 'true-false',
+        prompt: {
+          roman: 'True or False: Software engineering mein client ko bina budget aur time barhaye ek hi waqt mein har feature aur 100% quality di ja sakti hai.',
+          en: 'True or False: Software engineers can deliver maximum scope and 100% quality without increasing cost or schedule.',
+        },
+        correct: false,
+        reactionRight: {
+          roman: 'Bilkul sahi (False)! Resources mehdood hote hain, is liye hamesha Cost, Time aur Quality mein trade-off aur balancing karni parti hai.',
+          en: 'Spot on (False)! Limited resources force a continuous balancing act across cost, schedule, and quality.',
+        },
+        reactionWrong: {
+          roman: 'Ghalat! Yeh statement FALSE hai kyunki mehdood resources mein ek cheez barhane se doosri mutasir hoti hai.',
+          en: 'Incorrect! This is FALSE because finite resources force trade-offs between cost, schedule, and quality.',
+        },
+        simpleReexplanation: {
+          roman: 'Yad rakhein: agar deadline bohot kam karein ge to ya cost barhay gi ya quality kam hogi — isi ko Law of Balancing Act kehte hain.',
+          en: 'Remember: squeezing the schedule either raises cost or reduces quality — that is the Law of Balancing Act.',
+        },
+        xp: 20,
       },
     },
     {
@@ -344,8 +425,8 @@ export const cs504Lecture1: InteractiveLesson = {
       task: {
         kind: 'reveal-check',
         prompt: {
-          roman: 'Past Paper Challenge (5 Marks): Agar client 99.9% se 100% perfection mange to Law of Diminishing Returns ke mutabiq engineer kya faisla karega?',
-          en: 'Past Paper Challenge (5 Marks): Using the Law of Diminishing Returns, explain why engineers aim for "good enough" instead of absolute perfection.',
+          roman: 'Past Paper Scenario (5 Marks): Agar client 99.9% se 100% perfection mange to Law of Diminishing Returns ke mutabiq engineer kya faisla karega?',
+          en: 'Past Paper Scenario (5 Marks): Using the Law of Diminishing Returns, explain why engineers aim for "good enough" instead of absolute perfection.',
         },
         hint: {
           roman: 'Hint: Ek optimal point ke baad mazeed effort aur cost ka quality par asar sochein.',
@@ -361,17 +442,17 @@ export const cs504Lecture1: InteractiveLesson = {
     {
       id: 'boss-sprint',
       minutes: 4,
-      tag: { roman: '6. Final Class Sprint', en: '6. Final Class Sprint' },
+      tag: { roman: '6. Term Matching & Wrap-Up', en: '6. Term Matching & Wrap-Up' },
       title: {
-        roman: 'Class Over Summary — Ab Exam Ke Liye 100% Ready!',
-        en: 'Wrap-Up Sprint — Ready for Exam Questions!',
+        roman: 'Match-the-Following & Quick Comparison — Ab Final Assessment Ki Bari!',
+        en: 'Match-the-Following & Comparison — Ready for Final Assessment!',
       },
       teacherTalk: [
         {
           roman:
-            'Mubarak ho! Aap ne sirf 35 minute mein poora Lecture 1 practical visuals aur live simulators ke saath complete kar liya. Neeche quick comparison table par ek nazar daalein aur phir seedha Quiz ya Q&A Review start karein!',
+            'Class khatam hone se pehle ek mazedaar Match-the-Following task karein taake Lecture 1 ke saaray concepts pakkay ho jayein, phir Final Revision & Assessment kholein!',
           en:
-            'Well done! You just mastered Lecture 1 in a focused 35-minute session. Scan this crisp cheat-sheet table below, then jump straight into the Lecture 1 Quiz or Q&A Review!',
+            'Before wrapping up, solve this quick Match-the-Following exercise to lock in every Lecture 1 term, then open the Final Revision & Assessment!',
         },
       ],
       visual: {
@@ -397,26 +478,112 @@ export const cs504Lecture1: InteractiveLesson = {
         ],
       },
       task: {
-        kind: 'guess',
+        kind: 'match',
         prompt: {
-          roman: 'Final Boss Check: Software Engineering bunyadi tor par kin 3 cheezon ka majmooa hai? (VU Past Paper MCQ)',
-          en: 'Final Boss Check: Software Engineering is fundamentally the combination of tools, techniques, and ______?',
+          roman: 'Match-the-Following: Har left term par click karein aur usay sahi right concept se match karein:',
+          en: 'Match-the-Following: Click a term on the left and match it with its concept on the right:',
         },
-        options: [
-          { id: 'a', text: { roman: 'Hardware', en: 'Hardware' } },
-          { id: 'b', text: { roman: 'Processes', en: 'Processes' } },
-          { id: 'c', text: { roman: 'Marketing', en: 'Marketing' } },
+        pairs: [
+          {
+            id: 'p1',
+            left: { roman: 'Software Crisis (1960s)', en: 'Software Crisis (1960s)' },
+            right: { roman: 'Unsystematic coding se projects late aur over-budget', en: 'Late, over-budget projects from ad-hoc coding' },
+          },
+          {
+            id: 'p2',
+            left: { roman: 'Software Deterioration', en: 'Software Deterioration' },
+            right: { roman: 'Bar bar Change Requests se defects barhna', en: 'Rising defects caused by repeated change requests' },
+          },
+          {
+            id: 'p3',
+            left: { roman: 'Balancing Act', en: 'Balancing Act' },
+            right: { roman: 'Cost, Time aur Quality mein tawazun', en: 'Trading off Cost, Schedule, and Quality' },
+          },
+          {
+            id: 'p4',
+            left: { roman: 'Diminishing Returns', en: 'Diminishing Returns' },
+            right: { roman: 'Ek hadd ke baad extra effort se bohat kam faida', en: 'Tiny extra gain after optimal quality threshold' },
+          },
         ],
-        correctId: 'b',
-        reactionRight: {
-          roman: '10/10! Tools + Techniques + Processes = Software Engineering. Aap Lecture 1 Quiz ke liye bilkul tayar hain!',
-          en: '10/10! Tools + Techniques + Processes = Software Engineering. You are ready to ace the Lecture 1 Quiz!',
-        },
-        reactionWrong: {
-          roman: 'Yaad rakhein: Tools + Techniques + Processes! Yeh bohat common past paper MCQ hai.',
-          en: 'Remember: Tools + Techniques + Processes! That is a classic VU past paper MCQ.',
-        },
-        xp: 30,
+        xp: 40,
+      },
+    },
+  ],
+  finalQuiz: [
+    {
+      id: 'fq1',
+      segmentId: 'crisis-story',
+      topicTag: { roman: 'Software Crisis', en: 'Software Crisis' },
+      prompt: {
+        roman: 'Software crisis kab samne aaya aur iski bunyadi wajah kya thi?',
+        en: 'Software crisis appeared in ______ and its primary underlying cause was ______.',
+      },
+      options: [
+        { id: 'a', text: { roman: 'Early 60s, Software development technique', en: 'Early 60s, Software development technique' } },
+        { id: 'b', text: { roman: 'Early 50s, Hardware failures', en: 'Early 50s, Hardware failures' } },
+        { id: 'c', text: { roman: 'Early 80s, Slow networks', en: 'Early 80s, Network bottlenecks' } },
+      ],
+      correctId: 'a',
+      explanation: {
+        roman: 'Early 1960s mein tez hardware ki wajah se baray systems mange gaye magar purani ghair-munazzam development techniques fail ho gayin.',
+        en: 'In the early 1960s, rapid hardware growth created huge software demands that ad-hoc development techniques could not handle.',
+      },
+    },
+    {
+      id: 'fq2',
+      segmentId: 'what-is-se',
+      topicTag: { roman: 'SE Fundamentals', en: 'SE Fundamentals' },
+      prompt: {
+        roman: 'Software Engineering bunyadi tor par tools, techniques aur ______ ka majmooa hai.',
+        en: 'Software Engineering is fundamentally the combination of tools, techniques, and ______.',
+      },
+      options: [
+        { id: 'a', text: { roman: 'Testing', en: 'Testing' } },
+        { id: 'b', text: { roman: 'Processes', en: 'Processes' } },
+        { id: 'c', text: { roman: 'Marketing', en: 'Marketing' } },
+      ],
+      correctId: 'b',
+      explanation: {
+        roman: 'Processes tools aur techniques ko ek munazzam framework mein jortay hain.',
+        en: 'Processes bind tools and techniques together into a disciplined engineering workflow.',
+      },
+    },
+    {
+      id: 'fq3',
+      segmentId: 'wear-out',
+      topicTag: { roman: 'Wear Out vs Deterioration', en: 'Wear Out vs. Deterioration' },
+      prompt: {
+        roman: 'Software physical hardware ki tarah ghisne ke bajaye deteriorate kyun hota hai?',
+        en: 'Why does software deteriorate rather than physically wear out?',
+      },
+      options: [
+        { id: 'a', text: { roman: 'Zyada chalane se CPU garam ho jata hai', en: 'Overheating after repeated execution' } },
+        { id: 'b', text: { roman: 'Multiple change requests components mein naye defects dalti hain', en: 'Multiple change requests introduce errors in component interactions' } },
+        { id: 'c', text: { roman: 'Spare parts nahi milte', en: 'Spare parts become harder to order' } },
+      ],
+      correctId: 'b',
+      explanation: {
+        roman: 'Har change request code aur design ko mazeed complex karti hai, jis se naye side-effect bugs paida hote hain.',
+        en: 'Each change request adds complexity and introduces unintended side-effect defects across interacting components.',
+      },
+    },
+    {
+      id: 'fq4',
+      segmentId: 'diminishing-returns',
+      topicTag: { roman: 'Economics of Quality', en: 'Economics of Quality' },
+      prompt: {
+        roman: 'Ek munasib quality level par pahunchne ke baad hum perfection ke peeche kyun nahi bhagte?',
+        en: 'After reaching a reasonable level of quality, why do we not keep pushing endlessly for perfection?',
+      },
+      options: [
+        { id: 'a', text: { roman: 'Law of Diminishing Returns ki wajah se', en: 'Because of the Law of Diminishing Returns' } },
+        { id: 'b', text: { roman: 'Saturated law ki wajah se', en: 'Because of the Saturated law' } },
+        { id: 'c', text: { roman: 'Hardware limit ki wajah se', en: 'Because hardware prevents updates' } },
+      ],
+      correctId: 'a',
+      explanation: {
+        roman: 'Law of Diminishing Returns ke mutabiq ek optimal hadd ke baad mazeed effort bohat kam quality barhata hai magar cost bohot badha deta hai.',
+        en: 'Per the Law of Diminishing Returns, effort past the optimal point brings tiny quality gains at huge extra cost.',
       },
     },
   ],
