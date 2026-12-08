@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
-  Shuffle, Clock, BookOpen, ArrowRight, FileText, Edit3,
-  Layers, Info, ShieldCheck, CheckCircle2, ChevronRight, Home, Sparkles, HelpCircle, GraduationCap
+  Clock, BookOpen, ArrowRight, FileText, Edit3,
+  Layers, Info, ShieldCheck, CheckCircle2, ChevronRight, Home, HelpCircle, GraduationCap
 } from 'lucide-react';
 import { queryOne, queryAll } from '@/lib/db';
 
@@ -217,11 +217,39 @@ export default async function SubjectPage({ params }: { params: Promise<{ slug: 
             <span className="text-[11px] text-sky-700 font-medium">Instructor: Komal Khawer (cs504@vu.edu.pk)</span>
           </div>
           <p className="leading-relaxed">
-            <strong>Midterm Pattern (Commencing Dec 07, 2026):</strong> Syllabus: <strong>Lectures 1 to 18</strong> &nbsp;&bull;&nbsp; Total Marks: 38 (60 Mins) &nbsp;&bull;&nbsp; Section A: 27 MCQs (Best 22 = 22m) &nbsp;&bull;&nbsp; Section B: 3 Short (3m, Attempt max 2) &amp; 3 Long (5m, Attempt max 2).
+            <strong>Midterm Pattern (Commencing Dec 07, 2026):</strong> Syllabus: <strong>Lectures 1 to 18</strong> &nbsp;&bull;&nbsp; Total: 30 Marks (38 Raw Paper Marks, 60 Mins) &nbsp;&bull;&nbsp; Section A: 27 MCQs (Best 22 = 22m) &nbsp;&bull;&nbsp; Section B: 3 Short (3m, Attempt max 2) &amp; 3 Long (5m, Attempt max 2).
           </p>
           <p className="text-sky-800 leading-relaxed">
             <strong>Assessment Scheme (100%):</strong> Semester Work (40%: Quizzes/GDBs/Assignments/Projects 10–20% + Mid Semester Exam 20–30%) &nbsp;&bull;&nbsp; End Semester Examination (60%).
           </p>
+        </div>
+      )}
+
+      {!isCs403p && !isCs304p && (
+        <div className="rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-50 via-white to-blue-50/40 p-5 sm:p-6 text-xs text-slate-700 space-y-3 shadow-xs">
+          <div className="flex items-center justify-between flex-wrap gap-2">
+            <div className="flex items-center gap-2 font-extrabold text-sm text-slate-900">
+              <ShieldCheck className="w-4 h-4 text-blue-600 shrink-0" />
+              <span>Approved Paper Pattern &mdash; Fall 2026 Mid Semester Examinations</span>
+            </div>
+            <span className="text-[11px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full">
+              60 Minutes &bull; 30 Marks (38 Raw)
+            </span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 leading-relaxed">
+            <div className="rounded-xl border border-slate-200 bg-white p-3.5 space-y-1.5">
+              <div className="font-bold text-slate-900">Mid-Term Paper Structure</div>
+              <p><strong>1. Total &amp; Duration:</strong> Maximum/Total of <strong>30 marks</strong> (scaled from 38 raw paper marks) in <strong>60 minutes</strong>.</p>
+              <p><strong>2. Section A (Objective &mdash; 22 Marks):</strong> Contains <strong>27 MCQs</strong>, out of which <strong>best 22 MCQs</strong> are considered for grading.</p>
+              <p><strong>3. Section B (Subjective &mdash; 16 Marks):</strong> Contains <strong>3 questions of 3 marks</strong> and <strong>3 questions of 5 marks</strong>. Student must attempt <strong>at max 2 questions</strong> from each subjective type.</p>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-white p-3.5 space-y-1.5">
+              <div className="font-bold text-slate-900">Fall 2026 Assessment Scheme (100%)</div>
+              <p><strong>i. Semester Work (40%):</strong> Quizzes / Graded Discussion Boards (GDBs) / Assignments / Presentations / Term Papers / Short Projects (<strong>10&ndash;20%</strong>) + Mid Semester Exam.</p>
+              <p><strong>ii. End Semester Examination (60%):</strong> <strong>60% marks</strong>.</p>
+              <p className="text-slate-500 pt-0.5">Grand Total: <strong>100% marks</strong> &bull; Course Midterm Scope: <strong>{midtermSyllabus}</strong>.</p>
+            </div>
+          </div>
         </div>
       )}
 
@@ -265,7 +293,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ slug: 
 
               <div>
                 <h3 className="text-lg font-bold text-slate-900">Mid-Term Examination Simulation</h3>
-                <p className="text-xs text-slate-500 mt-1">Total Marks: 38 &nbsp;&bull;&nbsp; Best attempt selection rule applies</p>
+                <p className="text-xs text-slate-500 mt-1">Total: 30 Marks (38 Raw: Sec A 22 + Sec B 16) &nbsp;&bull;&nbsp; Best attempt &amp; max-2 choice rules</p>
                 <div className="text-xs text-blue-700 font-semibold mt-1 flex items-center gap-1.5">
                   <BookOpen className="w-3.5 h-3.5 text-blue-600" />
                   <span>Syllabus: {midtermSyllabus}</span>
@@ -285,26 +313,30 @@ export default async function SubjectPage({ params }: { params: Promise<{ slug: 
                   </thead>
                   <tbody className="divide-y divide-slate-100 text-slate-700">
                     <tr>
-                      <td className="py-2.5 px-3 font-semibold text-slate-900">MCQs</td>
+                      <td className="py-2.5 px-3 font-semibold text-slate-900">Sec A: Objective (MCQs)</td>
                       <td className="py-2.5 px-3">27</td>
                       <td className="py-2.5 px-3">Best 22</td>
                       <td className="py-2.5 px-3 text-right font-bold text-slate-900">22</td>
                     </tr>
                     <tr>
-                      <td className="py-2.5 px-3 font-semibold text-slate-900">Short Questions (3m)</td>
+                      <td className="py-2.5 px-3 font-semibold text-slate-900">Sec B: Short Qs (3m)</td>
                       <td className="py-2.5 px-3">3</td>
-                      <td className="py-2.5 px-3">Best 2 &times; 3</td>
+                      <td className="py-2.5 px-3">Max 2 &times; 3</td>
                       <td className="py-2.5 px-3 text-right font-bold text-slate-900">6</td>
                     </tr>
                     <tr>
-                      <td className="py-2.5 px-3 font-semibold text-slate-900">Long Questions (5m)</td>
+                      <td className="py-2.5 px-3 font-semibold text-slate-900">Sec B: Long Qs (5m)</td>
                       <td className="py-2.5 px-3">3</td>
-                      <td className="py-2.5 px-3">Best 2 &times; 5</td>
+                      <td className="py-2.5 px-3">Max 2 &times; 5</td>
                       <td className="py-2.5 px-3 text-right font-bold text-slate-900">10</td>
                     </tr>
-                    <tr className="bg-slate-50 font-bold">
-                      <td colSpan={3} className="py-2.5 px-3 text-slate-900">Total Paper Marks</td>
-                      <td className="py-2.5 px-3 text-right text-blue-700 font-extrabold">38 Marks</td>
+                    <tr className="bg-slate-50/80 font-semibold">
+                      <td colSpan={3} className="py-2 px-3 text-slate-700">Raw Paper Total (Sec A 22 + Sec B 16)</td>
+                      <td className="py-2 px-3 text-right text-slate-900 font-bold">38 Marks</td>
+                    </tr>
+                    <tr className="bg-blue-50/70 font-bold">
+                      <td colSpan={3} className="py-2.5 px-3 text-slate-900">Fall 2026 Mid-Term Total (Scaled)</td>
+                      <td className="py-2.5 px-3 text-right text-blue-700 font-extrabold">30 Marks</td>
                     </tr>
                   </tbody>
                 </table>

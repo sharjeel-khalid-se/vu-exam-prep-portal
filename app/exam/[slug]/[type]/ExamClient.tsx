@@ -4,10 +4,10 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import {
   Trophy, ThumbsUp, BookOpen, FileText, RotateCcw,
-  Flag, ChevronsLeft, ChevronsRight, ArrowLeft, ArrowRight,
+  Flag, ChevronsLeft, ChevronsRight, ArrowLeft,
   Save, Check, X, Lightbulb, User, GraduationCap, ClipboardList,
   AlertTriangle, CheckCircle2, Undo, Redo, Clock,
-  Layers, ChevronLeft, ChevronRight,
+  Layers, ChevronLeft, ChevronRight, Info, Lock, Trash2,
 } from 'lucide-react';
 import MathText, { splitRomanUrdu } from '@/app/MathText';
 
@@ -23,15 +23,38 @@ interface SubjQ {
   marks: number; time_minutes: number;
 }
 interface ExamConfig {
-  mcqTotal: number; mcqCount: number;
-  shortTotal: number; shortCount: number;
-  longTotal: number; longCount: number;
-  duration: number; totalMarks: number; label: string;
+  mcqTotal: number; mcqCount: number; mcqMarks?: number;
+  shortTotal: number; shortCount: number; shortEachMarks?: number;
+  longTotal: number; longCount: number; longEachMarks?: number;
+  sectionAMarks?: number;
+  sectionBMarks?: number;
+  duration: number;
+  totalMarks: number;
+  scaledTotalMarks?: number;
+  label: string;
+  syllabus?: string;
 }
 type Section = 'mcq' | 'short' | 'long';
 
+function hasNonEmptyHtml(html?: string | null): boolean {
+  if (!html) return false;
+  const stripped = html
+    .replace(/<[^>]*>/g, '')
+    .replace(/&nbsp;/gi, ' ')
+    .trim();
+  return stripped.length > 0;
+}
+
 /* ─── Rich Text Toolbar ───────────────────────────────────── */
-function RichTextEditor({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+function RichTextEditor({
+  value,
+  onChange,
+  disabled = false,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  disabled?: boolean;
+}) {
   const editorRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -41,21 +64,22 @@ function RichTextEditor({ value, onChange }: { value: string; onChange: (v: stri
   }, [value]);
 
   const exec = (cmd: string, val?: string) => {
+    if (disabled) return;
     document.execCommand(cmd, false, val);
     editorRef.current?.focus();
     onChange(editorRef.current?.innerHTML ?? '');
   };
 
   return (
-    <div className="border border-gray-300 rounded">
+    <div className={`border border-gray-300 rounded ${disabled ? 'opacity-60 bg-gray-50' : ''}`}>
       {/* Toolbar */}
       <div className="flex flex-wrap items-center gap-0.5 bg-gray-100 border-b border-gray-300 p-1">
         {[
           { icon: <Undo className="w-3.5 h-3.5" />, cmd: 'undo', title: 'Undo' },
           { icon: <Redo className="w-3.5 h-3.5" />, cmd: 'redo', title: 'Redo' },
         ].map(b => (
-          <button key={b.cmd} onMouseDown={e => { e.preventDefault(); exec(b.cmd); }}
-            title={b.title} className="p-1.5 hover:bg-gray-200 rounded text-slate-700 flex items-center justify-center">{b.icon}</button>
+          <button key={b.cmd} type="button" disabled={disabled} onMouseDown={e => { e.preventDefault(); exec(b.cmd); }}
+            title={b.title} className="p-1.5 hover:bg-gray-200 rounded text-slate-700 flex items-center justify-center disabled:cursor-not-allowed">{b.icon}</button>
         ))}
         <div className="w-px h-5 bg-gray-300 mx-1" />
         {[
@@ -64,8 +88,8 @@ function RichTextEditor({ value, onChange }: { value: string; onChange: (v: stri
           { icon: <u>U</u>, cmd: 'underline', title: 'Underline' },
           { icon: <s>S</s>, cmd: 'strikeThrough', title: 'Strikethrough' },
         ].map((b, i) => (
-          <button key={i} onMouseDown={e => { e.preventDefault(); exec(b.cmd); }}
-            title={b.title} className="px-2 py-1 text-sm hover:bg-gray-200 rounded">{b.icon}</button>
+          <button key={i} type="button" disabled={disabled} onMouseDown={e => { e.preventDefault(); exec(b.cmd); }}
+            title={b.title} className="px-2 py-1 text-sm hover:bg-gray-200 rounded disabled:cursor-not-allowed">{b.icon}</button>
         ))}
         <div className="w-px h-5 bg-gray-300 mx-1" />
         {[
@@ -74,28 +98,30 @@ function RichTextEditor({ value, onChange }: { value: string; onChange: (v: stri
           { icon: '≡', cmd: 'justifyRight', title: 'Align Right' },
           { icon: '≡', cmd: 'justifyFull', title: 'Justify' },
         ].map((b, i) => (
-          <button key={i} onMouseDown={e => { e.preventDefault(); exec(b.cmd); }}
-            title={b.title} className="px-2 py-1 text-xs hover:bg-gray-200 rounded">{b.icon}</button>
+          <button key={i} type="button" disabled={disabled} onMouseDown={e => { e.preventDefault(); exec(b.cmd); }}
+            title={b.title} className="px-2 py-1 text-xs hover:bg-gray-200 rounded disabled:cursor-not-allowed">{b.icon}</button>
         ))}
         <div className="w-px h-5 bg-gray-300 mx-1" />
         {[
           { icon: '• ', cmd: 'insertUnorderedList', title: 'Bullet List' },
           { icon: '1.', cmd: 'insertOrderedList', title: 'Numbered List' },
         ].map((b, i) => (
-          <button key={i} onMouseDown={e => { e.preventDefault(); exec(b.cmd); }}
-            title={b.title} className="px-2 py-1 text-xs hover:bg-gray-200 rounded">{b.icon}</button>
+          <button key={i} type="button" disabled={disabled} onMouseDown={e => { e.preventDefault(); exec(b.cmd); }}
+            title={b.title} className="px-2 py-1 text-xs hover:bg-gray-200 rounded disabled:cursor-not-allowed">{b.icon}</button>
         ))}
         <button
           type="button"
+          disabled={disabled}
           onMouseDown={e => {
             e.preventDefault();
+            if (disabled) return;
             if (editorRef.current) {
               editorRef.current.innerHTML = '';
             }
             onChange('');
           }}
           title="Clear content"
-          className="p-1 hover:bg-red-50 text-slate-500 hover:text-red-600 rounded flex items-center gap-1 ml-auto text-xs font-medium"
+          className="p-1 hover:bg-red-50 text-slate-500 hover:text-red-600 rounded flex items-center gap-1 ml-auto text-xs font-medium disabled:cursor-not-allowed"
         >
           <RotateCcw className="w-3.5 h-3.5" /> Clear
         </button>
@@ -103,10 +129,12 @@ function RichTextEditor({ value, onChange }: { value: string; onChange: (v: stri
       {/* Editable area */}
       <div
         ref={editorRef}
-        contentEditable
+        contentEditable={!disabled}
         suppressContentEditableWarning
-        onInput={() => onChange(editorRef.current?.innerHTML ?? '')}
-        className="min-h-[160px] p-3 text-sm text-gray-800 focus:outline-none"
+        onInput={() => {
+          if (!disabled) onChange(editorRef.current?.innerHTML ?? '');
+        }}
+        className={`min-h-[160px] p-3 text-sm text-gray-800 focus:outline-none ${disabled ? 'cursor-not-allowed select-none' : ''}`}
         style={{ fontFamily: 'sans-serif', lineHeight: '1.6' }}
       />
     </div>
@@ -212,6 +240,7 @@ export default function ExamClient({
   const [flagged,   setFlagged]   = useState<Set<string>>(new Set());
   const [submitted, setSubmitted] = useState(false);
   const [showMobileSummary, setShowMobileSummary] = useState(false);
+  const [showPatternModal, setShowPatternModal] = useState(false);
 
   // Overall paper timer in seconds (60 min = 3600s, 90 min = 5400s)
   const [totalPaperSeconds, setTotalPaperSeconds] = useState(3600);
@@ -224,6 +253,61 @@ export default function ExamClient({
   const [syllabusLabel, setSyllabusLabel] = useState<string>('');
 
   const now = new Date();
+
+  /* ── Subjective max-attempt tracking (Section B choice rule) ── */
+  const isSubjAttempted = useCallback(
+    (sec: 'short' | 'long', index: number): boolean => {
+      const key = `${sec}-${index}`;
+      return (
+        hasNonEmptyHtml(savedSubj[key]) ||
+        !!subjRevealed[key] ||
+        (subjKnew[key] !== undefined && subjKnew[key] !== null)
+      );
+    },
+    [savedSubj, subjRevealed, subjKnew]
+  );
+
+  const getSubjAttemptedIndices = useCallback(
+    (sec: 'short' | 'long'): number[] => {
+      const list = sec === 'short' ? shorts : longs;
+      return list.map((_, i) => i).filter(i => isSubjAttempted(sec, i));
+    },
+    [shorts, longs, isSubjAttempted]
+  );
+
+  const activeSubjMax =
+    section === 'short'
+      ? (config?.shortCount ?? shorts.length)
+      : section === 'long'
+      ? (config?.longCount ?? longs.length)
+      : 0;
+  const activeSubjAttemptedIndices =
+    section === 'short' || section === 'long' ? getSubjAttemptedIndices(section) : [];
+  const isCurrentSubjAttempted = section !== 'mcq' && isSubjAttempted(section, currentSubj);
+  const isCurrentSubjLocked =
+    section !== 'mcq' &&
+    activeSubjMax > 0 &&
+    !isCurrentSubjAttempted &&
+    activeSubjAttemptedIndices.length >= activeSubjMax;
+
+  const handleClearSubjAttempt = (sec: 'short' | 'long', index: number) => {
+    const key = `${sec}-${index}`;
+    setStagedSubj(t => ({ ...t, [key]: '' }));
+    setSavedSubj(t => ({ ...t, [key]: '' }));
+    setSubjRevealed(r => {
+      const next = { ...r };
+      delete next[key];
+      return next;
+    });
+    setSubjKnew(k => {
+      const next = { ...k };
+      delete next[key];
+      return next;
+    });
+    setSaveWarning(null);
+    setSaveNotification('Attempt cleared — slot unlocked for swapping.');
+    setTimeout(() => setSaveNotification(null), 2500);
+  };
 
   /* ── Fetch exam data ── */
   const fetchExam = useCallback(async () => {
@@ -246,7 +330,31 @@ export default function ExamClient({
     setLoading(false);
   }, [slug, examType]);
 
-  useEffect(() => { fetchExam(); }, [fetchExam]);
+  useEffect(() => {
+    const t = setTimeout(() => {
+      void fetchExam();
+    }, 0);
+    return () => clearTimeout(t);
+  }, [fetchExam]);
+
+  const finishExam = useCallback(() => {
+    if (timerRef.current) clearInterval(timerRef.current);
+    // Commit currently active staged answer if present and within Section B attempt limits
+    setSavedMcq(prev => ({
+      ...prev,
+      ...(stagedMcq[currentMcq] !== undefined ? { [currentMcq]: stagedMcq[currentMcq] } : {})
+    }));
+    const subjKey = `${section}-${currentSubj}`;
+    if (section !== 'mcq' && !isCurrentSubjLocked && hasNonEmptyHtml(stagedSubj[subjKey])) {
+      setSavedSubj(prev => ({ ...prev, [subjKey]: stagedSubj[subjKey] }));
+    }
+    setSubmitted(true);
+  }, [stagedMcq, currentMcq, section, currentSubj, isCurrentSubjLocked, stagedSubj]);
+
+  const finishExamRef = useRef(finishExam);
+  useEffect(() => {
+    finishExamRef.current = finishExam;
+  }, [finishExam]);
 
   /* ── Overall paper countdown ── */
   useEffect(() => {
@@ -257,7 +365,7 @@ export default function ExamClient({
       setRemainingSeconds((prev) => {
         if (prev <= 1) {
           clearInterval(timerRef.current!);
-          finishExam();
+          finishExamRef.current();
           return 0;
         }
         return prev - 1;
@@ -268,20 +376,6 @@ export default function ExamClient({
       if (timerRef.current) clearInterval(timerRef.current);
     };
   }, [submitted, loading]);
-
-  const finishExam = () => {
-    if (timerRef.current) clearInterval(timerRef.current);
-    // Commit currently active staged answer if present
-    setSavedMcq(prev => ({
-      ...prev,
-      ...(stagedMcq[currentMcq] !== undefined ? { [currentMcq]: stagedMcq[currentMcq] } : {})
-    }));
-    const subjKey = `${section}-${currentSubj}`;
-    if (section !== 'mcq' && stagedSubj[subjKey]) {
-      setSavedSubj(prev => ({ ...prev, [subjKey]: stagedSubj[subjKey] }));
-    }
-    setSubmitted(true);
-  };
 
   /* ── Current key helpers ── */
   const currentKey = section === 'mcq'
@@ -295,13 +389,14 @@ export default function ExamClient({
       const saved  = savedMcq[currentMcq];
       return staged !== undefined && staged !== saved;
     } else {
+      if (isCurrentSubjLocked) return false;
       const subjKey = `${section}-${currentSubj}`;
       const staged = (stagedSubj[subjKey] ?? '').trim();
       const saved  = (savedSubj[subjKey] ?? '').trim();
-      const hasTyped = staged !== '' && staged !== '<p></p>' && staged !== '<br>';
+      const hasTyped = hasNonEmptyHtml(staged);
       return hasTyped && staged !== saved;
     }
-  }, [section, currentMcq, currentSubj, stagedMcq, savedMcq, stagedSubj, savedSubj]);
+  }, [section, currentMcq, currentSubj, stagedMcq, savedMcq, stagedSubj, savedSubj, isCurrentSubjLocked]);
 
   const canNavigate = (): boolean => {
     if (isCurrentUnsaved()) {
@@ -324,7 +419,22 @@ export default function ExamClient({
       }
     } else {
       const subjKey = `${section}-${currentSubj}`;
+      if (isCurrentSubjLocked) {
+        const typeLabel = section === 'short' ? 'Short (3-Mark)' : 'Long (5-Mark)';
+        setSaveWarning(`Maximum ${activeSubjMax} ${typeLabel} questions already attempted. Clear one of your saved attempts to save this question.`);
+        setTimeout(() => setIsSaving(false), 300);
+        return;
+      }
       const text = stagedSubj[subjKey] ?? '';
+      if (!hasNonEmptyHtml(text)) {
+        if (savedSubj[subjKey]) {
+          handleClearSubjAttempt(section, currentSubj);
+        } else {
+          setSaveWarning('Write your answer before saving, or skip to leave this question unattempted.');
+        }
+        setTimeout(() => setIsSaving(false), 300);
+        return;
+      }
       setSavedSubj(prev => ({ ...prev, [subjKey]: text }));
       setSaveWarning(null);
       setSaveNotification('Answer saved successfully!');
@@ -388,20 +498,53 @@ export default function ExamClient({
 
   /* ── Results ── */
   const calcResults = () => {
-    if (!config) return { mcqMarks: 0, shortMarks: 0, longMarks: 0, total: 0, mcqCorrect: 0, shortKnew: 0, longKnew: 0 };
+    if (!config) {
+      return {
+        mcqMarks: 0,
+        shortMarks: 0,
+        longMarks: 0,
+        sectionBMarks: 0,
+        total: 0,
+        scaledTotal: 0,
+        scaledOutOf: 30,
+        mcqCorrect: 0,
+        shortKnew: 0,
+        longKnew: 0,
+      };
+    }
+    const shortEach = config.shortEachMarks ?? 3;
+    const longEach = config.longEachMarks ?? 5;
     const mcqCorrect  = mcqs.filter((q, i) => savedMcq[i] === q.correct).length;
     const mcqMarks    = Math.min(mcqCorrect, config.mcqCount);
     const shortKnew   = shorts.filter((_, i) => subjKnew[`short-${i}`] === true).length;
-    const shortMarks  = Math.min(shortKnew, config.shortCount) * 3;
+    const shortMarks  = Math.min(shortKnew, config.shortCount) * shortEach;
     const longKnew    = longs.filter((_, i) => subjKnew[`long-${i}`] === true).length;
-    const longMarks   = Math.min(longKnew, config.longCount) * 5;
-    return { mcqMarks, shortMarks, longMarks, total: mcqMarks + shortMarks + longMarks, mcqCorrect, shortKnew, longKnew };
+    const longMarks   = Math.min(longKnew, config.longCount) * longEach;
+    const sectionBMarks = shortMarks + longMarks;
+    const total = mcqMarks + sectionBMarks;
+    const scaledOutOf = config.scaledTotalMarks ?? config.totalMarks;
+    const scaledTotal =
+      config.totalMarks > 0 && scaledOutOf !== config.totalMarks
+        ? Number(((total / config.totalMarks) * scaledOutOf).toFixed(1))
+        : total;
+    return {
+      mcqMarks,
+      shortMarks,
+      longMarks,
+      sectionBMarks,
+      total,
+      scaledTotal,
+      scaledOutOf,
+      mcqCorrect,
+      shortKnew,
+      longKnew,
+    };
   };
 
   /* ── Stats ── */
   const mcqAttempted   = Object.keys(savedMcq).length;
-  const shortAttempted = shorts.filter((_, i) => !!savedSubj[`short-${i}`] || subjRevealed[`short-${i}`]).length;
-  const longAttempted  = longs.filter((_, i)  => !!savedSubj[`long-${i}`]  || subjRevealed[`long-${i}`]).length;
+  const shortAttempted = getSubjAttemptedIndices('short').length;
+  const longAttempted  = getSubjAttemptedIndices('long').length;
   const totalAttempted = mcqAttempted + shortAttempted + longAttempted;
   const totalQ         = mcqs.length + shorts.length + longs.length;
 
@@ -431,13 +574,13 @@ export default function ExamClient({
           {examType === 'finalterm' ? 'Final-Term' : 'Mid-Term'} Content Not Yet Available
         </h2>
         <p className="text-amber-300 font-semibold text-sm mb-4">
-          {subjectCode} — {syllabusLabel || (examType === 'finalterm' ? 'Lectures 21 to 45' : 'Lectures 1 to 20')}
+          {subjectCode} — {syllabusLabel || (examType === 'finalterm' ? 'Lectures 23 to 45' : 'Lectures 1 to 22')}
         </p>
         <p className="text-slate-400 text-sm leading-relaxed mb-6">{emptyReason}</p>
         <div className="bg-slate-800 rounded-xl p-4 text-left text-xs text-slate-400 mb-6 space-y-1">
           <div className="text-slate-300 font-semibold mb-2">VU Exam Syllabus:</div>
-          <div className="flex items-center gap-1.5"><FileText className="w-3.5 h-3.5 text-purple-400" /> <span className="text-purple-300 font-medium">Mid-Term Exam</span> — Lectures 1 to 20</div>
-          <div className="flex items-center gap-1.5"><GraduationCap className="w-3.5 h-3.5 text-cyan-400" /> <span className="text-cyan-300 font-medium">Final-Term Exam</span> — Lectures 21 to 45</div>
+          <div className="flex items-center gap-1.5"><FileText className="w-3.5 h-3.5 text-purple-400" /> <span className="text-purple-300 font-medium">Mid-Term Exam</span> — Lectures 1 to 22 (CS504: 1–18, STA301: 1–21)</div>
+          <div className="flex items-center gap-1.5"><GraduationCap className="w-3.5 h-3.5 text-cyan-400" /> <span className="text-cyan-300 font-medium">Final-Term Exam</span> — Lectures 23 to 45 (CS504: 19–45, STA301: 22–45)</div>
           <div className="pt-2 text-slate-500 italic">Feed questions lecture by lecture to unlock this exam mode.</div>
         </div>
         <Link href={`/subjects/${slug}`} className="px-6 py-3 bg-purple-600 hover:bg-purple-500 rounded-xl text-white font-bold transition-colors inline-flex items-center gap-2">
@@ -573,14 +716,19 @@ export default function ExamClient({
 
             <div className="relative z-10 flex flex-col md:flex-row items-center gap-6 sm:gap-8">
               {/* Score Circular Badge */}
-              <div className="flex-shrink-0 flex flex-col items-center justify-center w-36 h-36 rounded-full bg-slate-950/80 border-4 border-slate-800 shadow-inner relative">
-                <grade.Icon className={`w-8 h-8 ${grade.iconCls}`} />
-                <span className="text-3xl font-extrabold tracking-tight mt-1 text-white">
+              <div className="flex-shrink-0 flex flex-col items-center justify-center w-40 h-40 rounded-full bg-slate-950/80 border-4 border-slate-800 shadow-inner relative text-center px-2">
+                <grade.Icon className={`w-7 h-7 ${grade.iconCls}`} />
+                <span className="text-3xl font-extrabold tracking-tight mt-0.5 text-white">
                   {pct}%
                 </span>
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                  {r.total} / {config.totalMarks} Marks
+                <span className="text-xs font-bold uppercase tracking-wider text-cyan-300">
+                  {r.scaledTotal} / {r.scaledOutOf} Marks
                 </span>
+                {r.scaledOutOf !== config.totalMarks && (
+                  <span className="text-[10px] font-medium text-slate-400">
+                    Raw: {r.total} / {config.totalMarks}
+                  </span>
+                )}
               </div>
 
               {/* Title & Description */}
@@ -595,7 +743,7 @@ export default function ExamClient({
                   {grade.desc}
                 </p>
                 <p className="text-xs text-purple-300 font-medium">
-                  {subjectCode} — {subjectName} • Syllabus: {syllabusLabel || (examType === 'finalterm' ? 'Lectures 21–45' : 'Lectures 1–20')}
+                  {subjectCode} — {subjectName} • Syllabus: {syllabusLabel || (examType === 'finalterm' ? 'Lectures 23–45' : 'Lectures 1–22')}
                 </p>
               </div>
 
@@ -637,36 +785,55 @@ export default function ExamClient({
             {/* Metrics Breakdown Grid */}
             <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-slate-800/80">
               <div className="bg-slate-950/60 rounded-xl p-3.5 border border-slate-800">
-                <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Total Score</div>
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  {r.scaledOutOf !== config.totalMarks ? 'Scaled Total' : 'Total Score'}
+                </div>
                 <div className="text-xl font-extrabold text-cyan-400 mt-0.5">
-                  {r.total} <span className="text-xs font-normal text-slate-500">/ {config.totalMarks}</span>
+                  {r.scaledTotal} <span className="text-xs font-normal text-slate-500">/ {r.scaledOutOf}</span>
+                </div>
+                <div className="text-[10px] text-slate-500 mt-0.5">
+                  {r.scaledOutOf !== config.totalMarks
+                    ? `Raw Paper: ${r.total} / ${config.totalMarks} Marks`
+                    : `${pct}% overall score`}
                 </div>
               </div>
 
               <div className="bg-slate-950/60 rounded-xl p-3.5 border border-slate-800">
-                <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">MCQ Marks</div>
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Section A: Objective</div>
                 <div className="text-xl font-extrabold text-cyan-400 mt-0.5">
                   {r.mcqMarks} <span className="text-xs font-normal text-slate-500">/ {config.mcqCount}</span>
                 </div>
-                <div className="text-[10px] text-slate-500 mt-0.5">{r.mcqCorrect} correct (best {config.mcqCount} counted)</div>
+                <div className="text-[10px] text-slate-500 mt-0.5">{r.mcqCorrect} correct (best {config.mcqCount} of {config.mcqTotal})</div>
               </div>
 
               <div className="bg-slate-950/60 rounded-xl p-3.5 border border-slate-800">
-                <div className="text-[11px] font-semibold uppercase tracking-wider text-emerald-400">Short Q Marks</div>
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-emerald-400">Section B: 3-Mark</div>
                 <div className="text-xl font-extrabold text-emerald-400 mt-0.5">
                   {r.shortMarks} <span className="text-xs font-normal text-slate-500">/ {config.shortCount * 3}</span>
                 </div>
-                <div className="text-[10px] text-slate-500 mt-0.5">{r.shortKnew} knew (best {config.shortCount} × 3)</div>
+                <div className="text-[10px] text-slate-500 mt-0.5">{r.shortKnew} credited (max {config.shortCount} of {config.shortTotal} &times; 3)</div>
               </div>
 
               <div className="bg-slate-950/60 rounded-xl p-3.5 border border-slate-800">
-                <div className="text-[11px] font-semibold uppercase tracking-wider text-purple-400">Long Q Marks</div>
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-purple-400">Section B: 5-Mark</div>
                 <div className="text-xl font-extrabold text-purple-400 mt-0.5">
                   {r.longMarks} <span className="text-xs font-normal text-slate-500">/ {config.longCount * 5}</span>
                 </div>
-                <div className="text-[10px] text-slate-500 mt-0.5">{r.longKnew} knew (best {config.longCount} × 5)</div>
+                <div className="text-[10px] text-slate-500 mt-0.5">{r.longKnew} credited (max {config.longCount} of {config.longTotal} &times; 5)</div>
               </div>
             </div>
+
+            {examType === 'midterm' && (
+              <div className="relative z-10 mt-3 rounded-xl bg-slate-950/70 border border-slate-800/90 px-4 py-3 text-[11px] text-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <span className="font-bold text-white">Approved Paper Pattern — Fall 2026:</span>{' '}
+                  Section A (Objective: {r.mcqMarks}/22) + Section B (Subjective: {r.sectionBMarks}/16) = <strong className="text-cyan-300">{r.total}/38 Raw</strong> &rarr; <strong className="text-amber-300">{r.scaledTotal}/30 Marks</strong> (60 Mins)
+                </div>
+                <div className="text-slate-400 shrink-0">
+                  Semester Work: 40% (Quizzes/GDBs/Assignments 10–20% + Mid-Term) &bull; End Semester: 60%
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Question-by-Question Review Header & Filters */}
@@ -1028,6 +1195,12 @@ export default function ExamClient({
   const currentTime  = section === 'mcq' ? (mcqQ?.time_minutes ?? 1) : (subjQ?.time_minutes ?? (section === 'short' ? 3 : 4));
 
   const pctAttempted = totalQ ? Math.round((totalAttempted / totalQ) * 100) : 0;
+  const subjSectionLabel = section === 'mcq'
+    ? 'Section A: Objective'
+    : section === 'short'
+    ? 'Section B: 3-Mark'
+    : 'Section B: 5-Mark';
+  const subjBaseOffset = section === 'short' ? mcqs.length : mcqs.length + shorts.length;
 
   return (
     <div className="h-screen w-screen bg-[#0f172a] flex flex-col select-none overflow-hidden" style={{ fontFamily: 'Arial, sans-serif' }}>
@@ -1040,19 +1213,28 @@ export default function ExamClient({
             {examType === 'finalterm'
               ? <><GraduationCap className="w-3 h-3 shrink-0" /> Final-Term</>
               : <><FileText className="w-3 h-3 shrink-0" /> Mid-Term</>
-            } — {syllabusLabel || (examType === 'finalterm' ? 'Lectures 21–45' : 'Lectures 1–20')}
+            } — {syllabusLabel || (examType === 'finalterm' ? 'Lectures 23–45' : 'Lectures 1–22')}
           </div>
         </div>
         {/* Circular Overall Paper Timer (centered) */}
         <div className="flex justify-center shrink-0">
           <CircularTimer remainingSeconds={remainingSeconds} totalSeconds={totalPaperSeconds} />
         </div>
-        {/* User info */}
+        {/* User info & Paper Pattern */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0 justify-end">
-          <div className="text-right text-[11px] text-slate-400 hidden sm:block">
+          <button
+            type="button"
+            onClick={() => setShowPatternModal(true)}
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] font-bold text-cyan-300 transition-colors cursor-pointer"
+            title="View Approved Paper Pattern"
+          >
+            <Info className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Paper Rules</span>
+          </button>
+          <div className="text-right text-[11px] text-slate-400 hidden lg:block">
             Login {now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}
           </div>
-          <div className="text-xs font-bold text-white leading-tight text-right hidden sm:block">
+          <div className="text-xs font-bold text-white leading-tight text-right hidden md:block">
             <div>GUEST</div><div>GUEST</div>
           </div>
           <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-slate-600 border-2 border-slate-500 flex items-center justify-center overflow-hidden">
@@ -1068,9 +1250,22 @@ export default function ExamClient({
           <span className="text-white font-semibold text-xs sm:text-sm whitespace-nowrap">
             Q: {qNumber}/{totalQAll}
           </span>
-          <span className="text-[10px] sm:text-xs bg-purple-900/60 px-1.5 py-0.5 rounded uppercase font-bold text-purple-200">
-            {section}
+          <span className="text-[10px] sm:text-xs bg-purple-900/70 px-2 py-0.5 rounded font-bold text-purple-100 whitespace-nowrap">
+            {subjSectionLabel}
           </span>
+          {section === 'mcq' ? (
+            <span className="hidden md:inline-flex text-[11px] bg-purple-950/60 border border-purple-400/30 px-2 py-0.5 rounded text-cyan-200 font-semibold whitespace-nowrap">
+              Best {config?.mcqCount ?? 22} of {config?.mcqTotal ?? mcqs.length} Counted
+            </span>
+          ) : (
+            <span className={`text-[10px] sm:text-[11px] px-2 py-0.5 rounded font-bold whitespace-nowrap border ${
+              activeSubjAttemptedIndices.length >= activeSubjMax
+                ? 'bg-emerald-500/20 border-emerald-300/60 text-emerald-100'
+                : 'bg-purple-950/60 border-purple-400/30 text-amber-200'
+            }`}>
+              Attempted: {activeSubjAttemptedIndices.length}/{activeSubjMax} Max
+            </span>
+          )}
         </div>
 
         {/* Mobile Grid Toggle Pill */}
@@ -1088,7 +1283,7 @@ export default function ExamClient({
             {currentMarks} M <span className="text-yellow-300">({currentTime}m)</span>
           </span>
           <button
-            onClick={() => setFlagged(f => { const n = new Set(f); n.has(currentKey) ? n.delete(currentKey) : n.add(currentKey); return n; })}
+            onClick={() => setFlagged(f => { const n = new Set(f); if (n.has(currentKey)) n.delete(currentKey); else n.add(currentKey); return n; })}
             className={`w-7 h-7 rounded-full flex items-center justify-center font-extrabold text-sm transition-colors ${flagged.has(currentKey) ? 'bg-yellow-400 text-black' : 'bg-yellow-500/40 text-yellow-300 hover:bg-yellow-400 hover:text-black'}`}
             title="Flag question"
           >!</button>
@@ -1111,19 +1306,28 @@ export default function ExamClient({
           </div>
 
           {/* Answer label */}
-          <div className="bg-[#6d28d9] px-4 py-1.5 shrink-0 flex items-center justify-between">
-            <span className="text-white font-semibold text-sm">Answer</span>
-            {section !== 'mcq' && (
+          <div className="bg-[#6d28d9] px-4 py-1.5 shrink-0 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="text-white font-semibold text-sm">Answer</span>
+              {section !== 'mcq' && isCurrentSubjAttempted && (
+                <span className="text-[10px] font-bold bg-emerald-500/25 text-emerald-100 border border-emerald-300/40 px-2 py-0.5 rounded-full">
+                  Counted Attempt ({activeSubjAttemptedIndices.length}/{activeSubjMax} max)
+                </span>
+              )}
+              {section !== 'mcq' && isCurrentSubjLocked && (
+                <span className="text-[10px] font-bold bg-amber-500/30 text-amber-100 border border-amber-300/50 px-2 py-0.5 rounded-full inline-flex items-center gap-1">
+                  <Lock className="w-3 h-3" /> Slot Full ({activeSubjAttemptedIndices.length}/{activeSubjMax})
+                </span>
+              )}
+            </div>
+            {section !== 'mcq' && (isCurrentSubjAttempted || hasNonEmptyHtml(stagedSubj[subjKey])) && (
               <button
                 type="button"
-                onClick={() => {
-                  setStagedSubj(t => ({ ...t, [subjKey]: '' }));
-                  setSavedSubj(t => ({ ...t, [subjKey]: '' }));
-                }}
-                className="text-xs text-purple-200 hover:text-white flex items-center gap-1 font-medium transition-colors"
-                title="Clear answer text"
+                onClick={() => handleClearSubjAttempt(section, currentSubj)}
+                className="text-xs text-purple-200 hover:text-white flex items-center gap-1 font-medium transition-colors cursor-pointer"
+                title="Clear saved attempt and free slot"
               >
-                <RotateCcw className="w-3 h-3" /> Clear Answer
+                <RotateCcw className="w-3 h-3" /> {isCurrentSubjAttempted ? 'Clear / Unsave Attempt' : 'Clear Answer'}
               </button>
             )}
           </div>
@@ -1246,11 +1450,53 @@ export default function ExamClient({
           {/* ── Subjective Answer Area ── */}
           {section !== 'mcq' && subjQ && (
             <div className="flex-1 p-3 bg-white">
+              {/* Max-2 Attempt Lock Banner (Section B Rule) */}
+              {isCurrentSubjLocked && (
+                <div className="mb-3 p-3.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-950 text-xs space-y-2.5 shadow-xs">
+                  <div className="flex items-start gap-2">
+                    <Lock className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+                    <div className="space-y-1">
+                      <div className="font-extrabold text-sm text-amber-900">
+                        Maximum {activeSubjMax} of {subjList.length} {section === 'short' ? '3-Mark Short' : '5-Mark Long'} Questions Attempted
+                      </div>
+                      <p className="text-amber-800 leading-relaxed">
+                        Per the paper pattern, you can attempt at max <strong>{activeSubjMax}</strong> questions from this subjective type. Clear one of your saved attempts below if you want to swap and attempt Q{subjBaseOffset + currentSubj + 1} instead.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    {activeSubjAttemptedIndices.map((idx) => (
+                      <div key={idx} className="inline-flex items-center gap-1 bg-white border border-amber-300 rounded-lg px-2 py-1">
+                        <button
+                          type="button"
+                          onClick={() => handleSelectSidebarQuestion(section, idx)}
+                          className="text-[11px] font-bold text-slate-700 hover:text-purple-700 px-1 cursor-pointer"
+                        >
+                          View Q{subjBaseOffset + idx + 1}
+                        </button>
+                        <span className="text-amber-300">|</span>
+                        <button
+                          type="button"
+                          onClick={() => handleClearSubjAttempt(section, idx)}
+                          className="text-[11px] font-bold text-rose-600 hover:text-rose-800 inline-flex items-center gap-1 px-1 cursor-pointer"
+                          title={`Clear Q${subjBaseOffset + idx + 1} so you can attempt this question`}
+                        >
+                          <Trash2 className="w-3 h-3" />
+                          <span>Clear Q{subjBaseOffset + idx + 1}</span>
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {/* Rich text area for typing answer */}
               <RichTextEditor
                 key={subjKey}
+                disabled={isCurrentSubjLocked}
                 value={stagedSubj[subjKey] ?? savedSubj[subjKey] ?? ''}
                 onChange={v => {
+                  if (isCurrentSubjLocked) return;
                   setStagedSubj(t => ({ ...t, [subjKey]: v }));
                   setSaveWarning(null);
                 }}
@@ -1263,13 +1509,15 @@ export default function ExamClient({
                     <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
                     <span>{saveWarning}</span>
                   </div>
-                  <button
-                    onClick={handleSave}
-                    className="ml-2 px-3 py-1 bg-amber-600 hover:bg-amber-700 text-white rounded text-xs font-extrabold shadow-xs inline-flex items-center gap-1"
-                  >
-                    <Save className="w-3.5 h-3.5" />
-                    <span>Save Now</span>
-                  </button>
+                  {!isCurrentSubjLocked && (
+                    <button
+                      onClick={handleSave}
+                      className="ml-2 px-3 py-1 bg-amber-600 hover:bg-amber-700 text-white rounded text-xs font-extrabold shadow-xs inline-flex items-center gap-1"
+                    >
+                      <Save className="w-3.5 h-3.5" />
+                      <span>Save Now</span>
+                    </button>
+                  )}
                 </div>
               )}
               {saveNotification && (
@@ -1282,11 +1530,24 @@ export default function ExamClient({
               {/* Reveal model answer */}
               {!isRevealed ? (
                 <button
-                  onClick={() => setSubjRevealed(r => ({ ...r, [subjKey]: true }))}
-                  className="mt-3 w-full py-2 rounded-lg border-2 border-purple-400 bg-purple-50 text-purple-700 hover:bg-purple-100 font-semibold text-sm transition-colors flex items-center justify-center gap-2"
+                  type="button"
+                  disabled={isCurrentSubjLocked}
+                  onClick={() => {
+                    if (isCurrentSubjLocked) return;
+                    setSubjRevealed(r => ({ ...r, [subjKey]: true }));
+                  }}
+                  className={`mt-3 w-full py-2 rounded-lg border-2 font-semibold text-sm transition-colors flex items-center justify-center gap-2 ${
+                    isCurrentSubjLocked
+                      ? 'border-gray-200 bg-gray-100 text-gray-400 cursor-not-allowed'
+                      : 'border-purple-400 bg-purple-50 text-purple-700 hover:bg-purple-100 cursor-pointer'
+                  }`}
                 >
-                  <BookOpen className="w-4 h-4" />
-                  Reveal Model Answer
+                  {isCurrentSubjLocked ? <Lock className="w-4 h-4" /> : <BookOpen className="w-4 h-4" />}
+                  <span>
+                    {isCurrentSubjLocked
+                      ? `Choice Limit Reached (${activeSubjMax}/${activeSubjMax} Attempted)`
+                      : 'Reveal Model Answer'}
+                  </span>
                 </button>
               ) : (
                 <div className="mt-3 space-y-3">
@@ -1357,14 +1618,22 @@ export default function ExamClient({
         </div>
 
         {/* ── RIGHT SIDEBAR (Desktop: Visible | Mobile: Hidden) ───────────────────────────────────── */}
-        <div className="hidden md:flex w-44 min-h-0 bg-[#1e1b4b] border-l border-purple-900 flex-col text-xs flex-shrink-0">
-          <div className="bg-[#4c1d95] px-3 py-2 text-white font-semibold text-sm">Summary</div>
+        <div className="hidden md:flex w-48 min-h-0 bg-[#1e1b4b] border-l border-purple-900 flex-col text-xs flex-shrink-0">
+          <div className="bg-[#4c1d95] px-3 py-2 text-white font-semibold text-sm flex items-center justify-between">
+            <span>Summary</span>
+            <span className="text-[10px] text-purple-200 font-normal">
+              {examType === 'finalterm' ? '60m' : '30m (38)'}
+            </span>
+          </div>
 
           {/* Question grid — MCQs */}
           <div className="overflow-y-auto flex-1 p-2">
             {mcqs.length > 0 && (
-              <div className="mb-2">
-                <div className="text-purple-400 font-bold text-[10px] uppercase mb-1">MCQ</div>
+              <div className="mb-3">
+                <div className="text-purple-300 font-bold text-[10px] uppercase mb-1 flex items-center justify-between">
+                  <span>Sec A: MCQ</span>
+                  <span className="text-cyan-300">Best {config?.mcqCount ?? 22}</span>
+                </div>
                 <div className="grid grid-cols-3 gap-1">
                   {mcqs.map((_, i) => {
                     const k = `mcq-${i}`;
@@ -1392,24 +1661,30 @@ export default function ExamClient({
 
             {/* Short Qs */}
             {shorts.length > 0 && (
-              <div className="mb-2">
-                <div className="text-emerald-400 font-bold text-[10px] uppercase mb-1">Short Q</div>
+              <div className="mb-3">
+                <div className="text-emerald-400 font-bold text-[10px] uppercase mb-1 flex items-center justify-between">
+                  <span>Sec B: 3-Mark</span>
+                  <span>{shortAttempted}/{config?.shortCount ?? 2} max</span>
+                </div>
                 <div className="grid grid-cols-3 gap-1">
                   {shorts.map((_, i) => {
                     const k = `short-${i}`;
                     const isCur    = section === 'short' && currentSubj === i;
-                    const isSaved  = !!savedSubj[k] || subjRevealed[k];
-                    const isStaged = !!stagedSubj[k] && stagedSubj[k] !== (savedSubj[k] ?? '');
+                    const isSaved  = isSubjAttempted('short', i);
+                    const isStaged = hasNonEmptyHtml(stagedSubj[k]) && stagedSubj[k] !== (savedSubj[k] ?? '');
                     const isFlag   = flagged.has(k);
+                    const isChoiceFull = !isSaved && shortAttempted >= (config?.shortCount ?? shorts.length);
                     return (
                       <button key={i}
                         onClick={() => handleSelectSidebarQuestion('short', i)}
+                        title={isChoiceFull ? 'Choice limit reached (optional slot)' : `Short Q${i + 1} (3 Marks)`}
                         className={`rounded-full w-9 h-9 font-bold transition-all border-2 text-[11px] ${
-                          isCur    ? 'bg-teal-500 border-teal-400 text-white scale-110 shadow-md' :
-                          isFlag   ? 'bg-yellow-400 border-yellow-300 text-black' :
-                          isSaved  ? 'bg-emerald-600 border-emerald-500 text-white' :
-                          isStaged ? 'bg-amber-500 border-amber-400 text-black animate-pulse' :
-                                     'bg-[#312e81] border-purple-600 text-purple-200 hover:bg-purple-700'
+                          isCur        ? 'bg-teal-500 border-teal-400 text-white scale-110 shadow-md' :
+                          isFlag       ? 'bg-yellow-400 border-yellow-300 text-black' :
+                          isSaved      ? 'bg-emerald-600 border-emerald-500 text-white' :
+                          isStaged     ? 'bg-amber-500 border-amber-400 text-black animate-pulse' :
+                          isChoiceFull ? 'bg-[#1e1b4b] border-dashed border-purple-700 text-purple-400 opacity-60 hover:opacity-90' :
+                                         'bg-[#312e81] border-purple-600 text-purple-200 hover:bg-purple-700'
                         }`}>
                         {String(mcqs.length + i + 1).padStart(2, '0')}
                       </button>
@@ -1422,23 +1697,29 @@ export default function ExamClient({
             {/* Long Qs */}
             {longs.length > 0 && (
               <div className="mb-2">
-                <div className="text-cyan-400 font-bold text-[10px] uppercase mb-1">Long Q</div>
+                <div className="text-cyan-400 font-bold text-[10px] uppercase mb-1 flex items-center justify-between">
+                  <span>Sec B: 5-Mark</span>
+                  <span>{longAttempted}/{config?.longCount ?? 2} max</span>
+                </div>
                 <div className="grid grid-cols-3 gap-1">
                   {longs.map((_, i) => {
                     const k = `long-${i}`;
                     const isCur    = section === 'long' && currentSubj === i;
-                    const isSaved  = !!savedSubj[k] || subjRevealed[k];
-                    const isStaged = !!stagedSubj[k] && stagedSubj[k] !== (savedSubj[k] ?? '');
+                    const isSaved  = isSubjAttempted('long', i);
+                    const isStaged = hasNonEmptyHtml(stagedSubj[k]) && stagedSubj[k] !== (savedSubj[k] ?? '');
                     const isFlag   = flagged.has(k);
+                    const isChoiceFull = !isSaved && longAttempted >= (config?.longCount ?? longs.length);
                     return (
                       <button key={i}
                         onClick={() => handleSelectSidebarQuestion('long', i)}
+                        title={isChoiceFull ? 'Choice limit reached (optional slot)' : `Long Q${i + 1} (5 Marks)`}
                         className={`rounded-full w-9 h-9 font-bold transition-all border-2 text-[11px] ${
-                          isCur    ? 'bg-teal-500 border-teal-400 text-white scale-110 shadow-md' :
-                          isFlag   ? 'bg-yellow-400 border-yellow-300 text-black' :
-                          isSaved  ? 'bg-emerald-600 border-emerald-500 text-white' :
-                          isStaged ? 'bg-amber-500 border-amber-400 text-black animate-pulse' :
-                                     'bg-[#312e81] border-purple-600 text-purple-200 hover:bg-purple-700'
+                          isCur        ? 'bg-teal-500 border-teal-400 text-white scale-110 shadow-md' :
+                          isFlag       ? 'bg-yellow-400 border-yellow-300 text-black' :
+                          isSaved      ? 'bg-emerald-600 border-emerald-500 text-white' :
+                          isStaged     ? 'bg-amber-500 border-amber-400 text-black animate-pulse' :
+                          isChoiceFull ? 'bg-[#1e1b4b] border-dashed border-purple-700 text-purple-400 opacity-60 hover:opacity-90' :
+                                         'bg-[#312e81] border-purple-600 text-purple-200 hover:bg-purple-700'
                         }`}>
                         {String(mcqs.length + shorts.length + i + 1).padStart(2, '0')}
                       </button>
@@ -1447,9 +1728,6 @@ export default function ExamClient({
                 </div>
               </div>
             )}
-
-            {/* ► Scroll arrow */}
-            <button className="w-full mt-1 py-1 bg-purple-700 hover:bg-purple-600 text-white rounded text-sm transition-colors">►</button>
           </div>
 
           {/* Stats */}
@@ -1462,7 +1740,7 @@ export default function ExamClient({
             )}
             <div className="flex justify-between text-slate-300"><span>Attempted</span><span className="text-cyan-400 font-bold">{totalAttempted}</span></div>
             <div className="flex justify-between text-slate-300"><span>Flagged</span><span className="text-yellow-400 font-bold">{flagged.size}</span></div>
-            <div className="flex justify-between text-slate-300"><span>Total</span><span className="text-white font-bold">{totalQ}</span></div>
+            <div className="flex justify-between text-slate-300"><span>Total Qs</span><span className="text-white font-bold">{totalQ}</span></div>
           </div>
         </div>
 
@@ -1489,8 +1767,8 @@ export default function ExamClient({
                 {mcqs.length > 0 && (
                   <div>
                     <div className="text-purple-400 font-bold text-[11px] uppercase mb-1.5 flex items-center justify-between">
-                      <span>MCQs</span>
-                      <span className="text-slate-400">{mcqs.length} questions</span>
+                      <span>Section A: Objective (MCQs)</span>
+                      <span className="text-cyan-300">Best {config?.mcqCount ?? 22}/{mcqs.length}</span>
                     </div>
                     <div className="grid grid-cols-4 gap-1.5">
                       {mcqs.map((_, i) => {
@@ -1524,16 +1802,17 @@ export default function ExamClient({
                 {shorts.length > 0 && (
                   <div>
                     <div className="text-emerald-400 font-bold text-[11px] uppercase mb-1.5 flex items-center justify-between">
-                      <span>Short Questions</span>
-                      <span className="text-slate-400">{shorts.length} questions</span>
+                      <span>Section B: Short (3m)</span>
+                      <span className="text-slate-300">{shortAttempted}/{config?.shortCount ?? 2} max</span>
                     </div>
                     <div className="grid grid-cols-4 gap-1.5">
                       {shorts.map((_, i) => {
                         const k = `short-${i}`;
                         const isCur    = section === 'short' && currentSubj === i;
-                        const isSaved  = !!savedSubj[k] || subjRevealed[k];
-                        const isStaged = !!stagedSubj[k] && stagedSubj[k] !== (savedSubj[k] ?? '');
+                        const isSaved  = isSubjAttempted('short', i);
+                        const isStaged = hasNonEmptyHtml(stagedSubj[k]) && stagedSubj[k] !== (savedSubj[k] ?? '');
                         const isFlag   = flagged.has(k);
+                        const isChoiceFull = !isSaved && shortAttempted >= (config?.shortCount ?? shorts.length);
                         return (
                           <button key={i}
                             onClick={() => {
@@ -1541,11 +1820,12 @@ export default function ExamClient({
                               setShowMobileSummary(false);
                             }}
                             className={`rounded-full w-full aspect-square font-bold transition-all border-2 text-xs flex items-center justify-center ${
-                              isCur    ? 'bg-teal-500 border-teal-400 text-white scale-105 shadow-md' :
-                              isFlag   ? 'bg-yellow-400 border-yellow-300 text-black' :
-                              isSaved  ? 'bg-emerald-600 border-emerald-500 text-white' :
-                              isStaged ? 'bg-amber-500 border-amber-400 text-black animate-pulse' :
-                                         'bg-[#312e81] border-purple-600 text-purple-200'
+                              isCur        ? 'bg-teal-500 border-teal-400 text-white scale-105 shadow-md' :
+                              isFlag       ? 'bg-yellow-400 border-yellow-300 text-black' :
+                              isSaved      ? 'bg-emerald-600 border-emerald-500 text-white' :
+                              isStaged     ? 'bg-amber-500 border-amber-400 text-black animate-pulse' :
+                              isChoiceFull ? 'bg-[#1e1b4b] border-dashed border-purple-700 text-purple-400 opacity-60' :
+                                             'bg-[#312e81] border-purple-600 text-purple-200'
                             }`}>
                             {String(mcqs.length + i + 1).padStart(2, '0')}
                           </button>
@@ -1559,16 +1839,17 @@ export default function ExamClient({
                 {longs.length > 0 && (
                   <div>
                     <div className="text-cyan-400 font-bold text-[11px] uppercase mb-1.5 flex items-center justify-between">
-                      <span>Long Questions</span>
-                      <span className="text-slate-400">{longs.length} questions</span>
+                      <span>Section B: Long (5m)</span>
+                      <span className="text-slate-300">{longAttempted}/{config?.longCount ?? 2} max</span>
                     </div>
                     <div className="grid grid-cols-4 gap-1.5">
                       {longs.map((_, i) => {
                         const k = `long-${i}`;
                         const isCur    = section === 'long' && currentSubj === i;
-                        const isSaved  = !!savedSubj[k] || subjRevealed[k];
-                        const isStaged = !!stagedSubj[k] && stagedSubj[k] !== (savedSubj[k] ?? '');
+                        const isSaved  = isSubjAttempted('long', i);
+                        const isStaged = hasNonEmptyHtml(stagedSubj[k]) && stagedSubj[k] !== (savedSubj[k] ?? '');
                         const isFlag   = flagged.has(k);
+                        const isChoiceFull = !isSaved && longAttempted >= (config?.longCount ?? longs.length);
                         return (
                           <button key={i}
                             onClick={() => {
@@ -1576,11 +1857,12 @@ export default function ExamClient({
                               setShowMobileSummary(false);
                             }}
                             className={`rounded-full w-full aspect-square font-bold transition-all border-2 text-xs flex items-center justify-center ${
-                              isCur    ? 'bg-teal-500 border-teal-400 text-white scale-105 shadow-md' :
-                              isFlag   ? 'bg-yellow-400 border-yellow-300 text-black' :
-                              isSaved  ? 'bg-emerald-600 border-emerald-500 text-white' :
-                              isStaged ? 'bg-amber-500 border-amber-400 text-black animate-pulse' :
-                                         'bg-[#312e81] border-purple-600 text-purple-200'
+                              isCur        ? 'bg-teal-500 border-teal-400 text-white scale-105 shadow-md' :
+                              isFlag       ? 'bg-yellow-400 border-yellow-300 text-black' :
+                              isSaved      ? 'bg-emerald-600 border-emerald-500 text-white' :
+                              isStaged     ? 'bg-amber-500 border-amber-400 text-black animate-pulse' :
+                              isChoiceFull ? 'bg-[#1e1b4b] border-dashed border-purple-700 text-purple-400 opacity-60' :
+                                             'bg-[#312e81] border-purple-600 text-purple-200'
                             }`}>
                             {String(mcqs.length + shorts.length + i + 1).padStart(2, '0')}
                           </button>
@@ -1614,7 +1896,7 @@ export default function ExamClient({
 
         <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
           <button
-            onClick={() => setFlagged(f => { const n = new Set(f); n.has(currentKey) ? n.delete(currentKey) : n.add(currentKey); return n; })}
+            onClick={() => setFlagged(f => { const n = new Set(f); if (n.has(currentKey)) n.delete(currentKey); else n.add(currentKey); return n; })}
             className={`flex items-center gap-1 px-2 sm:px-3 py-2 rounded font-semibold text-xs sm:text-sm transition-all active:scale-95 ${flagged.has(currentKey) ? 'bg-yellow-400 text-black' : 'bg-[#6d28d9] hover:bg-purple-600 text-white'}`}
             title="Flag question">
             <Flag className="w-3.5 h-3.5" />
@@ -1644,24 +1926,92 @@ export default function ExamClient({
 
         <button
           onClick={handleSave}
-          disabled={isSaving}
+          disabled={isSaving || isCurrentSubjLocked}
           className={`px-3.5 sm:px-5 py-2 rounded font-bold text-xs sm:text-sm transition-all shadow-xs flex items-center gap-1.5 shrink-0 active:scale-95 ${
-            isSaving
+            isCurrentSubjLocked
+              ? 'bg-slate-700 text-slate-400 cursor-not-allowed'
+              : isSaving
               ? 'bg-teal-700 text-teal-200 cursor-wait'
               : isCurrentUnsaved()
               ? 'bg-amber-500 hover:bg-amber-400 text-black animate-pulse ring-2 ring-amber-300 ring-offset-1 ring-offset-[#1a1a2e]'
               : 'bg-teal-600 hover:bg-teal-500 text-white'
           }`}
-          title="Save your answer"
+          title={isCurrentSubjLocked ? 'Max attempts reached for this section type' : 'Save your answer'}
         >
-          {isSaving ? (
+          {isCurrentSubjLocked ? (
+            <Lock className="w-4 h-4" />
+          ) : isSaving ? (
             <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" /></svg>
           ) : (
             <Save className="w-4 h-4" />
           )}
-          <span>{isSaving ? 'Saving...' : isCurrentUnsaved() ? 'Save *' : 'Save'}</span>
+          <span>{isCurrentSubjLocked ? 'Locked' : isSaving ? 'Saving...' : isCurrentUnsaved() ? 'Save *' : 'Save'}</span>
         </button>
       </div>
+
+      {/* ══ PAPER PATTERN MODAL ══════════════════════════════════════════════════════════ */}
+      {showPatternModal && (
+        <div
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setShowPatternModal(false)}
+        >
+          <div
+            className="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-5 sm:p-6 text-slate-200 space-y-4 shadow-2xl"
+            onClick={e => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3 border-b border-slate-800 pb-3">
+              <div>
+                <h3 className="text-base font-extrabold text-white">
+                  {examType === 'finalterm'
+                    ? 'Final-Term Examination Paper Pattern'
+                    : 'Approved Paper Pattern — Fall 2026 Mid Semester Examinations'}
+                </h3>
+                <p className="text-xs text-slate-400 mt-0.5">
+                  {subjectCode} — {subjectName} ({syllabusLabel || (examType === 'finalterm' ? 'Lectures 23–45' : 'Lectures 1–22')})
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowPatternModal(false)}
+                className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer"
+                title="Close"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {examType === 'finalterm' ? (
+              <div className="space-y-2.5 text-xs leading-relaxed">
+                <p><strong>Duration &amp; Marks:</strong> 90 Minutes &bull; Total 60 Marks</p>
+                <p><strong>Section A (Objective):</strong> 40 MCQs (Best 33 counted = 33 Marks)</p>
+                <p><strong>Section B (Subjective):</strong> 6 Short Questions (3 Marks each, attempt max 4 = 12 Marks) &amp; 4 Long Questions (5 Marks each, attempt max 3 = 15 Marks)</p>
+              </div>
+            ) : (
+              <div className="space-y-3 text-xs leading-relaxed">
+                <div className="bg-slate-800/80 border border-slate-700 rounded-xl p-3 space-y-1.5">
+                  <div><strong>1. Total &amp; Duration:</strong> Maximum/Total of <strong>30 marks</strong> (scaled from 38 raw paper marks) &bull; Duration: <strong>60 minutes</strong>.</div>
+                  <div><strong>2. Two Sections:</strong> Section A: Objective (<strong>22 marks</strong>) + Section B: Subjective (<strong>16 marks</strong>).</div>
+                  <div><strong>3. Section A (Objective):</strong> Contains <strong>27 MCQs</strong>, out of which <strong>best 22 MCQs</strong> are considered for grading.</div>
+                  <div><strong>4. Section B (Subjective):</strong> Contains <strong>three questions of 3 marks</strong> and <strong>three questions of 5 marks</strong>. Student must attempt at max <strong>two questions</strong> from each subjective type (6 + 10 = 16 marks).</div>
+                </div>
+                <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-3 space-y-1">
+                  <div className="font-bold text-cyan-300">5. Assessment Scheme (100%):</div>
+                  <div>&bull; <strong>Semester Work (40%):</strong> Quizzes / GDBs / Assignments / Presentations / Term Papers / Short Projects (<strong>10–20%</strong>) + Mid Semester Exam</div>
+                  <div>&bull; <strong>End Semester Examination (60%):</strong> 60% marks</div>
+                </div>
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setShowPatternModal(false)}
+              className="w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs cursor-pointer transition-colors"
+            >
+              Resume Examination
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

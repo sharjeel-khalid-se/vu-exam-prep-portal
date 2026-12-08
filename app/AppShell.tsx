@@ -156,7 +156,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               </p>
               <div className="flex items-center gap-2 text-emerald-700 font-medium text-[11px]">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                <span>Over 1,960+ verified past paper questions cataloged across 117+ lectures.</span>
+                <span>Over 2,470+ verified past paper questions cataloged across 145+ lectures.</span>
               </div>
             </div>
 
@@ -176,7 +176,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             <div className="space-y-2.5">
               <div className="font-bold text-slate-900 text-xs uppercase tracking-wider">Exam Modes</div>
               <ul className="space-y-1.5 text-slate-500">
-                <li>Timed Midterm Full Exam (40 Marks)</li>
+                <li>Timed Midterm Exam (30 Scaled / 38 Raw Marks)</li>
                 <li>Timed Finalterm Full Exam (60 Marks)</li>
                 <li>Lecture-Wise 10-Question Quizzes</li>
                 <li>Complete Answer Keys &amp; Urdu Explanations</li>
