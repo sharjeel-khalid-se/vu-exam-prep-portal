@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
   Shuffle, Clock, BookOpen, ArrowRight, FileText, Edit3,
-  Layers, Info, ShieldCheck, CheckCircle2, ChevronRight, Home, Sparkles, HelpCircle
+  Layers, Info, ShieldCheck, CheckCircle2, ChevronRight, Home, Sparkles, HelpCircle, GraduationCap
 } from 'lucide-react';
 import { queryOne, queryAll } from '@/lib/db';
 
@@ -427,16 +427,23 @@ export default async function SubjectPage({ params }: { params: Promise<{ slug: 
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 self-start sm:self-center">
+                <div className="flex items-center gap-2 flex-wrap self-start sm:self-center">
                   <span className="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg">
                     {lecture.question_count} Questions
                   </span>
+                  <Link
+                    href={`/study/${subject.slug}/${lecture.number}`}
+                    className="text-xs font-bold text-white bg-violet-700 hover:bg-violet-800 px-3 py-1 rounded-lg transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
+                  >
+                    <GraduationCap className="w-3.5 h-3.5" />
+                    <span>Study Lecture</span>
+                  </Link>
                   <Link
                     href={`/review/${subject.slug}/${lecture.number}`}
                     className="text-xs font-semibold text-blue-700 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-1 rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
                   >
                     <HelpCircle className="w-3.5 h-3.5" />
-                    <span>Study / Urdu</span>
+                    <span>Q&amp;A Review</span>
                   </Link>
                 </div>
               </div>
