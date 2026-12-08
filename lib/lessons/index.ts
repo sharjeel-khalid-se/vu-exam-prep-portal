@@ -1,8 +1,10 @@
 import { InteractiveLesson } from './types';
 import { cs504Lecture1 } from './cs504/lecture-1';
+import { mgt501Lecture1 } from './mgt501/lecture-1';
 
 const LESSONS: Record<string, InteractiveLesson> = {
   'cs504:1': cs504Lecture1,
+  'mgt501:1': mgt501Lecture1,
 };
 
 export function getInteractiveLesson(
