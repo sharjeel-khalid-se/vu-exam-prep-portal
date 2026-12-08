@@ -8,7 +8,6 @@ import {
   GraduationCap, Languages, Lightbulb, List, Pause, Play,
   RotateCcw, Sparkles, Trophy, X
 } from 'lucide-react';
-import MathText from '@/app/MathText';
 import type {
   BilingualText, InteractiveLesson, LessonLang
 } from '@/lib/lessons/types';
@@ -16,6 +15,7 @@ import { CategoryBadge, LessonVisualBlock } from './StudyVisuals';
 import { LessonTaskBlock, type TaskAttemptState } from './StudyActivities';
 import { StudyTutorSidebar } from './StudyTutorSidebar';
 import { StudySummaryStudio } from './StudySummaryStudio';
+import StudyFormattedText from './StudyFormattedText';
 
 interface StudyClientProps {
   lectureId: number;
@@ -555,41 +555,52 @@ export default function StudyClient({
                     </button>
                   </div>
 
-                  {/* Structured Teaching Beats (Hook -> Simple Explanation -> Real-World Example) OR teacherTalk */}
-                  <div className="space-y-3">
+                  {/* Structured Teaching Beats (Hook -> Simple Explanation -> Teacher Breakdown -> Real-World Example) */}
+                  <div className="space-y-4">
                     {seg.hook && (
-                      <div className="rounded-2xl bg-violet-50/70 border border-violet-200 p-4 text-sm sm:text-base text-slate-800 leading-relaxed">
-                        <div className="text-[10px] font-black uppercase tracking-wider text-violet-700 mb-1">
-                          {lang === 'roman' ? 'Sochne Wali Baat (Hook)' : 'Introduction'}
+                      <div className="rounded-2xl bg-violet-50/75 border border-violet-200 border-l-4 border-l-violet-500 p-4 sm:p-5">
+                        <div className="text-[11px] font-black uppercase tracking-wider text-violet-700 mb-1.5">
+                          {lang === 'roman' ? 'Sochne Wali Baat (Hook)' : 'Think About It'}
                         </div>
-                        <MathText text={tx(seg.hook, lang)} />
+                        <StudyFormattedText text={tx(seg.hook, lang)} />
                       </div>
                     )}
 
                     {seg.simpleExplanation && (
-                      <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 text-sm sm:text-base text-slate-800 leading-relaxed">
-                        <div className="text-[10px] font-black uppercase tracking-wider text-slate-500 mb-1">
+                      <div className="rounded-2xl bg-slate-50/90 border border-slate-200/90 p-4 sm:p-5">
+                        <div className="text-[11px] font-black uppercase tracking-wider text-indigo-700 mb-1.5">
                           {lang === 'roman' ? 'Asaan Wazahat' : 'Simple Explanation'}
                         </div>
-                        <MathText text={tx(seg.simpleExplanation, lang)} />
+                        <StudyFormattedText text={tx(seg.simpleExplanation, lang)} />
                       </div>
                     )}
 
-                    {seg.teacherTalk.map((para, i) => (
-                      <div
-                        key={i}
-                        className="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 text-sm sm:text-base text-slate-800 leading-relaxed"
-                      >
-                        <MathText text={tx(para, lang)} />
+                    {seg.teacherTalk.length > 0 && (
+                      <div className="rounded-2xl bg-slate-50/80 border border-slate-200/90 p-4 sm:p-5 space-y-3.5">
+                        {!seg.simpleExplanation && (
+                          <div className="text-[11px] font-black uppercase tracking-wider text-slate-500">
+                            {lang === 'roman' ? 'Concept Ki Wazahat' : 'Concept Breakdown'}
+                          </div>
+                        )}
+                        <div className="space-y-3.5">
+                          {seg.teacherTalk.map((para, i) => (
+                            <div
+                              key={i}
+                              className={i > 0 ? 'pt-3.5 border-t border-slate-200/70' : ''}
+                            >
+                              <StudyFormattedText text={tx(para, lang)} />
+                            </div>
+                          ))}
+                        </div>
                       </div>
-                    ))}
+                    )}
 
                     {seg.realWorldExample && (
-                      <div className="rounded-2xl bg-blue-50/60 border border-blue-200 p-4 text-sm text-slate-800 leading-relaxed">
-                        <div className="text-[10px] font-black uppercase tracking-wider text-blue-700 mb-1">
+                      <div className="rounded-2xl bg-blue-50/70 border border-blue-200 border-l-4 border-l-blue-500 p-4 sm:p-5">
+                        <div className="text-[11px] font-black uppercase tracking-wider text-blue-700 mb-1.5">
                           {lang === 'roman' ? 'Real-World Misaal' : 'Real-World Example'}
                         </div>
-                        <MathText text={tx(seg.realWorldExample, lang)} />
+                        <StudyFormattedText text={tx(seg.realWorldExample, lang)} />
                       </div>
                     )}
                   </div>
@@ -597,21 +608,21 @@ export default function StudyClient({
                   {/* Callout */}
                   {seg.callout && (
                     <div
-                      className={`rounded-2xl border p-4 text-xs sm:text-sm flex items-start gap-2.5 ${
+                      className={`rounded-2xl border p-4 sm:p-5 text-xs sm:text-sm flex items-start gap-3 ${
                         seg.callout.tone === 'pause'
-                          ? 'bg-amber-50 border-amber-200 text-amber-950'
+                          ? 'bg-amber-50/90 border-amber-200 text-amber-950'
                           : seg.callout.tone === 'tip'
-                          ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
-                          : 'bg-blue-50 border-blue-200 text-blue-950'
+                          ? 'bg-emerald-50/90 border-emerald-200 text-emerald-950'
+                          : 'bg-blue-50/90 border-blue-200 text-blue-950'
                       }`}
                     >
                       <Lightbulb className="w-4 h-4 shrink-0 mt-0.5" />
-                      <div className="space-y-1">
+                      <div className="space-y-1.5 flex-1">
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className="font-extrabold">{tx(seg.callout.label, lang)}</span>
                           {seg.callout.badge && <CategoryBadge category={seg.callout.badge} />}
                         </div>
-                        <div>{tx(seg.callout.body, lang)}</div>
+                        <StudyFormattedText text={tx(seg.callout.body, lang)} />
                       </div>
                     </div>
                   )}
@@ -646,11 +657,13 @@ export default function StudyClient({
 
                   {/* Quick Recap */}
                   {seg.quickRecap && (
-                    <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-3.5 text-xs sm:text-sm text-emerald-950 flex items-start gap-2">
-                      <Sparkles className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                      <div>
-                        <strong>{lang === 'roman' ? 'Quick Recap: ' : 'Quick Recap: '}</strong>
-                        {tx(seg.quickRecap, lang)}
+                    <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 text-xs sm:text-sm text-emerald-950 flex items-start gap-2.5">
+                      <Sparkles className="w-4 h-4 text-emerald-600 shrink-0 mt-1" />
+                      <div className="flex-1 space-y-1">
+                        <div className="text-[11px] font-black uppercase tracking-wider text-emerald-700">
+                          {lang === 'roman' ? 'Quick Recap' : 'Quick Recap'}
+                        </div>
+                        <StudyFormattedText text={tx(seg.quickRecap, lang)} />
                       </div>
                     </div>
                   )}

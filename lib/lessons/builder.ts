@@ -27,6 +27,25 @@ function cleanPlain(text: string | null | undefined): string {
     .trim();
 }
 
+function formatRichPlain(text: string | null | undefined): string {
+  if (!text) return '';
+  return text
+    .replace(/```mermaid[\s\S]*?```/g, '')
+    .replace(/<\/?(?:strong|b)>/gi, '**')
+    .replace(/<li[^>]*>/gi, '\n• ')
+    .replace(/<\/(?:li|p|div|tr|h[1-6]|ul|ol|table)>/gi, '\n')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\n[ \t]+/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
 function extractMermaid(text: string | null | undefined): string | null {
   if (!text) return null;
   const m = text.match(/```mermaid\s*[\r\n]+([\s\S]*?)```/);
@@ -35,8 +54,8 @@ function extractMermaid(text: string | null | undefined): string | null {
 
 function toBilingualAnswer(correct: string | null, fallbackUrdu: string | null): BilingualText {
   const { english, romanUrdu } = splitRomanUrdu(correct ?? '');
-  const cleanEn = cleanPlain(english) || 'Refer to the lecture notes for details.';
-  const cleanRo = cleanPlain(romanUrdu) || cleanPlain(fallbackUrdu) || cleanEn;
+  const cleanEn = formatRichPlain(english) || 'Refer to the lecture notes for details.';
+  const cleanRo = formatRichPlain(romanUrdu) || formatRichPlain(fallbackUrdu) || cleanEn;
   return { roman: cleanRo, en: cleanEn };
 }
 
