@@ -361,3 +361,96 @@ export function DiminishingReturnsWidget({ lang }: { lang: LessonLang }) {
     </div>
   );
 }
+
+/* ── 4. Managerial Skills & Levels Interactive Pyramid ── */
+export function ManagerialSkillsWidget({ lang }: { lang: LessonLang }) {
+  const [level, setLevel] = useState<'top' | 'middle' | 'line'>('top');
+
+  const data = {
+    top: {
+      title: { roman: 'Top / Strategic Managers (CEO, Executives)', en: 'Top / Strategic Managers (CEO, Executives)' },
+      conceptual: 85,
+      human: 80,
+      technical: 20,
+      note: {
+        roman: 'Top Managers (Strategic) ko "Conceptual Skills" sab se zyada chahiyein (big picture & long-term vision), jabke Technical skills sab se kam.',
+        en: 'Top Managers need Conceptual skills the most (seeing the big picture), Human skills stay vital, and Technical skills are lowest.',
+      },
+    },
+    middle: {
+      title: { roman: 'Middle / Tactical Managers ("Working Leaders")', en: 'Middle / Tactical Managers ("Working Leaders")' },
+      conceptual: 55,
+      human: 85,
+      technical: 55,
+      note: {
+        roman: 'Middle Managers (Tactical) "Working Leaders" hote hain — upar aur neeche dono teams ko jorne ke liye balanced Conceptual + Technical + high Human skills chahiyein.',
+        en: 'Middle Managers translate strategy into action — needing balanced Conceptual & Technical skills plus strong Human skills.',
+      },
+    },
+    line: {
+      title: { roman: 'First-Line / Operational Managers (Supervisors)', en: 'First-Line / Operational Managers (Supervisors)' },
+      conceptual: 25,
+      human: 80,
+      technical: 85,
+      note: {
+        roman: 'Operational / Line Managers ko "Technical Skills" sab se zyada chahiyein kyunki woh rozana workers ke kaam ko supervise karte hain. Human skills har level par high rehti hain!',
+        en: 'First-Line Managers need Technical skills the most to supervise daily operations. Notice Human skills remain high at EVERY level!',
+      },
+    },
+  }[level];
+
+  const bars = [
+    { label: lang === 'roman' ? 'Conceptual Skills (Big Picture)' : 'Conceptual Skills (Big Picture)', val: data.conceptual, color: 'bg-violet-600' },
+    { label: lang === 'roman' ? 'Human / Interpersonal Skills' : 'Human / Interpersonal Skills', val: data.human, color: 'bg-emerald-600' },
+    { label: lang === 'roman' ? 'Technical Skills (Hands-on)' : 'Technical Skills (Hands-on)', val: data.technical, color: 'bg-blue-600' },
+  ];
+
+  return (
+    <div className="rounded-2xl border border-violet-200 bg-white p-4 sm:p-5 space-y-4 shadow-xs">
+      <div className="flex flex-wrap gap-2">
+        {(
+          [
+            { id: 'top', label: lang === 'roman' ? 'Top (Strategic)' : 'Top (Strategic)' },
+            { id: 'middle', label: lang === 'roman' ? 'Middle (Tactical)' : 'Middle (Tactical)' },
+            { id: 'line', label: lang === 'roman' ? 'First-Line (Operational)' : 'First-Line (Operational)' },
+          ] as const
+        ).map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setLevel(tab.id)}
+            className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+              level === tab.id ? 'bg-slate-900 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="text-xs sm:text-sm font-black text-slate-900">{t(data.title, lang)}</div>
+
+      <div className="space-y-3">
+        {bars.map((b) => (
+          <div key={b.label} className="space-y-1">
+            <div className="flex justify-between text-xs font-bold text-slate-700">
+              <span>{b.label}</span>
+              <span>{b.val}%</span>
+            </div>
+            <div className="h-3 rounded-full bg-slate-100 border border-slate-200 overflow-hidden">
+              <motion.div
+                animate={{ width: `${b.val}%` }}
+                transition={{ type: 'spring', stiffness: 150, damping: 20 }}
+                className={`h-full rounded-full ${b.color}`}
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <p className="text-xs font-medium text-slate-700 bg-slate-50 rounded-xl border border-slate-200 p-3 leading-relaxed">
+        {t(data.note, lang)}
+      </p>
+    </div>
+  );
+}

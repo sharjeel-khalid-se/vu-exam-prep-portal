@@ -24,6 +24,7 @@ import {
   WearOutCurveWidget,
   BalancingActWidget,
   DiminishingReturnsWidget,
+  ManagerialSkillsWidget,
 } from './StudyWidgets';
 
 interface StudyClientProps {
@@ -193,6 +194,7 @@ function LessonVisualBlock({ visual, lang }: { visual: LessonVisual; lang: Lesso
       {visual.widgetId === 'wear-out-curve' && <WearOutCurveWidget lang={lang} />}
       {visual.widgetId === 'balancing-act' && <BalancingActWidget lang={lang} />}
       {visual.widgetId === 'diminishing-returns' && <DiminishingReturnsWidget lang={lang} />}
+      {visual.widgetId === 'managerial-skills' && <ManagerialSkillsWidget lang={lang} />}
     </div>
   );
 }

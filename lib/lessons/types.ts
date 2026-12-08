@@ -50,7 +50,7 @@ export type LessonVisual =
     }
   | {
       kind: 'widget';
-      widgetId: 'balancing-act' | 'wear-out-curve' | 'diminishing-returns';
+      widgetId: 'balancing-act' | 'wear-out-curve' | 'diminishing-returns' | 'managerial-skills';
       caption: BilingualText;
     };
 
