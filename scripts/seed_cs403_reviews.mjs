@@ -498,6 +498,126 @@ const reviews = [
     longs: ['Create view instructor-view on Instructor table; draw supertype/subtype diagram for Shape (Circle, Triangle, Square); convert table to 2NF; trace SQL query output table.'],
     prep: ['Practice lab exercises and SQL outputs.'], notes: []
   },
+
+  // D. Spring 2024 / Additional Mid-Term Reviews (54-68)
+  {
+    n: 54, term_group: 'spring-2024-midterm', exam_term: 'midterm', variant: 'CS403',
+    date: 'Spring 2024', reviewer: 'Topic & Question Summary', pages: 'MS-Team Batch', difficulty: 'Conceptual',
+    mcqs: ['Disjoint & Overlap rules, RDM rules, Keys, Entity & Instances, Context DFD, Theta Join, Cartesian Product, Relational Algebra, 3-Level Architecture.'],
+    shorts: ['Determine keys from Student entity & instances; name missing steps of DB Development Process; construct Natural Join of Customer & Product tables.'],
+    longs: ['Identify error in ER diagram solution statement; Student entity keys with ID/CNIC/RegId/Location; complete DB Users task table (Application Programmer, End/Naive/Sophisticated Users, DBA).'],
+    prep: [], notes: []
+  },
+  {
+    n: 55, term_group: 'spring-2024-midterm', exam_term: 'midterm', variant: 'CS403',
+    date: 'Spring 2024', reviewer: 'MS-Team Review #1', pages: 'MS-Team Batch', difficulty: 'Balanced',
+    mcqs: ['Main concept objective MCQs from nearly all topics.'],
+    shorts: ['1-line difference between Equi & Natural join; identify strong/weak entity & attribute from diagram; 2 types of domain; ERD cardinality (1 or M); Min Cardinality 0 vs 1 with FK; Traditional data True/False.'],
+    longs: [],
+    prep: ['Study Minimum Cardinality with Foreign Key (FK) concepts thoroughly.'], notes: []
+  },
+  {
+    n: 56, term_group: 'spring-2024-midterm', exam_term: 'midterm', variant: 'CS403',
+    date: 'Spring 2024', reviewer: 'MS-Team Review #2', pages: 'MS-Team Batch', difficulty: 'Conceptual',
+    mcqs: ['From past papers and conceptual material.'],
+    shorts: ['Minimum cardinality; file storage True/False; match ERD 1:M cardinality columns; 2 points on Relationship.'],
+    longs: ['Draw Context-Level diagram; Cartesian product long question.'],
+    prep: [], notes: []
+  },
+  {
+    n: 57, term_group: 'spring-2024-midterm', exam_term: 'midterm', variant: 'CS403',
+    date: 'Spring 2024', reviewer: 'MS-Team Review #3', pages: 'MS-Team Batch', difficulty: 'Comprehensive',
+    mcqs: ['Almost every lecture covered.'],
+    shorts: ['Match key definitions with key names; types of DBMS environment; draw Level-0 DFD from scenario.'],
+    longs: ['5 operations on relational DB; Cartesian product (AxB, BxA, can AxB=BxA?); match 4 DB user definitions (Application programmer, naive, sophisticated, DBA).'],
+    prep: [], notes: []
+  },
+  {
+    n: 58, term_group: 'spring-2024-midterm', exam_term: 'midterm', variant: 'CS403',
+    date: 'Spring 2024', reviewer: 'MS-Team Review #4', pages: 'MS-Team Batch', difficulty: 'Balanced',
+    mcqs: ['DBMS advantages, preliminary study, data dictionary types, ERD, entity instances, participants, Lec 10 notations, NULL constraints, disjointness, RDM, tuple, procedural/non-procedural, Lec 18.'],
+    shorts: ['DFD entity cardinality, mapping Alternate/Candidate/Super keys, 2 earlier domains/models.'],
+    longs: ['Draw ERD; Cartesian product and 2 relations.'],
+    prep: ['Understand all definitions, relationships, and ERD diagrams clearly.'], notes: []
+  },
+  {
+    n: 59, term_group: 'spring-2024-midterm', exam_term: 'midterm', variant: 'CS403',
+    date: 'Spring 2024', reviewer: 'MS-Team Review #5', pages: 'MS-Team Batch', difficulty: 'Theory-Focused',
+    mcqs: ['Mostly handout theory-based MCQs.'],
+    shorts: ['Equi join; Derived vs Stored attribute; Types of multi-users.'],
+    longs: ['Optional/mandatory signs; Difference between database and typical file system.'],
+    prep: [], notes: []
+  },
+  {
+    n: 60, term_group: 'spring-2024-midterm', exam_term: 'midterm', variant: 'CS403',
+    date: 'Spring 2024', reviewer: 'MS-Team Review #6', pages: 'MS-Team Batch', difficulty: 'Easy',
+    mcqs: [],
+    shorts: ['Primary key vs Alternate key (2 points); design tool used after problem analysis.'],
+    longs: ['Convince higher management to switch from file server to DBMS (5 points).'],
+    prep: [], notes: ['Original post also included 3 CS501/Computer Architecture items (Falcon A, immediate register, n bits); excluded from DBMS questions.']
+  },
+  {
+    n: 61, term_group: 'spring-2024-midterm', exam_term: 'midterm', variant: 'CS403',
+    date: 'Spring 2024', reviewer: 'MS-Team Review #7', pages: 'MS-Team Batch', difficulty: 'Moderate',
+    mcqs: ['3-4 from VU Topper file, rest from handouts.'],
+    shorts: ['Find Set Difference; True/False statements.'],
+    longs: ['Build resultant table; draw ERD diagram; Traditional file processing True/False.'],
+    prep: [], notes: []
+  },
+  {
+    n: 62, term_group: 'spring-2024-midterm', exam_term: 'midterm', variant: 'CS403',
+    date: 'Spring 2024', reviewer: 'MS-Team Review #8', pages: 'MS-Team Batch', difficulty: 'Very Easy',
+    mcqs: ['Very easy definitions: join, overlap rule, semi join.'],
+    shorts: ['Label attribute, strong & weak entity (3m); table cardinality & degree; match cardinality symbols like optional one / mandatory many (3m).'],
+    longs: ['Union of 2 tables (5m); identify 2 architecture levels from definitions (5m); non-semantic data models: Network, Hierarchical, Relational (5m).'],
+    prep: [], notes: []
+  },
+  {
+    n: 63, term_group: 'spring-2024-midterm', exam_term: 'midterm', variant: 'CS403',
+    date: 'Spring 2024', reviewer: 'MS-Team Review #9', pages: 'MS-Team Batch', difficulty: 'Easy',
+    mcqs: ['From handouts.'],
+    shorts: ['Candidate key (3m); Levels of data; Relational data model name (3m).'],
+    longs: ['ERD question (5m); DFD question (5m).'],
+    prep: [], notes: []
+  },
+  {
+    n: 64, term_group: 'spring-2024-midterm', exam_term: 'midterm', variant: 'CS403',
+    date: 'Spring 2024', reviewer: 'MS-Team Review #10', pages: 'MS-Team Batch', difficulty: 'Balanced',
+    mcqs: ['From handouts, VU Topper file, and current quizzes.'],
+    shorts: ['3 multi-user DBMS environments (p. 48: Teleprocessing, File Server, Client-Server); Referential vs Entity integrity (p. 134); match Entity Name/Set/Instances (Mr Ahmed, Employee, All VU departments).'],
+    longs: ['Cartesian Product (p. 129); match DFD symbols (Process, Collector, Separator, Ring Sum, AND); Student ERD (DOB, Name, Age [derived], ID, Address [composite], multivalued).'],
+    prep: [], notes: []
+  },
+  {
+    n: 65, term_group: 'spring-2024-midterm', exam_term: 'midterm', variant: 'CS403',
+    date: 'Spring 2024 - 7:30', reviewer: 'MS-Team Review #11', pages: 'MS-Team Batch', difficulty: 'Conceptual',
+    mcqs: ['Entities, relations, joins, DB application, DFD, relational algebra equations.'],
+    shorts: [], longs: [],
+    prep: [], notes: ['Unrelated MGT502 snippet in original message ignored.']
+  },
+  {
+    n: 66, term_group: 'spring-2024-midterm', exam_term: 'midterm', variant: 'CS403',
+    date: 'Spring 2024', reviewer: 'MS-Team Review #12', pages: 'MS-Team Batch', difficulty: 'Easy',
+    mcqs: ['Easy, from past papers.'],
+    shorts: ['Library Management System DFD; Semi Join of 2 tables; identify Bank Branch weak entity, strong entity & attributes from ER diagram.'],
+    longs: ['Cartesian product & 2 relations; ER diagram; 5 True/False on traditional file system.'],
+    prep: [], notes: []
+  },
+  {
+    n: 67, term_group: 'spring-2024-midterm', exam_term: 'midterm', variant: 'CS403',
+    date: 'Spring 2024', reviewer: 'MS-Team Review #13', pages: 'MS-Team Batch', difficulty: 'Conceptual',
+    mcqs: ['Join operation, primary/foreign key, entities (not from files).'],
+    shorts: ['Theta join output on Product & Customer tables.'],
+    longs: ['DFD & ER diagram; Video-sharing website DFD (chefs, viewers, admin); Supertype/Subtype diagram.'],
+    prep: [], notes: []
+  },
+  {
+    n: 68, term_group: 'spring-2024-midterm', exam_term: 'midterm', variant: 'CS403',
+    date: 'Spring 2024', reviewer: 'Overall Midterm Guide', pages: 'MS-Team Batch', difficulty: 'Comprehensive',
+    mcqs: ['Components of DBMS, DBMS/Data Model/Advantages, 3-level architecture, Data independence, Entities/attributes/cardinalities, 7-step DB dev process, DFD, Keys, Dependencies, Lec 17 (Relational Algebra), Lec 18 (Joins).'],
+    shorts: [], longs: [],
+    prep: ['Data models, ERD, relationships, DFD, and Lectures 17–18 carry heavy weightage.'], notes: []
+  },
 ];
 
 for (const r of reviews) {
@@ -1236,6 +1356,189 @@ VALUES (101, 'AI Exam Analytics', 12, 250000.00),
        (102, 'Distributed DB Lab', 15, 180000.00);</code></pre>`,
     explanation: 'Reviews #39, #45.',
     urdu_answer: 'CREATE DATABASE، CREATE TABLE اور INSERT INTO کی SQL کمانڈز۔'
+  },
+
+  // ═══ ADDITIONAL SPRING 2024 MIDTERM QUESTIONS (15 CONCISE) ═══════════════
+  {
+    exam_term: 'midterm', term_group: 'spring-2024-midterm', type: 'mcq', marks: 1, time_minutes: 1,
+    source_refs: 'Spring 2024 #57, #59, #64',
+    stem: 'What are the three types of multi-user DBMS environments?',
+    options: {
+      a: 'Single-user, Batch, and Cloud',
+      b: 'Teleprocessing, File-Server, and Client-Server',
+      c: 'External, Conceptual, and Internal',
+      d: 'Hierarchical, Network, and Relational'
+    },
+    correct: 'b',
+    explanation: 'Review #64 (p. 48): Teleprocessing, File-Server, and Client-Server.',
+    urdu_answer: 'ملٹی یوزر DBMS ماحول کی تین اقسام: Teleprocessing، File-Server اور Client-Server۔'
+  },
+  {
+    exam_term: 'midterm', term_group: 'spring-2024-midterm', type: 'mcq', marks: 1, time_minutes: 1,
+    source_refs: 'Spring 2024 #58',
+    stem: 'Entities enrolled (participating) in a relationship are called its:',
+    options: { a: 'Attributes', b: 'Participants', c: 'Tuples', d: 'Domains' },
+    correct: 'b',
+    explanation: 'Review #58: Entities participating in a relationship are called Participants.',
+    urdu_answer: 'ریلیشن شپ میں شامل اینٹیٹیز کو Participants کہا جاتا ہے۔'
+  },
+  {
+    exam_term: 'midterm', term_group: 'spring-2024-midterm', type: 'mcq', marks: 1, time_minutes: 1,
+    source_refs: 'Spring 2024 #55, #59',
+    stem: 'Which join automatically matches common attributes and eliminates the duplicate common column from the result?',
+    options: { a: 'Theta Join', b: 'Equi-Join', c: 'Natural Join', d: 'Cartesian Product' },
+    correct: 'c',
+    explanation: 'Review #55: Equi-join keeps both common columns; Natural Join removes the duplicate common column.',
+    urdu_answer: 'Natural Join مشترکہ کالم کی ڈپلیکیشن ختم کر دیتا ہے جبکہ Equi-Join دونوں رکھتا ہے۔'
+  },
+  {
+    exam_term: 'midterm', term_group: 'spring-2024-midterm', type: 'mcq', marks: 1, time_minutes: 1,
+    source_refs: 'Spring 2024 #55, #56',
+    stem: 'If Minimum Cardinality on the parent side of a relationship is 1 (mandatory), what rule applies to the Foreign Key (FK)?',
+    options: { a: 'FK must be NULL', b: 'FK cannot be NULL (NOT NULL)', c: 'FK must be dropped', d: 'FK is optional' },
+    correct: 'b',
+    explanation: 'Review #55: Minimum cardinality = 1 means mandatory participation, so FK cannot be NULL.',
+    urdu_answer: 'اگر Minimum cardinality = 1 ہو تو Foreign Key خالی (NULL) نہیں ہو سکتی۔'
+  },
+  {
+    exam_term: 'midterm', term_group: 'spring-2024-midterm', type: 'mcq', marks: 1, time_minutes: 1,
+    source_refs: 'Spring 2024 #55, #56',
+    stem: 'If Minimum Cardinality on the parent side of a relationship is 0 (optional), what rule applies to the Foreign Key (FK)?',
+    options: { a: 'FK can be NULL', b: 'FK cannot be NULL', c: 'FK must equal Primary Key', d: 'FK becomes a Super Key' },
+    correct: 'a',
+    explanation: 'Review #55: Minimum cardinality = 0 means optional participation, so FK may be NULL.',
+    urdu_answer: 'اگر Minimum cardinality = 0 ہو تو Foreign Key کی قدر NULL ہو سکتی ہے۔'
+  },
+  {
+    exam_term: 'midterm', term_group: 'spring-2024-midterm', type: 'mcq', marks: 1, time_minutes: 1,
+    source_refs: 'Spring 2024 #57',
+    stem: 'In Relational Algebra Cartesian Product, is A x B generally equal to B x A?',
+    options: {
+      a: 'Yes, always equal',
+      b: 'No, column/attribute order differs (unless A = B or one is empty)',
+      c: 'Yes, if both have the same degree',
+      d: 'Only for numeric relations'
+    },
+    correct: 'b',
+    explanation: 'Review #57: A x B != B x A in general because the order of attributes/columns differs.',
+    urdu_answer: 'عموماً A x B اور B x A برابر نہیں ہوتے کیونکہ کالمز کی ترتیب بدل جاتی ہے۔'
+  },
+  {
+    exam_term: 'midterm', term_group: 'spring-2024-midterm', type: 'short', marks: 3, time_minutes: 3,
+    source_refs: 'Spring 2024 #55, #59',
+    stem: 'Give a 1-line difference between Equi-Join and Natural Join, and between Derived and Stored attributes.',
+    correct: `<ul>
+  <li><strong>Equi-Join vs. Natural Join:</strong> Equi-Join retains both duplicate common columns; Natural Join removes the duplicate common column.</li>
+  <li><strong>Derived vs. Stored Attribute:</strong> Stored attributes are saved directly in the DB (e.g., <em>DOB</em>); Derived attributes are computed from stored ones (e.g., <em>Age</em>).</li>
+</ul>`,
+    explanation: 'Reviews #55, #59.',
+    urdu_answer: 'Equi-Join میں مشترک کالم دو بار آتا ہے، Natural Join میں ایک بار۔ Stored محفوظ ہوتا ہے (DOB)، Derived اس سے نکالا جاتا ہے (Age)۔'
+  },
+  {
+    exam_term: 'midterm', term_group: 'spring-2024-midterm', type: 'short', marks: 3, time_minutes: 3,
+    source_refs: 'Spring 2024 #55',
+    stem: 'How does Minimum Cardinality (0 vs. 1) affect a Foreign Key (FK)?',
+    correct: `<ul>
+  <li><strong>Min Cardinality = 0 (Optional):</strong> Foreign Key <strong>can be NULL</strong>.</li>
+  <li><strong>Min Cardinality = 1 (Mandatory):</strong> Foreign Key <strong>cannot be NULL</strong> (must reference a valid parent row).</li>
+</ul>`,
+    explanation: 'Review #55.',
+    urdu_answer: 'Minimum Cardinality = 0 ہو تو FK میں NULL آ سکتا ہے؛ 1 ہو تو FK میں NULL نہیں آ سکتا۔'
+  },
+  {
+    exam_term: 'midterm', term_group: 'spring-2024-midterm', type: 'short', marks: 3, time_minutes: 3,
+    source_refs: 'Spring 2024 #64',
+    stem: 'Differentiate between Entity Integrity and Referential Integrity constraints.',
+    correct: `<ul>
+  <li><strong>Entity Integrity:</strong> No attribute of a <strong>Primary Key</strong> can be NULL.</li>
+  <li><strong>Referential Integrity:</strong> A <strong>Foreign Key</strong> value must either match an existing Primary Key in the referenced table or be NULL.</li>
+</ul>`,
+    explanation: 'Review #64 (p. 134).',
+    urdu_answer: 'Entity Integrity: پرائمری کی NULL نہیں ہو سکتی۔ Referential Integrity: فارن کی یا تو پیرنٹ پرائمری کی سے میچ کرے یا NULL ہو۔'
+  },
+  {
+    exam_term: 'midterm', term_group: 'spring-2024-midterm', type: 'short', marks: 3, time_minutes: 3,
+    source_refs: 'Spring 2024 #64',
+    stem: 'Match these labels correctly: Entity Name, Entity Set, Entity Instance for (Mr. Ahmed, Employee, All VU departments).',
+    correct: `<ul>
+  <li><strong>Entity Name / Type:</strong> Employee (or Department)</li>
+  <li><strong>Entity Instance:</strong> Mr. Ahmed</li>
+  <li><strong>Entity Set:</strong> All VU departments (collection of entity instances)</li>
+</ul>`,
+    explanation: 'Review #64 Q3.',
+    urdu_answer: 'Entity Name: Employee؛ Entity Instance: Mr. Ahmed؛ Entity Set: All VU departments۔'
+  },
+  {
+    exam_term: 'midterm', term_group: 'spring-2024-midterm', type: 'short', marks: 3, time_minutes: 3,
+    source_refs: 'Spring 2024 #54, #61',
+    stem: 'Define Set Difference (A - B) and Natural Join (Customer ⋈ Product/Order) in Relational Algebra.',
+    correct: `<ul>
+  <li><strong>Set Difference (A &minus; B):</strong> Returns tuples present in <strong>A</strong> that are <strong>not</strong> in <strong>B</strong> (requires union-compatible relations).</li>
+  <li><strong>Natural Join (Customer &bowtie; Order):</strong> Matches rows where <code>Customer.CustID = Order.CustID</code> and keeps <code>CustID</code> only once.</li>
+</ul>`,
+    explanation: 'Reviews #54, #61.',
+    urdu_answer: 'Set Difference (A - B) وہ قطاریں دیتا ہے جو A میں ہوں مگر B میں نہ ہوں۔ Natural Join مشترک کالم پر میچ کر کے ڈپلیکیٹ کالم ہٹا دیتا ہے۔'
+  },
+  {
+    exam_term: 'midterm', term_group: 'spring-2024-midterm', type: 'short', marks: 3, time_minutes: 3,
+    source_refs: 'Spring 2024 #60',
+    stem: 'State 2 differences between Primary Key and Alternate Key, and name 5 advantages of DBMS over a traditional file system.',
+    correct: `<p><strong>Primary vs. Alternate Key:</strong></p>
+<ul>
+  <li>Primary Key is the chosen identifier (unique &amp; NOT NULL); Alternate Key is an unchosen candidate key.</li>
+  <li>A table has only <strong>1</strong> Primary Key, but can have multiple Alternate Keys.</li>
+</ul>
+<p><strong>5 DBMS Advantages:</strong> Reduced redundancy, Data sharing, Data integrity/consistency, Security/access control, Backup &amp; recovery.</p>`,
+    explanation: 'Review #60.',
+    urdu_answer: 'پرائمری کی منتخب شناخت ہے (صرف 1) جبکہ آلٹرنیٹ کی باقی کینڈیڈیٹ کلیدیں ہیں۔ DBMS فوائد: کم ڈپلیکیشن، ڈیٹا شیئرنگ، انٹیگریٹی، سکیورٹی، اور ریکوری۔'
+  },
+  {
+    exam_term: 'midterm', term_group: 'spring-2024-midterm', type: 'long', marks: 5, time_minutes: 5,
+    source_refs: 'Spring 2024 #57',
+    stem: 'Given A = {1, 2} and B = {a, b}, find: (a) A x B, (b) B x A, and (c) Can A x B = B x A?',
+    correct: `<ul>
+  <li><strong>(a) A &times; B:</strong> <code>{(1, a), (1, b), (2, a), (2, b)}</code></li>
+  <li><strong>(b) B &times; A:</strong> <code>{(a, 1), (a, 2), (b, 1), (b, 2)}</code></li>
+  <li><strong>(c) Can A &times; B = B &times; A?</strong> <strong>No</strong> (unless A = B or one set is empty), because ordered pairs/column positions differ.</li>
+</ul>`,
+    explanation: 'Review #57 Long Q2.',
+    urdu_answer: 'A × B = {(1,a),(1,b),(2,a),(2,b)} اور B × A = {(a,1),(a,2),(b,1),(b,2)}۔ یہ برابر نہیں ہیں کیونکہ ترتیب مختلف ہے۔'
+  },
+  {
+    exam_term: 'midterm', term_group: 'spring-2024-midterm', type: 'long', marks: 5, time_minutes: 5,
+    source_refs: 'Spring 2024 #62, #64',
+    stem: 'Define Degree and Cardinality of a table, and match DFD symbols: Process, Collector, Separator, Ring Sum (⊕), and AND (*).',
+    correct: `<p><strong>Degree vs. Cardinality:</strong> <strong>Degree</strong> = number of columns/attributes; <strong>Cardinality</strong> = number of rows/tuples.</p>
+<ul>
+  <li><strong>Process:</strong> Rounded rectangle/circle (transforms data).</li>
+  <li><strong>Collector:</strong> Multiple incoming flows merge into one flow.</li>
+  <li><strong>Separator:</strong> One incoming flow splits into multiple flows.</li>
+  <li><strong>Ring Sum (&oplus;):</strong> Exclusive-OR (either one flow OR the other, not both).</li>
+  <li><strong>AND (*):</strong> Both/all data flows occur together.</li>
+</ul>`,
+    explanation: 'Reviews #62, #64 Q5.',
+    urdu_answer: 'Degree: کالمز کی تعداد؛ Cardinality: قطاروں کی تعداد۔ Collector بہاؤ کو ملاتا ہے، Separator تقسیم کرتا ہے، Ring Sum (⊕) یا (OR) اور AND (*) دونوں کو ظاہر کرتا ہے۔'
+  },
+  {
+    exam_term: 'midterm', term_group: 'spring-2024-midterm', type: 'long', marks: 5, time_minutes: 5,
+    source_refs: 'Spring 2024 #66, #67',
+    stem: 'Outline a Context-Level DFD for a Video-Sharing Website (Chefs upload videos, Viewers watch/upload, Admin has full control) and state 5 True/False facts about Traditional File Systems.',
+    correct: `<p><strong>1. Video-Sharing Context DFD:</strong></p>
+<ul>
+  <li><em>Chef</em> &rarr; (Recipe Videos) &rarr; <strong>[0. Video-Sharing System]</strong></li>
+  <li><em>Viewer</em> &harr; (Upload Video / Watch Video) &harr; <strong>[0. Video-Sharing System]</strong></li>
+  <li><em>Admin</em> &harr; (Manage Users &amp; Content / Reports) &harr; <strong>[0. Video-Sharing System]</strong></li>
+</ul>
+<p><strong>2. Traditional File System Facts:</strong></p>
+<ul>
+  <li>High data redundancy &rarr; <strong>True</strong></li>
+  <li>Program-data independence &rarr; <strong>False</strong> (program-data dependent)</li>
+  <li>Data inconsistency risk &rarr; <strong>True</strong></li>
+  <li>Easy ad-hoc querying &rarr; <strong>False</strong></li>
+  <li>Limited data sharing &rarr; <strong>True</strong></li>
+</ul>`,
+    explanation: 'Reviews #66, #67.',
+    urdu_answer: 'Context DFD میں Chef، Viewer اور Admin تین بیرونی اینٹیٹیز ہیں۔ روایتی فائل سسٹم میں ڈپلیکیشن اور عدم مطابقت زیادہ ہوتی ہے اور ڈیٹا انڈیپنڈنس نہیں ہوتی۔'
   }
 ];
 

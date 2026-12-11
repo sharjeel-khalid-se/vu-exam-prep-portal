@@ -68,7 +68,7 @@ export default function StudentReviewsClient({
   reviews: StudentReviewEntry[];
   questionCounts: { midterm: number; finalterm: number; total: number };
 }) {
-  const [termTab, setTermTab] = useState<'all' | 'june-2026-midterm' | 'fall-2026-midterm' | 'july-aug-2026-finalterm' | 'themes'>('all');
+  const [termTab, setTermTab] = useState<'all' | 'june-2026-midterm' | 'fall-2026-midterm' | 'spring-2024-midterm' | 'july-aug-2026-finalterm' | 'themes'>('all');
   const [variantFilter, setVariantFilter] = useState<'all' | 'CS403' | 'CS403P'>('all');
   const [search, setSearch] = useState('');
 
@@ -100,6 +100,7 @@ export default function StudentReviewsClient({
     all: reviews.length,
     june: reviews.filter((r) => r.term_group === 'june-2026-midterm').length,
     fall: reviews.filter((r) => r.term_group === 'fall-2026-midterm').length,
+    spring: reviews.filter((r) => r.term_group === 'spring-2024-midterm').length,
     final: reviews.filter((r) => r.term_group === 'july-aug-2026-finalterm').length,
   }), [reviews]);
 
@@ -168,6 +169,7 @@ export default function StudentReviewsClient({
             { id: 'all', label: `All Reviews (${counts.all})` },
             { id: 'june-2026-midterm', label: `June 2026 Mid-Term (${counts.june})` },
             { id: 'fall-2026-midterm', label: `Fall 2026 Mid-Term (${counts.fall})` },
+            { id: 'spring-2024-midterm', label: `Spring 2024 Mid-Term (${counts.spring})` },
             { id: 'july-aug-2026-finalterm', label: `July-Aug 2026 Final-Term (${counts.final})` },
             { id: 'themes', label: 'Repeated Themes (7)' },
           ].map((t) => (
@@ -262,6 +264,8 @@ export default function StudentReviewsClient({
                           ? 'June 2026 Mid-Term'
                           : r.term_group === 'fall-2026-midterm'
                           ? 'Fall 2026 Mid-Term'
+                          : r.term_group === 'spring-2024-midterm'
+                          ? 'Spring 2024 Mid-Term'
                           : 'July-Aug 2026 Final-Term'}
                       </span>
                       <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold">
