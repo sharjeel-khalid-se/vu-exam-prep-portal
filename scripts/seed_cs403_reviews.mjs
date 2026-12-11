@@ -710,111 +710,100 @@ const questions = [
     exam_term: 'midterm', term_group: 'fall-2026-midterm', type: 'short', marks: 3, time_minutes: 3,
     source_refs: 'June 2026 #1, #16; Fall 2026 #22',
     stem: 'Differentiate between Overlapping and Disjoint constraints, and Complete vs. Partial specialization in an Enhanced ER (EER) model.',
-    correct: `<p><strong>1. Disjoint vs. Overlapping (Disjointness Constraint):</strong></p>
-<ul>
-  <li><strong>Disjoint (d):</strong> An instance of the supertype can belong to <strong>at most one</strong> subtype (e.g., an Employee paid either monthly salary OR hourly wages, never both).</li>
-  <li><strong>Overlapping (o):</strong> An instance of the supertype may belong to <strong>more than one</strong> subtype simultaneously (e.g., an Employee taking on extra-hours project responsibility alongside regular duties).</li>
-</ul>
-<p><strong>2. Complete vs. Partial (Completeness Constraint):</strong></p>
-<ul>
-  <li><strong>Total / Complete Specialization (double line):</strong> Every supertype instance MUST belong to at least one subtype.</li>
-  <li><strong>Partial Specialization (single line):</strong> Some supertype instances may not belong to any subtype.</li>
+    correct: `<ul>
+  <li><strong>Disjoint (d):</strong> A supertype instance belongs to <strong>at most one</strong> subtype.</li>
+  <li><strong>Overlapping (o):</strong> A supertype instance can belong to <strong>multiple</strong> subtypes simultaneously.</li>
+  <li><strong>Complete (Total):</strong> Every supertype instance <strong>must</strong> belong to at least one subtype.</li>
+  <li><strong>Partial:</strong> A supertype instance <strong>may or may not</strong> belong to any subtype.</li>
 </ul>`,
-    explanation: 'Directly asked in Student Reviews #1 (PDF p. 1), #16 (PDF pp. 38-39), and #22 (PDF pp. 28-29).',
-    urdu_answer: 'Disjoint میں سپر ٹائپ کا رکن صرف ایک سب ٹائپ کا حصہ بن سکتا ہے، جبکہ Overlapping میں بیک وقت ایک سے زیادہ سب ٹائپس میں شامل ہو سکتا ہے۔ Complete میں ہر رکن کا کسی نہ کسی سب ٹائپ میں ہونا ضروری ہے، جبکہ Partial میں ایسا ضروری نہیں۔'
+    explanation: 'Reviews #1, #16, #22.',
+    urdu_answer: 'Disjoint: ایک وقت میں صرف ایک سب ٹائپ؛ Overlapping: ایک سے زیادہ سب ٹائپس؛ Complete: ہر رکن کا سب ٹائپ میں ہونا ضروری؛ Partial: ضروری نہیں۔'
   },
   {
     exam_term: 'midterm', term_group: 'june-2026-midterm', type: 'short', marks: 3, time_minutes: 3,
     source_refs: 'June 2026 #5, #8, #13, #16; Fall 2026 #24',
     stem: 'Classify attributes into Simple, Composite, Single-valued, Multi-valued, and Derived attributes with one example each (e.g., Student ID, Address, Hobbies, Age).',
     correct: `<ul>
-  <li><strong>Simple (Atomic) Attribute:</strong> Cannot be subdivided further (e.g., <em>Student_ID</em>, <em>Roll_No</em>).</li>
-  <li><strong>Composite Attribute:</strong> Can be divided into smaller meaningful sub-parts (e.g., <em>Address</em> &rarr; Street, House_No, City).</li>
-  <li><strong>Single-Valued Attribute:</strong> Holds only one value for a single entity instance (e.g., <em>DOB</em> or <em>CNIC</em>).</li>
-  <li><strong>Multi-Valued Attribute:</strong> Can hold multiple values for a single entity instance, drawn with a double oval (e.g., <em>Hobbies</em>, <em>Phone_Numbers</em>).</li>
-  <li><strong>Derived Attribute:</strong> Computed from another stored attribute, drawn with a dashed oval (e.g., <em>Age</em> derived from <em>DOB</em>).</li>
+  <li><strong>Simple:</strong> Cannot be divided further (e.g., <em>Student_ID</em>).</li>
+  <li><strong>Composite:</strong> Divided into sub-parts (e.g., <em>Address</em> &rarr; Street, House_No).</li>
+  <li><strong>Single-Valued:</strong> Holds one value per entity (e.g., <em>DOB</em>).</li>
+  <li><strong>Multi-Valued:</strong> Holds multiple values (e.g., <em>Hobbies</em>).</li>
+  <li><strong>Derived:</strong> Calculated from another attribute (e.g., <em>Age</em> from <em>DOB</em>).</li>
 </ul>`,
-    explanation: 'Asked in #5, #8, #13, #16, and #24.',
-    urdu_answer: 'Simple ایٹریبیوٹ مزید تقسیم نہیں ہو سکتا (جیسے ID)، Composite کے ذیلی حصے ہوتے ہیں (جیسے Address)، Single-valued کی ایک ہی قدر ہوتی ہے، Multi-valued کی ایک سے زیادہ قدریں ہو سکتی ہیں (جیسے Hobbies)، اور Derived کو دوسرے ایٹریبیوٹ سے نکالا جاتا ہے (جیسے DOB سے Age)۔'
+    explanation: 'Reviews #5, #8, #13, #16, #24.',
+    urdu_answer: 'Simple: Student_ID؛ Composite: Address؛ Single-valued: DOB؛ Multi-valued: Hobbies؛ Derived: Age (DOB سے)۔'
   },
   {
     exam_term: 'midterm', term_group: 'june-2026-midterm', type: 'short', marks: 3, time_minutes: 3,
     source_refs: 'June 2026 #1',
     stem: 'Identify the Data Level at which each of the following exists: Entity, Attribute, Student data, Student data type, and Data item.',
-    correct: `<p>In the Database Data Representation Hierarchy (MGT/CS403 Conceptual vs. Logical/Physical levels):</p>
-<ul>
-  <li><strong>Entity:</strong> Conceptual / Logical object level (Real-world thing/object about which data is stored, e.g., Student).</li>
-  <li><strong>Attribute:</strong> Conceptual / Record-field property level (Characteristic of an entity, e.g., Name).</li>
-  <li><strong>Student data:</strong> Instance / Occurrence (Data) level (Actual stored record values, e.g., "Ali, BSCS").</li>
-  <li><strong>Student data type:</strong> Metadata / Schema / Definition level (Structural format like VARCHAR, INT).</li>
-  <li><strong>Data item (Field value):</strong> Elementary / Physical stored value level (Smallest named unit of stored data).</li>
+    correct: `<ul>
+  <li><strong>Entity:</strong> Conceptual / Logical object level</li>
+  <li><strong>Attribute:</strong> Conceptual / Schema property level</li>
+  <li><strong>Student data:</strong> Instance / Occurrence (Data) level</li>
+  <li><strong>Student data type:</strong> Metadata / Schema definition level</li>
+  <li><strong>Data item:</strong> Elementary / Physical stored value level</li>
 </ul>`,
-    explanation: 'Reported in Review #1 (PDF p. 1): Identify the data level for Entity, Attribute, Student data, Student data type, and Data item.',
-    urdu_answer: 'Entity اور Attribute کنسیپچوئل لیول پر، Student data ریکارڈ/انسٹینس لیول پر، Student data type میٹا ڈیٹا/اسکیما لیول پر، اور Data item ڈیٹا کی سب سے چھوٹی اکائی کے لیول پر موجود ہوتا ہے۔'
+    explanation: 'Review #1 (PDF p. 1).',
+    urdu_answer: 'Entity/Attribute: کنسیپچوئل لیول؛ Student data: انسٹینس لیول؛ Student data type: میٹا ڈیٹا لیول؛ Data item: ایلیمنٹری/فزیکل ویلیو لیول۔'
   },
   {
     exam_term: 'midterm', term_group: 'june-2026-midterm', type: 'short', marks: 3, time_minutes: 3,
     source_refs: 'June 2026 #5, #10, #12; Fall 2026 #22',
     stem: 'Compare Theta Join with Equi-Join and Semi-Join, and write the mathematical notation for Theta Join and Selection/Projection.',
     correct: `<ul>
-  <li><strong>Theta Join (R &bowtie;<sub>&theta;</sub> S):</strong> Joins two relations using any comparison condition &theta; (&lt;, &le;, &gt;, &ge;, &ne;, =).</li>
-  <li><strong>Equi-Join:</strong> A special case of Theta Join where the comparison condition &theta; uses <strong>equality (=)</strong> only.</li>
-  <li><strong>Semi-Join (R &ltimes; S):</strong> Computes the natural/theta join of R and S, then projects <strong>only the attributes of R</strong> (returns R tuples that have a match in S).</li>
-  <li><strong>Selection &amp; Projection:</strong> Selection (&sigma;<sub>condition</sub>(R)) filters rows; Projection (&pi;<sub>col1, col2</sub>(R)) selects specific columns.</li>
+  <li><strong>Theta Join (R &bowtie;<sub>&theta;</sub> S):</strong> Joins tables using any comparison condition (&lt;, &le;, &gt;, &ge;, &ne;, =).</li>
+  <li><strong>Equi-Join:</strong> Theta join using <strong>equality (=)</strong> only.</li>
+  <li><strong>Semi-Join (R &ltimes; S):</strong> Returns only attributes of <strong>R</strong> that match a tuple in S.</li>
+  <li><strong>Selection &amp; Projection:</strong> <code>&sigma;<sub>cond</sub>(R)</code> (filters rows), <code>&pi;<sub>cols</sub>(R)</code> (selects columns).</li>
 </ul>`,
-    explanation: 'Reported in #5 (PDF p. 5), #10 (PDF p. 46), #11 (PDF p. 43), #12 (PDF p. 42), and #22 (PDF p. 28).',
-    urdu_answer: 'Theta Join میں کوئی بھی موازنہ شرط (<, >, =) استعمال ہو سکتی ہے، Equi-Join میں صرف برابری (=) استعمال ہوتی ہے، اور Semi-Join میں صرف پہلے ٹیبل (R) کے میچ ہونے والے کالمز دکھائے جاتے ہیں۔'
+    explanation: 'Reviews #5, #10, #11, #12, #22.',
+    urdu_answer: 'Theta Join: کوئی بھی موازنہ شرط؛ Equi-Join: صرف (=)؛ Semi-Join: صرف R کے میچ ہونے والے کالم؛ Selection (&sigma;) اور Projection (&pi;)۔'
   },
   {
     exam_term: 'midterm', term_group: 'june-2026-midterm', type: 'short', marks: 3, time_minutes: 3,
     source_refs: 'June 2026 #10; Fall 2026 #21',
     stem: 'List the major steps of the Database Development Process (Pre-study, Analysis, Design, and Implementation).',
-    correct: `<ol class="list-decimal pl-5 space-y-1">
-  <li><strong>Preliminary Study (Planning):</strong> Define problem scope, objectives, and feasibility.</li>
-  <li><strong>Requirement Analysis:</strong> Gather user requirements, business rules, and current data flows (DFDs).</li>
-  <li><strong>Conceptual Database Design:</strong> Build a DBMS-independent model (ER / EER diagram).</li>
-  <li><strong>Logical Database Design:</strong> Map ERD to relational tables and apply normalization.</li>
-  <li><strong>Physical Database Design &amp; Implementation:</strong> Define indexes, storage structures, create tables in DBMS, test, and maintain.</li>
+    correct: `<ol class="list-decimal pl-5">
+  <li><strong>Preliminary Study:</strong> Scope, objectives, and feasibility.</li>
+  <li><strong>Requirement Analysis:</strong> User needs and DFDs.</li>
+  <li><strong>Conceptual Design:</strong> DBMS-independent ERD/EER.</li>
+  <li><strong>Logical Design:</strong> Relational mapping and normalization.</li>
+  <li><strong>Physical Design &amp; Implementation:</strong> Indexes, table creation, testing, maintenance.</li>
 </ol>`,
-    explanation: 'Reported in #10 (Komal, PDF p. 46) and #21 (PDF pp. 24-25).',
-    urdu_answer: 'ڈیٹابیس ڈیولپمنٹ پراسیس کے مراحل: (1) ابتدائی منصوبہ بندی، (2) ضروریات کا تجزیہ، (3) کنسیپچوئل ڈیزائن (ERD)، (4) لوجیکل ڈیزائن (ٹیبلز اور نارملائزیشن)، اور (5) فزیکل ڈیزائن و نفاذ۔'
+    explanation: 'Reviews #10, #21.',
+    urdu_answer: '1) ابتدائی مطالعہ، 2) ضروریات کا تجزیہ، 3) کنسیپچوئل ڈیزائن (ERD)، 4) لوجیکل ڈیزائن (نارملائزیشن)، 5) فزیکل ڈیزائن و نفاذ۔'
   },
   {
     exam_term: 'midterm', term_group: 'june-2026-midterm', type: 'short', marks: 3, time_minutes: 3,
     source_refs: 'June 2026 #3, #11, #13',
     stem: 'Explain the Two Types of Mapping in the Three-Level Database Architecture and how they provide Data Independence.',
-    correct: `<ol class="list-decimal pl-5 space-y-1">
-  <li><strong>External / Conceptual Mapping:</strong> Connects each user view (External Schema) to the global Conceptual Schema. It provides <strong>Logical Data Independence</strong> (changes in conceptual schema do not break user views/applications).</li>
-  <li><strong>Conceptual / Internal Mapping:</strong> Connects the Conceptual Schema to the Physical/Internal storage schema. It provides <strong>Physical Data Independence</strong> (changing file storage or indexes does not require rewriting logical schema).</li>
+    correct: `<ol class="list-decimal pl-5">
+  <li><strong>External / Conceptual Mapping:</strong> Links user views to conceptual schema &rarr; provides <strong>Logical Data Independence</strong>.</li>
+  <li><strong>Conceptual / Internal Mapping:</strong> Links conceptual schema to physical storage &rarr; provides <strong>Physical Data Independence</strong>.</li>
 </ol>`,
-    explanation: 'Reported in #3 (PDF p. 3), #7 (PDF p. 49), and #11 (PDF p. 43).',
-    urdu_answer: 'تھری لیول آرکیٹیکچر میں دو میپنگز ہوتی ہیں: External-Conceptual Mapping (جو Logical Data Independence دیتی ہے) اور Conceptual-Internal Mapping (جو Physical Data Independence فراہم کرتی ہے)۔'
+    explanation: 'Reviews #3, #7, #11.',
+    urdu_answer: 'External-Conceptual Mapping لوجیکل ڈیٹا انڈیپنڈنس دیتی ہے، اور Conceptual-Internal Mapping فزیکل ڈیٹا انڈیپنڈنس دیتی ہے۔'
   },
   {
     exam_term: 'midterm', term_group: 'june-2026-midterm', type: 'short', marks: 3, time_minutes: 3,
     source_refs: 'June 2026 #15; Fall 2026 #25',
     stem: 'A Student enrolls in many Subjects through an Enrollment record. What is the relationship between Student and Subject, and why is an associative entity used?',
-    correct: `<p>The direct conceptual relationship between <strong>Student</strong> and <strong>Subject</strong> is <strong>Many-to-Many (M:N)</strong> because one student enrolls in multiple subjects and one subject is taken by many students.</p>
-<p>In relational design, M:N is resolved into two <strong>One-to-Many (1:M)</strong> relationships using an associative (bridge) entity called <strong>Enrollment</strong> (Student 1 &mdash; M Enrollment M &mdash; 1 Subject), which also stores relationship attributes like <em>Enrollment_Date</em> or <em>Grade</em>.</p>`,
-    explanation: 'Reported in #15 (Beetu, PDF p. 41) and #7 (draw M:N relationship).',
-    urdu_answer: 'Student اور Subject کے درمیان Many-to-Many (M:N) رشتہ ہوتا ہے، جسے Enrollment نامی Associative entity کے ذریعے دو One-to-Many رشتوں میں تبدیل کیا جاتا ہے۔'
+    correct: `<p>The relationship between <strong>Student</strong> and <strong>Subject</strong> is <strong>Many-to-Many (M:N)</strong>.</p>
+<p><strong>Enrollment</strong> is an associative (bridge) entity that resolves M:N into two <strong>1:M</strong> relationships (<code>Student 1 &mdash; M Enrollment M &mdash; 1 Subject</code>) and stores relationship attributes (e.g., Grade).</p>`,
+    explanation: 'Reviews #15, #7.',
+    urdu_answer: 'Student اور Subject کا رشتہ M:N ہے۔ Enrollment ایک Associative entity ہے جو اسے دو 1:M رشتوں میں تقسیم کرتی ہے۔'
   },
   {
     exam_term: 'midterm', term_group: 'june-2026-midterm', type: 'short', marks: 3, time_minutes: 3,
     source_refs: 'June 2026 #3, #8',
     stem: 'Differentiate between Data and Information, and between Procedural and Non-Procedural database languages.',
-    correct: `<p><strong>1. Data vs. Information:</strong></p>
-<ul>
-  <li><strong>Data:</strong> Raw, unprocessed facts and figures (e.g., 85, "Ali").</li>
-  <li><strong>Information:</strong> Processed, organized, meaningful data ready for decision-making (e.g., "Ali scored 85% and passed CS403").</li>
-</ul>
-<p><strong>2. Procedural vs. Non-Procedural Languages:</strong></p>
-<ul>
-  <li><strong>Procedural (e.g., Relational Algebra):</strong> User specifies <em>what</em> data is needed AND <em>how</em> (step-by-step operations) to retrieve it.</li>
-  <li><strong>Non-Procedural (e.g., SQL, Relational Calculus):</strong> User specifies only <em>what</em> data is needed; the DBMS optimizer decides <em>how</em> to fetch it.</li>
+    correct: `<ul>
+  <li><strong>Data vs. Information:</strong> Data is raw, unprocessed facts; Information is processed, meaningful data.</li>
+  <li><strong>Procedural vs. Non-Procedural:</strong> Procedural (e.g., <em>Relational Algebra</em>) specifies <em>what</em> and <em>how</em> to retrieve data; Non-Procedural (e.g., <em>SQL</em>) specifies only <em>what</em> data is needed.</li>
 </ul>`,
-    explanation: 'Reported in #3 (PDF p. 3) and #8 (Shanzay, PDF p. 44).',
-    urdu_answer: 'Data خام حقائق ہیں جبکہ Information پراسیس شدہ بامعنی ڈیٹا ہے۔ Procedural زبان (جیسے Relational Algebra) بتاتی ہے کہ ڈیٹا کیسے نکالنا ہے، جبکہ Non-Procedural زبان (جیسے SQL) صرف یہ بتاتی ہے کہ کیا ڈیٹا چاہیے۔'
+    explanation: 'Reviews #3, #8.',
+    urdu_answer: 'Data خام حقائق ہیں اور Information پراسیس شدہ ڈیٹا۔ Procedural (Relational Algebra) طریقہ بتاتی ہے، Non-Procedural (SQL) صرف مطلوبہ نتیجہ بتاتی ہے۔'
   },
 
   // ═══ MIDTERM LONG QUESTIONS (5) ════════════════════════════════════════════
@@ -822,113 +811,79 @@ const questions = [
     exam_term: 'midterm', term_group: 'june-2026-midterm', type: 'long', marks: 5, time_minutes: 5,
     source_refs: 'June 2026 #1, #2, #3, #6, #16, #17; Fall 2026 #20, #24',
     stem: 'Explain Union (X U Y) and Cartesian Product (R x S) in Relational Algebra with step-by-step table examples. Given X = {1, 2, 3, 4, 5} and Y = {1, 2, 6, 7}, find X U Y and verify whether X U Y = Y U X is true.',
-    correct: `<p><strong>1. Union (X &cup; Y):</strong> Combines all tuples from both union-compatible relations (same degree &amp; compatible domains) and removes duplicates.</p>
+    correct: `<p><strong>1. Union (X &cup; Y):</strong> Combines unique tuples from two union-compatible relations.</p>
 <ul>
-  <li>Given <strong>X = {1, 2, 3, 4, 5}</strong> and <strong>Y = {1, 2, 6, 7}</strong>:</li>
-  <li><strong>X &cup; Y = {1, 2, 3, 4, 5, 6, 7}</strong></li>
-  <li><strong>Y &cup; X = {1, 2, 6, 7, 3, 4, 5} = {1, 2, 3, 4, 5, 6, 7}</strong></li>
-  <li>Therefore, <strong>X &cup; Y = Y &cup; X is TRUE</strong> (Union is commutative).</li>
+  <li><code>X = {1, 2, 3, 4, 5}</code>, <code>Y = {1, 2, 6, 7}</code> &rArr; <strong>X &cup; Y = {1, 2, 3, 4, 5, 6, 7}</strong></li>
+  <li><strong>X &cup; Y = Y &cup; X is TRUE</strong> (Union is commutative).</li>
 </ul>
-<p><strong>2. Cartesian Product (R &times; S):</strong> Combines every row of relation R with every row of relation S. If R has <em>m</em> rows (<em>a</em> columns) and S has <em>n</em> rows (<em>b</em> columns), R &times; S produces <strong>m &times; n rows</strong> and <strong>a + b columns</strong>.</p>
-<p><em>Example:</em> Emp(<u>E_ID</u>, Role) = {(1, Director), (2, Manager)} &times; Sal(Grade, Amount) = {(G1, 80k), (G2, 50k)} produces <strong>2 &times; 2 = 4</strong> combined tuples.</p>`,
-    explanation: 'Frequently reported in #1, #2, #3, #6, #16 (Nida Batoll, PDF pp. 38-39), #17, #20, and #24.',
-    urdu_answer: 'Union دونوں ٹیبلز کے تمام منفرد ریکارڈز کو ملا دیتا ہے اور X U Y = Y U X ہمیشہ درست (True) ہوتا ہے۔ Cartesian Product پہلے ٹیبل کی ہر قطار کو دوسرے ٹیبل کی ہر قطار سے ضرب دیتا ہے (m × n قطاریں)۔'
+<p><strong>2. Cartesian Product (R &times; S):</strong> Pairs every row of R (<em>m</em> rows) with every row of S (<em>n</em> rows), giving <strong>m &times; n</strong> rows.</p>
+<p><em>Example:</em> <code>{(1, Director), (2, Manager)} &times; {(G1, 80k), (G2, 50k)}</code> = 4 rows.</p>`,
+    explanation: 'Reviews #1, #2, #3, #6, #16, #17, #20, #24.',
+    urdu_answer: 'X U Y = {1,2,3,4,5,6,7} اور X U Y = Y U X درست ہے۔ Cartesian Product ہر قطار کو دوسرے ٹیبل کی ہر قطار سے جوڑ کر m × n قطاریں بناتا ہے۔'
   },
   {
     exam_term: 'midterm', term_group: 'fall-2026-midterm', type: 'long', marks: 5, time_minutes: 5,
     source_refs: 'June 2026 #5, #7, #8, #10, #15; Fall 2026 #22',
     stem: 'Identify the four core DFD symbols and distinguish between Context-Level, Level-0, and Level-1 DFDs. Outline a Context-Level DFD for an Online Laundry Service.',
-    correct: `<p><strong>1. Four Core DFD Symbols (Gane &amp; Sarson / Yourdon):</strong></p>
-<ul>
-  <li><strong>External Entity (Rectangle):</strong> Source or destination of data outside the system (e.g., Customer, Delivery Rider).</li>
-  <li><strong>Process (Rounded Rectangle / Circle):</strong> Transforms incoming data flows into outgoing data flows (e.g., 0: Online Laundry System).</li>
-  <li><strong>Data Store (Open-ended Rectangle):</strong> Repository where data is stored at rest (e.g., D1: Orders, D2: Customers).</li>
-  <li><strong>Data Flow (Labeled Arrow):</strong> Movement of data packets between entities, processes, and stores.</li>
-</ul>
+    correct: `<p><strong>1. DFD Symbols:</strong> External Entity (Rectangle), Process (Rounded Rectangle/Circle), Data Store (Open-ended Rectangle), Data Flow (Arrow).</p>
 <p><strong>2. DFD Levels:</strong></p>
 <ul>
-  <li><strong>Context-Level DFD:</strong> Shows the <em>entire system</em> as a single Process 0 bubble interacting with External Entities (no data stores shown).</li>
-  <li><strong>Level-0 DFD:</strong> Decomposes Process 0 into major high-level sub-processes (e.g., Order Placement, Pickup Scheduling, Billing) and shows Data Stores.</li>
-  <li><strong>Level-1 DFD:</strong> Breaks a specific Level-0 process down further into detailed sub-processes and logic.</li>
+  <li><strong>Context-Level:</strong> Single Process 0 bubble + External Entities (no data stores).</li>
+  <li><strong>Level-0:</strong> Major sub-processes + Data Stores.</li>
+  <li><strong>Level-1:</strong> Detailed breakdown of a Level-0 process.</li>
 </ul>
-<p><strong>3. Online Laundry Service Context DFD:</strong></p>
-<ul>
-  <li><em>Customer</em> &rarr; (Laundry Order, Payment) &rarr; <strong>[0. Online Laundry System]</strong> &rarr; (Receipt, Status) &rarr; <em>Customer</em></li>
-  <li><strong>[0. Online Laundry System]</strong> &rarr; (Pickup/Drop Schedule) &rarr; <em>Rider/Staff</em> &rarr; (Delivery Confirmation) &rarr; <strong>[0. System]</strong></li>
-</ul>`,
-    explanation: 'Reported in #5, #7, #8, #10, #15 (Beetu, PDF p. 41), and #22 (Yusha, PDF pp. 28-29).',
-    urdu_answer: 'DFD کی چار علامات: External Entity، Process، Data Store اور Data Flow۔ Context-Level DFD پورے سسٹم کو ایک پراسیس کے طور پر دکھاتی ہے، Level-0 اسے بڑے حصوں اور Data Stores میں توڑتی ہے، اور Level-1 مزید تفصیلی ذیلی مراحل بیان کرتی ہے۔'
+<p><strong>3. Online Laundry Context DFD:</strong> <em>Customer</em> &harr; (Order, Payment / Receipt, Status) &harr; <strong>[0. Online Laundry System]</strong> &harr; (Pickup/Drop Schedule / Confirmation) &harr; <em>Rider</em>.</p>`,
+    explanation: 'Reviews #5, #7, #8, #10, #15, #22.',
+    urdu_answer: 'DFD علامات: External Entity، Process، Data Store، Data Flow۔ Context-Level میں پورا سسٹم ایک ببل، Level-0 میں بڑے حصے، اور Level-1 میں تفصیل ہوتی ہے۔'
   },
   {
     exam_term: 'midterm', term_group: 'june-2026-midterm', type: 'long', marks: 5, time_minutes: 5,
     source_refs: 'June 2026 #15',
     stem: 'What is a Cross Reference Matrix (CRM) in database planning? Design a Cross Reference Matrix for a Loan Application System using 3 reports and 7 attributes.',
-    correct: `<p><strong>Cross Reference Matrix (CRM):</strong> A planning tool used during Database Requirement Analysis to map which data attributes are used by which reports, forms, or user views—helping eliminate redundancy and verify completeness.</p>
-<table class="border border-slate-300 w-full text-xs text-left mt-2">
+    correct: `<p><strong>Cross Reference Matrix:</strong> Maps which attributes are used in which reports/forms to avoid missing or redundant fields.</p>
+<table class="border border-slate-300 w-full text-xs text-left mt-1">
   <thead class="bg-slate-100">
-    <tr>
-      <th class="p-2 border">Attribute</th>
-      <th class="p-2 border">R1: Loan Application Summary</th>
-      <th class="p-2 border">R2: Monthly Repayment Schedule</th>
-      <th class="p-2 border">R3: Defaulter Audit Report</th>
-    </tr>
+    <tr><th class="p-1.5 border">Attribute</th><th class="p-1.5 border">R1: Application</th><th class="p-1.5 border">R2: Repayment</th><th class="p-1.5 border">R3: Defaulter</th></tr>
   </thead>
   <tbody>
-    <tr><td class="p-2 border font-bold">Applicant_ID</td><td class="p-2 border">X</td><td class="p-2 border">X</td><td class="p-2 border">X</td></tr>
-    <tr><td class="p-2 border font-bold">Applicant_Name</td><td class="p-2 border">X</td><td class="p-2 border">X</td><td class="p-2 border">X</td></tr>
-    <tr><td class="p-2 border font-bold">CNIC</td><td class="p-2 border">X</td><td class="p-2 border"></td><td class="p-2 border">X</td></tr>
-    <tr><td class="p-2 border font-bold">Loan_Amount</td><td class="p-2 border">X</td><td class="p-2 border">X</td><td class="p-2 border"></td></tr>
-    <tr><td class="p-2 border font-bold">Interest_Rate</td><td class="p-2 border">X</td><td class="p-2 border">X</td><td class="p-2 border"></td></tr>
-    <tr><td class="p-2 border font-bold">Installment_Due_Date</td><td class="p-2 border"></td><td class="p-2 border">X</td><td class="p-2 border">X</td></tr>
-    <tr><td class="p-2 border font-bold">Overdue_Balance</td><td class="p-2 border"></td><td class="p-2 border"></td><td class="p-2 border">X</td></tr>
+    <tr><td class="p-1.5 border">Applicant_ID</td><td class="p-1.5 border">X</td><td class="p-1.5 border">X</td><td class="p-1.5 border">X</td></tr>
+    <tr><td class="p-1.5 border">Name</td><td class="p-1.5 border">X</td><td class="p-1.5 border">X</td><td class="p-1.5 border">X</td></tr>
+    <tr><td class="p-1.5 border">CNIC</td><td class="p-1.5 border">X</td><td class="p-1.5 border"></td><td class="p-1.5 border">X</td></tr>
+    <tr><td class="p-1.5 border">Loan_Amount</td><td class="p-1.5 border">X</td><td class="p-1.5 border">X</td><td class="p-1.5 border"></td></tr>
+    <tr><td class="p-1.5 border">Interest_Rate</td><td class="p-1.5 border">X</td><td class="p-1.5 border">X</td><td class="p-1.5 border"></td></tr>
+    <tr><td class="p-1.5 border">Due_Date</td><td class="p-1.5 border"></td><td class="p-1.5 border">X</td><td class="p-1.5 border">X</td></tr>
+    <tr><td class="p-1.5 border">Overdue_Balance</td><td class="p-1.5 border"></td><td class="p-1.5 border"></td><td class="p-1.5 border">X</td></tr>
   </tbody>
 </table>`,
-    explanation: 'Directly asked in Review #15 (Beetu, PDF p. 41): Design a Cross Reference Matrix for a Loan Application System with 3 reports and 7 attributes.',
-    urdu_answer: 'Cross Reference Matrix یہ دکھاتا ہے کہ کون سے ایٹریبیوٹس کن رپورٹس یا فارمز میں استعمال ہو رہے ہیں تاکہ ڈیٹابیس ڈیزائن میں کوئی کمی یا تکرار نہ رہے۔'
+    explanation: 'Review #15 (Beetu, PDF p. 41).',
+    urdu_answer: 'Cross Reference Matrix یہ ظاہر کرتا ہے کہ کون سے ایٹریبیوٹس کن رپورٹس میں استعمال ہو رہے ہیں۔'
   },
   {
     exam_term: 'midterm', term_group: 'fall-2026-midterm', type: 'long', marks: 5, time_minutes: 5,
     source_refs: 'June 2026 #11, #14, #17; Fall 2026 #22, #25',
     stem: 'Analyze this University Transport & Hospital scenario: (a) Identify cardinalities (1:1, 1:M, M:N) when many buses exist, one driver is assigned to each bus, and one bus carries many students; (b) List 5 entities from a Government Hospital with 5 special wards; (c) Explain alphabetical notation for a student borrowing library books one at a time.',
-    correct: `<p><strong>(a) University Transport Cardinalities:</strong></p>
-<ul>
-  <li><strong>Driver &harr; Bus:</strong> <strong>1 : 1 (One-to-One)</strong> &mdash; Each bus has exactly one assigned driver, and each driver drives one bus.</li>
-  <li><strong>Bus &harr; Student:</strong> <strong>1 : M (One-to-Many)</strong> &mdash; One bus carries many students, while each student rides one assigned bus.</li>
-</ul>
-<p><strong>(b) Five Entities in a Government Hospital Scenario:</strong></p>
-<ol class="list-decimal pl-5">
-  <li><strong>Patient</strong> (Patient_ID, Name, Age)</li>
-  <li><strong>Doctor</strong> (Doctor_ID, Specialization)</li>
-  <li><strong>Ward</strong> (Ward_ID, Ward_Type, Capacity)</li>
-  <li><strong>Nurse / Staff</strong> (Staff_ID, Shift)</li>
-  <li><strong>Treatment / Prescription</strong> (Record_ID, Date, Diagnosis)</li>
-</ol>
-<p><strong>(c) Library Book Borrowing (Alphabetical / Cardinality Notation):</strong></p>
-<p>If a student borrows books <em>one at a time</em> (currently holding at most 1 book), the current-loan relationship is <strong>1:1</strong> (or <strong>1:M</strong> over historical transactions: <em>Student (1) &mdash; borrows &rarr; (M) Book_Loan</em>).</p>`,
-    explanation: 'Combined from #11 (Aymish, PDF p. 43), #17 (PDF p. 33), #22 (Yusha, PDF p. 28), and #25 (Areej Fatima, PDF p. 34).',
-    urdu_answer: 'ایک ڈرائیور اور ایک بس کے درمیان 1:1 رشتہ، ایک بس اور کئی طلباء کے درمیان 1:M رشتہ ہوتا ہے۔ ہسپتال میں Patient، Doctor، Ward، Staff اور Treatment پانچ بنیادی اینٹیٹیز ہیں۔'
+    correct: `<ul>
+  <li><strong>(a) Cardinalities:</strong> Driver &harr; Bus = <strong>1:1</strong>; Bus &harr; Student = <strong>1:M</strong>.</li>
+  <li><strong>(b) 5 Hospital Entities:</strong> Patient, Doctor, Ward, Nurse/Staff, Treatment.</li>
+  <li><strong>(c) Library Borrowing:</strong> Current active loan (1 book at a time) = <strong>1:1</strong> (<em>Student (1) &mdash; borrows &mdash; (1) Book</em>); across loan history = <strong>1:M</strong>.</li>
+</ul>`,
+    explanation: 'Reviews #11, #17, #22, #25.',
+    urdu_answer: 'Driver-Bus رشتہ 1:1، Bus-Student رشتہ 1:M۔ ہسپتال کی 5 اینٹیٹیز: Patient, Doctor, Ward, Staff, Treatment۔ لائبریری میں ایک وقت میں ایک کتاب لینا 1:1 ہے۔'
   },
   {
     exam_term: 'midterm', term_group: 'fall-2026-midterm', type: 'long', marks: 5, time_minutes: 5,
     source_refs: 'June 2026 #12, #18; Fall 2026 #25',
     stem: 'Match and explain the four Database User roles (DBA, Naive User, Sophisticated User, Application Programmer) and classify the five types of Database Keys.',
-    correct: `<p><strong>1. Four Database User Roles:</strong></p>
+    correct: `<p><strong>1. Database Users:</strong></p>
 <ul>
-  <li><strong>Database Administrator (DBA):</strong> Centrally manages security, user permissions, backups, schema changes, and performance tuning.</li>
-  <li><strong>Naive (Parametric) User:</strong> Interacts with the database only through pre-built forms/menus (e.g., bank teller, ATM user).</li>
-  <li><strong>Sophisticated User:</strong> Directly writes ad-hoc SQL queries or uses analytical tools without needing custom applications (e.g., data analysts, engineers).</li>
-  <li><strong>Application Programmer:</strong> Develops software interfaces and application programs (in C#, Java, Python, etc.) that embed database queries for end users.</li>
+  <li><strong>DBA:</strong> Manages security, permissions, backups, and schema.</li>
+  <li><strong>Naive User:</strong> Uses pre-built forms/menus (e.g., ATM user).</li>
+  <li><strong>Sophisticated User:</strong> Writes ad-hoc SQL/queries directly.</li>
+  <li><strong>Application Programmer:</strong> Writes software programs embedding DB queries.</li>
 </ul>
-<p><strong>2. Five Key Types:</strong></p>
-<ul>
-  <li><strong>Super Key:</strong> Any attribute or combination of attributes that uniquely identifies a row.</li>
-  <li><strong>Candidate Key:</strong> Minimal super key (no unnecessary attributes).</li>
-  <li><strong>Primary Key:</strong> The chosen candidate key used to uniquely identify rows (NOT NULL &amp; unique).</li>
-  <li><strong>Alternate Key:</strong> Candidate keys not selected as the primary key.</li>
-  <li><strong>Foreign Key:</strong> Attribute referencing the primary key of another (or same) table to enforce referential integrity.</li>
-</ul>`,
-    explanation: 'Reported in #12 (Amna Humayun, PDF p. 42), #18 (Maham, PDF pp. 36-37), and #25 (Areej Fatima, PDF p. 34).',
-    urdu_answer: 'DBA ڈیٹابیس کا مرکزی منتظم ہے، Naive user سادہ فارمز استعمال کرتا ہے، Sophisticated user خود SQL کیوریز لکھتا ہے، اور Application Programmer یوزرز کے لیے سافٹ ویئر بناتا ہے۔'
+<p><strong>2. Database Keys:</strong> <strong>Super Key</strong> (unique identifier), <strong>Candidate Key</strong> (minimal super key), <strong>Primary Key</strong> (selected candidate key), <strong>Alternate Key</strong> (remaining candidate keys), <strong>Foreign Key</strong> (references another table's PK).</p>`,
+    explanation: 'Reviews #12, #18, #25.',
+    urdu_answer: 'DBA منتظم، Naive سادہ فارم صارف، Sophisticated خود کیوری لکھنے والا، Application Programmer سافٹ ویئر بنانے والا۔ کلیدیں: Super، Candidate، Primary، Alternate، Foreign۔'
   },
 
   // ═══ FINALTERM MCQs (18) ═════════════════════════════════════════════════
@@ -1120,126 +1075,89 @@ const questions = [
     exam_term: 'finalterm', term_group: 'july-aug-2026-finalterm', type: 'short', marks: 3, time_minutes: 3,
     source_refs: 'July-Aug 2026 #28, #35, #41, #47',
     stem: 'Distinguish between Horizontal and Vertical Partitioning, and name the three types of Horizontal Partitioning (including a List Partitioning example).',
-    correct: `<p><strong>1. Horizontal vs. Vertical Partitioning:</strong></p>
-<ul>
-  <li><strong>Horizontal Partitioning:</strong> Splits a table by <strong>rows</strong> (tuples) into separate partitions with the same columns (e.g., splitting Customers by Province).</li>
-  <li><strong>Vertical Partitioning:</strong> Splits a table by <strong>columns</strong> (attributes), keeping the primary key in each fragment to reconstruct rows.</li>
-</ul>
-<p><strong>2. Three Types of Horizontal Partitioning:</strong></p>
-<ol class="list-decimal pl-5">
-  <li><strong>Range Partitioning:</strong> Based on continuous value ranges (e.g., Year 2020–2023 vs. 2024–2026).</li>
-  <li><strong>Hash Partitioning:</strong> Distributes rows evenly using a hash function on a key column.</li>
-  <li><strong>List Partitioning:</strong> Based on explicit discrete values (e.g., given <em>Punjab</em> x3 and <em>Sindh</em> x2, rows form <strong>2 groups</strong>: one for Punjab and one for Sindh).</li>
-</ol>`,
-    explanation: 'Reported in #28 (PDF pp. 7-13), #35 (PDF p. 51), #41 (PDF p. 59), and #47 (PDF p. 63).',
-    urdu_answer: 'Horizontal partitioning ٹیبل کو قطاروں (Rows) کے حساب سے تقسیم کرتی ہے (اس کی تین اقسام Range، Hash اور List ہیں)، جبکہ Vertical partitioning کالمز کے حساب سے تقسیم کرتی ہے۔'
+    correct: `<ul>
+  <li><strong>Horizontal Partitioning:</strong> Splits a table by <strong>rows</strong>. Types: <strong>Range</strong>, <strong>Hash</strong>, and <strong>List</strong> (e.g., Punjab x3 &amp; Sindh x2 &rarr; <strong>2 groups</strong>).</li>
+  <li><strong>Vertical Partitioning:</strong> Splits a table by <strong>columns</strong> (keeping the PK in each part).</li>
+</ul>`,
+    explanation: 'Reviews #28, #35, #41, #47.',
+    urdu_answer: 'Horizontal: قطاروں کی تقسیم (Range, Hash, List)؛ Vertical: کالمز کی تقسیم۔'
   },
   {
     exam_term: 'finalterm', term_group: 'july-aug-2026-finalterm', type: 'short', marks: 3, time_minutes: 3,
     source_refs: 'July-Aug 2026 #37, #41, #42, #45',
     stem: 'Write standard SQL commands for: (a) Creating an Accounts table (Account_ID INT PK, Account_Type VARCHAR NOT NULL); (b) Adding a City column to Person; (c) Deleting rows where username is "Ali".',
-    correct: `<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto"><code>-- (a) Create Accounts table
-CREATE TABLE Accounts (
-  Account_ID INT PRIMARY KEY,
-  Account_Type VARCHAR(50) NOT NULL
-);
-
--- (b) Add City column to Person table
+    correct: `<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto"><code>CREATE TABLE Accounts (Account_ID INT PRIMARY KEY, Account_Type VARCHAR(50) NOT NULL);
 ALTER TABLE Person ADD City VARCHAR(50);
-
--- (c) Delete row where username is 'Ali'
 DELETE FROM Users WHERE username = 'Ali';</code></pre>`,
-    explanation: 'Combined from #37 (PDF pp. 53-54), #41 (PDF p. 59), #42 (PDF p. 60), and #45 (PDF p. 66).',
-    urdu_answer: 'ٹیبل بنانے کے لیے CREATE TABLE، نیا کالم شامل کرنے کے لیے ALTER TABLE ... ADD، اور ریکارڈ حذف کرنے کے لیے DELETE FROM ... WHERE استعمال ہوتا ہے۔'
+    explanation: 'Reviews #37, #41, #42, #45.',
+    urdu_answer: 'CREATE TABLE، ALTER TABLE ADD، اور DELETE FROM ... WHERE کمانڈز۔'
   },
   {
     exam_term: 'finalterm', term_group: 'july-aug-2026-finalterm', type: 'short', marks: 3, time_minutes: 3,
     source_refs: 'July-Aug 2026 #35, #45, #49',
     stem: 'List the three classifications of Database Indexes and the three types of SQL Views.',
-    correct: `<p><strong>1. Three Classifications of Indexes:</strong></p>
-<ol class="list-decimal pl-5">
-  <li><strong>Primary Index:</strong> Built on the ordering key field (unique primary key) of a sequentially ordered file.</li>
-  <li><strong>Clustering Index:</strong> Built on a non-key ordering field where records with the same value are grouped physically together.</li>
-  <li><strong>Secondary Index:</strong> Built on a non-ordering field (unique or non-unique) to accelerate additional search paths.</li>
-</ol>
-<p><strong>2. Three Types of Views:</strong></p>
-<ol class="list-decimal pl-5">
-  <li><strong>Dynamic (Virtual) Views:</strong> Computed on demand from base tables; store only the SELECT definition.</li>
-  <li><strong>Materialized Views:</strong> Physically store query results for fast reads and refresh periodically.</li>
-  <li><strong>Updatable vs. Read-Only Views:</strong> Simple single-table views without aggregates allow updates; complex join/aggregate views are read-only.</li>
-</ol>`,
-    explanation: 'Reported in #28, #35 (PDF p. 51), #45 (PDF p. 66), and #49 (PDF p. 68).',
-    urdu_answer: 'انڈیکس کی تین اقسام: Primary، Clustering اور Secondary index۔ ویوز کی تین اقسام: Dynamic (Virtual)، Materialized اور Updatable/Read-only views۔'
+    correct: `<ul>
+  <li><strong>3 Index Classifications:</strong> Primary Index, Clustering Index, Secondary Index.</li>
+  <li><strong>3 View Types:</strong> Dynamic (Virtual) Views, Materialized Views, Updatable / Read-Only Views.</li>
+</ul>`,
+    explanation: 'Reviews #28, #35, #45, #49.',
+    urdu_answer: 'انڈیکس: Primary, Clustering, Secondary۔ ویوز: Dynamic, Materialized, Updatable/Read-only۔'
   },
   {
     exam_term: 'finalterm', term_group: 'july-aug-2026-finalterm', type: 'short', marks: 3, time_minutes: 3,
     source_refs: 'July-Aug 2026 #38, #40, #45',
     stem: 'What problems occur during Concurrent Transaction Execution? Name the two main types of Locks and what maintains them.',
-    correct: `<p><strong>1. Three Concurrency Problems:</strong></p>
-<ul>
-  <li><strong>Lost Update:</strong> Two transactions read and update the same item; the second overwrites the first.</li>
-  <li><strong>Dirty Read (Uncommitted Dependency):</strong> One transaction reads uncommitted data from another transaction that later rolls back.</li>
-  <li><strong>Inconsistent Analysis:</strong> A transaction reading aggregate values sees partial updates made by a concurrent transaction.</li>
-</ul>
-<p><strong>2. Lock Management &amp; Types:</strong> Maintained by the <strong>Lock Manager</strong>. Two main lock modes are <strong>Shared Lock (S-Lock / Read Lock)</strong> and <strong>Exclusive Lock (X-Lock / Write Lock)</strong>.</p>`,
-    explanation: 'Reported in #38 (PDF pp. 55-56), #40 (PDF p. 58), and #45 (PDF p. 66).',
-    urdu_answer: 'کنکرنٹ ٹرانزیکشنز میں Lost Update، Dirty Read اور Inconsistent Analysis کے مسائل آتے ہیں۔ Lock Manager دو طرح کے لاکس سنبھالتا ہے: Shared (پڑھنے کے لیے) اور Exclusive (لکھنے کے لیے)۔'
+    correct: `<ul>
+  <li><strong>Concurrency Problems:</strong> Lost Update, Dirty Read (Uncommitted Dependency), and Inconsistent Analysis.</li>
+  <li><strong>Lock Types &amp; Manager:</strong> <strong>Shared Lock (S)</strong> and <strong>Exclusive Lock (X)</strong>, maintained by the <strong>Lock Manager</strong>.</li>
+</ul>`,
+    explanation: 'Reviews #38, #40, #45.',
+    urdu_answer: 'مسائل: Lost Update, Dirty Read, Inconsistent Analysis۔ لاکس: Shared اور Exclusive (Lock Manager سنبھالتا ہے)۔'
   },
   {
     exam_term: 'finalterm', term_group: 'july-aug-2026-finalterm', type: 'short', marks: 3, time_minutes: 3,
     source_refs: 'July-Aug 2026 #49',
     stem: 'Given relation ORDER(orderID, customerId, customerName) with dependencies orderID -> customerId and customerId -> customerName, identify which attribute should be moved to a new table for 3NF and explain why.',
-    correct: `<p><strong>1. Transitive Dependency Violation:</strong></p>
-<p>Here <code>orderID</code> is the Primary Key. <code>orderID &rarr; customerId</code> and <code>customerId &rarr; customerName</code> creates a <strong>transitive dependency</strong> (a non-key attribute <code>customerName</code> depends on another non-key attribute <code>customerId</code>).</p>
-<p><strong>2. 3NF Decomposition:</strong> Move <strong><code>customerName</code></strong> (along with <code>customerId</code> as its key) into a separate <code>CUSTOMER</code> table:</p>
+    correct: `<p>Move <strong><code>customerName</code></strong> (with <code>customerId</code> as PK) to a new <code>CUSTOMER</code> table because <code>orderID &rarr; customerId &rarr; customerName</code> is a <strong>transitive dependency</strong>:</p>
 <ul>
-  <li><strong>ORDER</strong>(<u>orderID</u>, <em>customerId</em>)</li>
-  <li><strong>CUSTOMER</strong>(<u>customerId</u>, customerName)</li>
-</ul>
-<p>This eliminates update/insertion/deletion anomalies and satisfies 3NF.</p>`,
-    explanation: 'Directly asked in Review #49 (Beetu, CS403P, PDF p. 68).',
-    urdu_answer: 'اس ریلیشن میں customerName غیر کلیدی کالم customerId پر منحصر ہے (Transitive dependency)۔ 3NF کے لیے customerName کو customerId کے ساتھ نئے CUSTOMER ٹیبل میں منتقل کیا جائے گا۔'
+  <li><code>ORDER(<u>orderID</u>, <em>customerId</em>)</code></li>
+  <li><code>CUSTOMER(<u>customerId</u>, customerName)</code></li>
+</ul>`,
+    explanation: 'Review #49 (Beetu, PDF p. 68).',
+    urdu_answer: 'Transitive dependency ختم کرنے کے لیے customerName کو customerId کے ساتھ نئے CUSTOMER ٹیبل میں منتقل کیا جائے گا۔'
   },
   {
     exam_term: 'finalterm', term_group: 'july-aug-2026-finalterm', type: 'short', marks: 3, time_minutes: 3,
     source_refs: 'July-Aug 2026 #27, #37, #47',
     stem: 'List the four ACID properties of a transaction and name the two DBMS transaction termination commands.',
-    correct: `<p><strong>1. ACID Properties:</strong></p>
-<ul>
-  <li><strong>Atomicity:</strong> All operations of a transaction succeed together or none take effect.</li>
-  <li><strong>Consistency:</strong> A transaction moves the database from one valid state to another, preserving integrity constraints.</li>
-  <li><strong>Isolation:</strong> Concurrent transactions execute without interfering with each other's intermediate states.</li>
-  <li><strong>Durability:</strong> Once committed, changes persist permanently even after system crashes.</li>
-</ul>
-<p><strong>2. Transaction Termination Commands:</strong> <code>COMMIT</code> (normal successful completion) and <code>ROLLBACK</code> / <code>ABORT</code> (undo on failure).</p>`,
-    explanation: 'Reported in #27 (PDF pp. 6-12), #37 (PDF pp. 53-54), and #47 (PDF p. 63).',
-    urdu_answer: 'ACID خصوصیات: Atomicity، Consistency، Isolation اور Durability۔ ٹرانزیکشن ختم کرنے کی دو کمانڈز COMMIT اور ROLLBACK ہیں۔'
+    correct: `<ul>
+  <li><strong>ACID Properties:</strong> Atomicity, Consistency, Isolation, Durability.</li>
+  <li><strong>Termination Commands:</strong> <code>COMMIT</code> (save permanently) and <code>ROLLBACK</code> (undo changes).</li>
+</ul>`,
+    explanation: 'Reviews #27, #37, #47.',
+    urdu_answer: 'ACID: Atomicity, Consistency, Isolation, Durability۔ کمانڈز: COMMIT اور ROLLBACK۔'
   },
   {
     exam_term: 'finalterm', term_group: 'july-aug-2026-finalterm', type: 'short', marks: 3, time_minutes: 3,
     source_refs: 'July-Aug 2026 #44',
     stem: 'Briefly compare RAM, SRAM, DRAM, and WORM as Physical Storage Media in database systems.',
     correct: `<ul>
-  <li><strong>RAM (Random Access Memory):</strong> Fast, volatile primary memory holding active DBMS buffers and query workspace.</li>
-  <li><strong>SRAM (Static RAM):</strong> Uses flip-flops, requires no refresh, ultra-fast and expensive (used in CPU Cache).</li>
-  <li><strong>DRAM (Dynamic RAM):</strong> Uses capacitors requiring periodic refresh; denser and cheaper (used as Main Memory).</li>
-  <li><strong>WORM (Write-Once, Read-Many):</strong> Non-volatile optical archival medium; data written once cannot be erased or modified.</li>
+  <li><strong>RAM:</strong> Fast, volatile primary memory.</li>
+  <li><strong>SRAM:</strong> Flip-flop based, no refresh, ultra-fast (CPU cache).</li>
+  <li><strong>DRAM:</strong> Capacitor based, needs refresh, main memory.</li>
+  <li><strong>WORM:</strong> Write-Once, Read-Many optical archival storage.</li>
 </ul>`,
-    explanation: 'Reported in #44 (Glow worm, PDF p. 65).',
-    urdu_answer: 'RAM تیز مگر عارضی میموری ہے؛ SRAM ریفریش کے بغیر انتہائی تیز کیش میموری ہے؛ DRAM مین میموری میں استعمال ہوتی ہے؛ اور WORM پر ڈیٹا صرف ایک بار لکھا جا سکتا ہے۔'
+    explanation: 'Review #44 (PDF p. 65).',
+    urdu_answer: 'RAM: عارضی میموری؛ SRAM: تیز کیش میموری؛ DRAM: مین میموری؛ WORM: ایک بار لکھنے والی آپٹیکل سٹوریج۔'
   },
   {
     exam_term: 'finalterm', term_group: 'july-aug-2026-finalterm', type: 'short', marks: 3, time_minutes: 3,
     source_refs: 'July-Aug 2026 #30, #44',
     stem: 'Explain Deadlock in concurrent transactions and name two Deadlock Prevention strategies.',
-    correct: `<p><strong>Deadlock:</strong> A standstill state where two or more transactions wait indefinitely for each other to release locks (e.g., T1 holds Lock A and waits for B; T2 holds Lock B and waits for A).</p>
-<p><strong>Deadlock Prevention Strategies (Timestamp-based):</strong></p>
-<ul>
-  <li><strong>Wait-Die (Non-preemptive):</strong> An older transaction waits for a younger one, while a younger transaction requesting a lock held by an older one aborts ("dies") and restarts.</li>
-  <li><strong>Wound-Wait (Preemptive):</strong> An older transaction forces a younger one to abort ("wounds" it) and release its lock; a younger transaction waits for an older one.</li>
-</ul>`,
-    explanation: 'Reported in #30 (PDF p. 15) and #44 (PDF p. 65).',
-    urdu_answer: 'Deadlock اس وقت آتا ہے جب دو ٹرانزیکشنز ایک دوسرے کے لاک کھلنے کا لامتناہی انتظار کریں۔ اس سے بچاؤ کے طریقے Wait-Die اور Wound-Wait ہیں۔'
+    correct: `<p><strong>Deadlock:</strong> Two or more transactions wait indefinitely for each other to release locks.</p>
+<p><strong>Prevention Strategies:</strong> <strong>Wait-Die</strong> (older waits, younger aborts) and <strong>Wound-Wait</strong> (older aborts younger, younger waits).</p>`,
+    explanation: 'Reviews #30, #44.',
+    urdu_answer: 'Deadlock: ٹرانزیکشنز کا ایک دوسرے کے لاک کا لامتناہی انتظار۔ بچاؤ: Wait-Die اور Wound-Wait۔'
   },
 
   // ═══ FINALTERM LONG QUESTIONS (5) ══════════════════════════════════════════
@@ -1247,95 +1165,65 @@ DELETE FROM Users WHERE username = 'Ali';</code></pre>`,
     exam_term: 'finalterm', term_group: 'july-aug-2026-finalterm', type: 'long', marks: 5, time_minutes: 5,
     source_refs: 'July-Aug 2026 #27, #39, #40, #41, #48, #53',
     stem: 'Explain the Normalization progression from 1NF to 2NF to 3NF with an example Teacher/Course table, stating clearly what dependencies are removed at each step.',
-    correct: `<p><strong>Example Unnormalized / 1NF Table:</strong> <code>TeacherAssign(<u>TeacherID</u>, <u>CourseID</u>, TeacherName, Dept, CourseTitle)</code></p>
-<ol class="list-decimal pl-5 space-y-2">
-  <li><strong>First Normal Form (1NF):</strong> Eliminate repeating groups and ensure every cell holds a single atomic value with a defined Primary Key (<code>{TeacherID, CourseID}</code>).</li>
-  <li><strong>Second Normal Form (2NF &mdash; Remove Partial Dependencies):</strong> Every non-key attribute must depend on the <em>entire</em> composite key, not just part of it.
-    <ul>
-      <li><code>TeacherName, Dept</code> depend only on <code>TeacherID</code> (partial dependency).</li>
-      <li><code>CourseTitle</code> depends only on <code>CourseID</code> (partial dependency).</li>
-      <li><strong>2NF Tables:</strong> <code>TEACHER(<u>TeacherID</u>, TeacherName, Dept)</code>, <code>COURSE(<u>CourseID</u>, CourseTitle)</code>, <code>TEACHING(<u>TeacherID</u>, <u>CourseID</u>)</code>.</li>
-    </ul>
-  </li>
-  <li><strong>Third Normal Form (3NF &mdash; Remove Transitive Dependencies):</strong> No non-key attribute may depend on another non-key attribute (e.g., if <code>Dept &rarr; DeptHead</code> existed in TEACHER, move <code>(<u>Dept</u>, DeptHead)</code> into a separate <code>DEPARTMENT</code> table).</li>
+    correct: `<p><em>Example:</em> <code>TeacherAssign(<u>TeacherID</u>, <u>CourseID</u>, TeacherName, Dept, CourseTitle)</code></p>
+<ol class="list-decimal pl-5">
+  <li><strong>1NF:</strong> Atomic values, no repeating groups, composite PK <code>{TeacherID, CourseID}</code>.</li>
+  <li><strong>2NF (Remove Partial Dependencies):</strong> Split into <code>TEACHER(<u>TeacherID</u>, TeacherName, Dept)</code>, <code>COURSE(<u>CourseID</u>, CourseTitle)</code>, <code>TEACHING(<u>TeacherID</u>, <u>CourseID</u>)</code>.</li>
+  <li><strong>3NF (Remove Transitive Dependencies):</strong> Remove non-key &rarr; non-key dependencies (e.g., if <code>Dept &rarr; DeptHead</code>, move to <code>DEPARTMENT(<u>Dept</u>, DeptHead)</code>).</li>
 </ol>`,
-    explanation: 'Combined from #27, #39 (Teacher table 2NF), #40 (2NF & 3NF), #41 (1NF), #48, and #53.',
-    urdu_answer: '1NF میں ڈپلیکیٹ یا ملٹی ویلیوڈ گروپس ختم کیے جاتے ہیں، 2NF میں Partial dependency (جزوی انحصار) ختم کر کے الگ ٹیبلز بنائے جاتے ہیں، اور 3NF میں Transitive dependency ختم کی جاتی ہے۔'
+    explanation: 'Reviews #27, #39, #40, #41, #48, #53.',
+    urdu_answer: '1NF: ایٹمی قدریں؛ 2NF: Partial dependency ختم؛ 3NF: Transitive dependency ختم۔'
   },
   {
     exam_term: 'finalterm', term_group: 'july-aug-2026-finalterm', type: 'long', marks: 5, time_minutes: 5,
     source_refs: 'July-Aug 2026 #27, #38, #40, #41, #42, #47',
     stem: 'Write SQL queries for these real Final-Term review scenarios: (a) Display employee names starting with "A" in UPPERCASE, LOWERCASE, and LENGTH; (b) Find students whose total marks exceed the class average; (c) Create Customer_List view showing CST_ID in ascending order for Gujranwala.',
-    correct: `<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto"><code>-- (a) String functions &amp; pattern matching (Reviews #27, #40, #47)
-SELECT UPPER(EmpName) AS UpperName,
-       LOWER(EmpName) AS LowerName,
-       LENGTH(EmpName) AS NameLength
-FROM Employee
-WHERE EmpName LIKE 'A%';
+    correct: `<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto"><code>-- (a)
+SELECT UPPER(EmpName), LOWER(EmpName), LENGTH(EmpName)
+FROM Employee WHERE EmpName LIKE 'A%';
 
--- (b) Students with marks higher than class average (Review #38)
-SELECT SID, Sname, TotalMarks
-FROM Student
+-- (b)
+SELECT SID, Sname, TotalMarks FROM Student
 WHERE TotalMarks &gt; (SELECT AVG(TotalMarks) FROM Student);
 
--- (c) View for Gujranwala customers ordered by CST_ID ASC (Review #41)
+-- (c)
 CREATE VIEW Customer_List AS
-SELECT CST_ID
-FROM Customer
-WHERE City = 'Gujranwala'
-ORDER BY CST_ID ASC;</code></pre>`,
-    explanation: 'Directly compiled from Final-Term Reviews #27, #38, #40, #41, #42, and #47.',
-    urdu_answer: 'UPPER/LOWER/LENGTH سٹرنگ فنکشنز ہیں، LIKE \'A%\' سے A سے شروع ہونے والے نام فلٹر ہوتے ہیں، اور سب کیوری (SELECT AVG(...)) سے اوسط سے زیادہ نمبر والے طلباء نکالے جاتے ہیں۔'
+SELECT CST_ID FROM Customer WHERE City = 'Gujranwala' ORDER BY CST_ID ASC;</code></pre>`,
+    explanation: 'Reviews #27, #38, #40, #41, #42, #47.',
+    urdu_answer: 'UPPER/LOWER/LENGTH سٹرنگ فنکشنز، AVG سب کیوری، اور CREATE VIEW ... ORDER BY ASC۔'
   },
   {
     exam_term: 'finalterm', term_group: 'july-aug-2026-finalterm', type: 'long', marks: 5, time_minutes: 5,
     source_refs: 'July-Aug 2026 #35, #39, #41, #45',
     stem: 'Differentiate between Clustered and Non-Clustered Indexes with an example, and write SQL to create: (a) a single index on TeacherID, and (b) a composite index on ClassID and TeacherID.',
-    correct: `<table class="border border-slate-300 w-full text-xs text-left mb-3">
-  <thead class="bg-slate-100">
-    <tr><th class="p-2 border">Feature</th><th class="p-2 border">Clustered Index</th><th class="p-2 border">Non-Clustered Index</th></tr>
-  </thead>
-  <tbody>
-    <tr><td class="p-2 border font-bold">Physical Order</td><td class="p-2 border">Sorts and stores data rows physically in key order on disk.</td><td class="p-2 border">Maintains a separate structure with pointers (RIDs) to actual rows.</td></tr>
-    <tr><td class="p-2 border font-bold">Count per Table</td><td class="p-2 border">Only <strong>1</strong> per table.</td><td class="p-2 border">Multiple allowed per table.</td></tr>
-    <tr><td class="p-2 border font-bold">Example</td><td class="p-2 border">Primary Key index on <code>Teacher(TeacherID)</code>.</td><td class="p-2 border">Index on <code>Teacher(Email)</code> or <code>(ClassID, TeacherID)</code>.</td></tr>
-  </tbody>
-</table>
-<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto"><code>-- (a) Single index on TeacherID
-CREATE INDEX idx_teacher_id ON Teacher(TeacherID);
-
--- (b) Composite index on ClassID and TeacherID
+    correct: `<ul>
+  <li><strong>Clustered Index:</strong> Physically sorts data rows on disk (max <strong>1</strong> per table; e.g., PK on <code>Teacher(TeacherID)</code>).</li>
+  <li><strong>Non-Clustered Index:</strong> Separate index structure with row pointers (multiple allowed; e.g., index on <code>Email</code>).</li>
+</ul>
+<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto"><code>CREATE INDEX idx_teacher_id ON Teacher(TeacherID);
 CREATE INDEX idx_class_teacher ON Class(ClassID, TeacherID);</code></pre>`,
-    explanation: 'Reported in #35 (PDF p. 51), #39 (Muhammad Asif, PDF p. 57), and #45.',
-    urdu_answer: 'Clustered index ڈیٹا کی قطاروں کو ڈسک پر ترتیب دیتا ہے (فی ٹیبل صرف ایک)، جبکہ Non-clustered index الگ ڈھانچے میں پوائنٹرز رکھتا ہے۔'
+    explanation: 'Reviews #35, #39, #45.',
+    urdu_answer: 'Clustered ڈیٹا کو ڈسک پر ترتیب دیتا ہے (صرف 1)؛ Non-clustered الگ پوائنٹرز رکھتا ہے۔'
   },
   {
     exam_term: 'finalterm', term_group: 'july-aug-2026-finalterm', type: 'long', marks: 5, time_minutes: 5,
     source_refs: 'July-Aug 2026 #34, #43, #48, #53',
     stem: 'Design a Supertype/Subtype hierarchy for (Person -> Student, Teacher, Doctor) and (Shape -> Circle, Triangle, Square), and outline a Context-Level DFD for an Online Shopping System (Customer, Cashier, Manager).',
-    correct: `<p><strong>1. Supertype / Subtype Hierarchies:</strong></p>
-<ul>
-  <li><strong>Person (Supertype):</strong> Common attributes (<em>Person_ID, Name, CNIC, Phone</em>) &rarr; Subtypes: <strong>Student</strong> (Roll_No, CGPA), <strong>Teacher</strong> (Designation, Salary), <strong>Doctor</strong> (PMDC_No, Specialization). Overlap applies if a Doctor can also be a Teacher.</li>
-  <li><strong>Shape (Supertype):</strong> Common attributes (<em>Shape_ID, Color, X, Y</em>) &rarr; Disjoint Subtypes: <strong>Circle</strong> (Radius), <strong>Triangle</strong> (Base, Height), <strong>Square</strong> (Side_Length).</li>
-</ul>
-<p><strong>2. Online Shopping Context-Level DFD:</strong></p>
-<ul>
-  <li><em>Customer</em> &rarr; (Order Request, Payment Details) &rarr; <strong>[0. Online Shopping System]</strong> &rarr; (Invoice, Order Status) &rarr; <em>Customer</em></li>
-  <li><em>Cashier</em> &harr; (Payment Verification / Receipt Confirmation) &harr; <strong>[0. Online Shopping System]</strong></li>
-  <li><em>Manager</em> &larr; (Sales &amp; Inventory Reports) &larr; <strong>[0. Online Shopping System]</strong> &larr; (Catalog / Price Updates) &larr; <em>Manager</em></li>
+    correct: `<ul>
+  <li><strong>Person Hierarchy:</strong> <em>Person(Person_ID, Name, CNIC)</em> &rarr; Subtypes: <em>Student(Roll_No)</em>, <em>Teacher(Salary)</em>, <em>Doctor(PMDC_No)</em>.</li>
+  <li><strong>Shape Hierarchy:</strong> <em>Shape(Shape_ID, Color)</em> &rarr; Disjoint Subtypes: <em>Circle(Radius)</em>, <em>Triangle(Base, Height)</em>, <em>Square(Side)</em>.</li>
+  <li><strong>Online Shopping Context DFD:</strong> <em>Customer</em> (Order/Invoice), <em>Cashier</em> (Payment/Receipt), and <em>Manager</em> (Catalog/Reports) all interact with central <strong>[0. Online Shopping System]</strong>.</li>
 </ul>`,
-    explanation: 'Reported in #34 (PDF p. 50), #43 (PDF p. 61), #48 (PDF p. 67), and #53 (PDF pp. 72-73).',
-    urdu_answer: 'Person سپر ٹائپ میں مشترکہ ایٹریبیوٹس (Name, CNIC) اور Student/Teacher/Doctor میں مخصوص ایٹریبیوٹس آتے ہیں۔ Online Shopping Context DFD میں Customer، Cashier اور Manager بیرونی اینٹیٹیز ہیں۔'
+    explanation: 'Reviews #34, #43, #48, #53.',
+    urdu_answer: 'Person سپر ٹائپ (Student, Teacher, Doctor)، Shape سپر ٹائپ (Circle, Triangle, Square)، اور Online Shopping Context DFD میں Customer, Cashier, Manager۔'
   },
   {
     exam_term: 'finalterm', term_group: 'july-aug-2026-finalterm', type: 'long', marks: 5, time_minutes: 5,
     source_refs: 'July-Aug 2026 #39, #45',
     stem: 'Write SQL statements to: (a) Create database TESTDB; (b) Create table FacultyProject (Proj_ID INT PK, Title VARCHAR(100) NOT NULL, Lead_ID INT, Budget DECIMAL(10,2)); and (c) Insert two sample rows into FacultyProject.',
-    correct: `<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto"><code>-- (a) Create Database
-CREATE DATABASE TESTDB;
+    correct: `<pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto"><code>CREATE DATABASE TESTDB;
 USE TESTDB;
 
--- (b) Create FacultyProject Table
 CREATE TABLE FacultyProject (
   Proj_ID INT PRIMARY KEY,
   Title VARCHAR(100) NOT NULL,
@@ -1343,13 +1231,11 @@ CREATE TABLE FacultyProject (
   Budget DECIMAL(10, 2)
 );
 
--- (c) Insert Sample Records
 INSERT INTO FacultyProject (Proj_ID, Title, Lead_ID, Budget)
-VALUES
-  (101, 'AI Exam Analytics', 12, 250000.00),
-  (102, 'Distributed DB Lab', 15, 180000.00);</code></pre>`,
-    explanation: 'Directly compiled from #39 (Muhammad Asif, PDF p. 57) and #45 (Tooba Bashir, PDF p. 66).',
-    urdu_answer: 'CREATE DATABASE سے نیا ڈیٹابیس، CREATE TABLE سے پرائمری کی اور ڈیٹا ٹائپس سمیت ٹیبل، اور INSERT INTO سے ریکارڈز داخل کیے جاتے ہیں۔'
+VALUES (101, 'AI Exam Analytics', 12, 250000.00),
+       (102, 'Distributed DB Lab', 15, 180000.00);</code></pre>`,
+    explanation: 'Reviews #39, #45.',
+    urdu_answer: 'CREATE DATABASE، CREATE TABLE اور INSERT INTO کی SQL کمانڈز۔'
   }
 ];
 
