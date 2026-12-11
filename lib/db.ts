@@ -134,6 +134,34 @@ function initSchema(db: Database.Database) {
       updated_at TEXT DEFAULT (datetime('now')),
       UNIQUE(client_id, lecture_id)
     );
+    CREATE TABLE IF NOT EXISTS student_reviews (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      subject_id INTEGER NOT NULL REFERENCES subjects(id),
+      review_number INTEGER NOT NULL,
+      term_group TEXT NOT NULL,
+      exam_term TEXT NOT NULL,
+      course_variant TEXT DEFAULT 'CS403',
+      review_date TEXT,
+      reviewer_name TEXT,
+      pdf_pages TEXT,
+      difficulty TEXT,
+      summary_json TEXT NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS student_review_questions (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      subject_id INTEGER NOT NULL REFERENCES subjects(id),
+      exam_term TEXT NOT NULL,
+      term_group TEXT NOT NULL,
+      type TEXT NOT NULL CHECK(type IN ('mcq','short','long')),
+      stem TEXT NOT NULL,
+      options TEXT,
+      correct TEXT NOT NULL,
+      explanation TEXT,
+      urdu_answer TEXT,
+      source_refs TEXT,
+      marks INTEGER DEFAULT 1,
+      time_minutes INTEGER DEFAULT 1
+    );
   `);
 
   const cols = db.prepare('PRAGMA table_info(questions)').all() as { name: string }[];

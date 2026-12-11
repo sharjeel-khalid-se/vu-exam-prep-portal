@@ -274,6 +274,8 @@ export default function QuizClient({
   typeFilter,
   subjectCode,
   subjectName,
+  customApiUrl,
+  customHeaderLabel,
 }: {
   lectureId: string;
   lectureNumber?: number;
@@ -282,6 +284,8 @@ export default function QuizClient({
   typeFilter: string;
   subjectCode: string;
   subjectName: string;
+  customApiUrl?: string;
+  customHeaderLabel?: string;
 }) {
   const displayLectureNum = lectureNumber ?? lectureId;
   const [questions, setQuestions] = useState<Question[]>([]);
@@ -326,8 +330,11 @@ export default function QuizClient({
   const fetchQuestions = useCallback(async () => {
     setLoading(true);
     const typeParam = typeFilter === 'all' ? '' : `&type=${typeFilter}`;
+    const endpoint = customApiUrl
+      ? customApiUrl
+      : `/api/questions?lecture_id=${lectureId}&subject=${subjectSlug}&lecture_num=${displayLectureNum}${typeParam}`;
     try {
-      const res = await fetch(`/api/questions?lecture_id=${lectureId}&subject=${subjectSlug}&lecture_num=${displayLectureNum}${typeParam}`);
+      const res = await fetch(endpoint);
       const data = await res.json();
       const qs: Question[] = data.questions ?? [];
       setQuestions(qs);
@@ -345,7 +352,7 @@ export default function QuizClient({
       console.error('Failed to load questions:', err);
     }
     setLoading(false);
-  }, [lectureId, typeFilter]);
+  }, [lectureId, typeFilter, customApiUrl, subjectSlug, displayLectureNum]);
 
   useEffect(() => {
     fetchQuestions();
@@ -757,7 +764,7 @@ export default function QuizClient({
                   <span>Practice session completed</span>
                 </div>
                 <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-1">
-                  Lecture {displayLectureNum} Practice Results
+                  {customHeaderLabel ?? `Lecture ${displayLectureNum}`} Practice Results
                 </h1>
                 <p className="text-slate-600 text-sm leading-relaxed mt-2 max-w-xl">
                   {feedbackText}
@@ -1188,7 +1195,7 @@ export default function QuizClient({
         <div className="min-w-0 pr-1">
           <div className="text-[11px] sm:text-xs text-slate-400 font-medium truncate max-w-[130px] sm:max-w-none">{subjectCode} · {subjectName}</div>
           <div className="text-xs sm:text-sm font-bold text-white flex items-center gap-1.5 truncate">
-            <span>Lecture {displayLectureNum}</span>
+            <span>{customHeaderLabel ?? `Lecture ${displayLectureNum}`}</span>
             {lectureTitle && <span className="text-slate-400 font-normal hidden sm:inline truncate">— {lectureTitle}</span>}
           </div>
         </div>

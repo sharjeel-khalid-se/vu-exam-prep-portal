@@ -67,7 +67,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const isExamOrQuiz =
     pathname.startsWith('/quiz') ||
     pathname.startsWith('/exam') ||
-    pathname.startsWith('/study');
+    pathname.startsWith('/study') ||
+    pathname.startsWith('/reviews-practice');
 
   // Full-screen dedicated exam mode: Focus view without website chrome
   if (isExamOrQuiz) {

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
   Clock, BookOpen, ArrowRight, FileText, Edit3,
-  Layers, Info, ShieldCheck, CheckCircle2, ChevronRight, Home, HelpCircle, GraduationCap
+  Layers, Info, ShieldCheck, CheckCircle2, ChevronRight, Home, HelpCircle, GraduationCap, MessageSquareText
 } from 'lucide-react';
 import { queryOne, queryAll } from '@/lib/db';
 
@@ -21,7 +21,15 @@ interface Subject {
   description: string;
 }
 
-async function getSubjectData(slug: string): Promise<{ subject: Subject; lectures: Lecture[] } | null> {
+interface ReviewStats {
+  reviewCount: number;
+  midtermReviewCount: number;
+  finaltermReviewCount: number;
+  midtermQCount: number;
+  finaltermQCount: number;
+}
+
+async function getSubjectData(slug: string): Promise<{ subject: Subject; lectures: Lecture[]; reviewStats: ReviewStats } | null> {
   try {
     const subject = await queryOne<Subject>('SELECT * FROM subjects WHERE slug = ?', [slug]);
     if (!subject) return null;
@@ -32,7 +40,43 @@ async function getSubjectData(slug: string): Promise<{ subject: Subject; lecture
       WHERE l.subject_id = ?
       ORDER BY l.number
     `, [subject.id]);
-    return { subject, lectures };
+
+    let reviewStats: ReviewStats = {
+      reviewCount: 0,
+      midtermReviewCount: 0,
+      finaltermReviewCount: 0,
+      midtermQCount: 0,
+      finaltermQCount: 0,
+    };
+
+    try {
+      const rCounts = await queryOne<{ total: number; mid: number; fin: number }>(
+        `SELECT
+           COUNT(*) as total,
+           SUM(CASE WHEN exam_term = 'midterm' THEN 1 ELSE 0 END) as mid,
+           SUM(CASE WHEN exam_term = 'finalterm' THEN 1 ELSE 0 END) as fin
+         FROM student_reviews WHERE subject_id = ?`,
+        [subject.id]
+      );
+      const qCounts = await queryOne<{ mid: number; fin: number }>(
+        `SELECT
+           SUM(CASE WHEN exam_term = 'midterm' THEN 1 ELSE 0 END) as mid,
+           SUM(CASE WHEN exam_term = 'finalterm' THEN 1 ELSE 0 END) as fin
+         FROM student_review_questions WHERE subject_id = ?`,
+        [subject.id]
+      );
+      reviewStats = {
+        reviewCount: Number(rCounts?.total ?? 0),
+        midtermReviewCount: Number(rCounts?.mid ?? 0),
+        finaltermReviewCount: Number(rCounts?.fin ?? 0),
+        midtermQCount: Number(qCounts?.mid ?? 0),
+        finaltermQCount: Number(qCounts?.fin ?? 0),
+      };
+    } catch {
+      // Tables may not exist yet on empty environments
+    }
+
+    return { subject, lectures, reviewStats };
   } catch {
     return null;
   }
@@ -42,7 +86,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const data = await getSubjectData(slug);
   if (!data) notFound();
-  const { subject, lectures } = data;
+  const { subject, lectures, reviewStats } = data;
 
   const isSta301 = subject.slug === 'sta301';
   const isCs403 = subject.slug === 'cs403';
@@ -423,6 +467,146 @@ export default async function SubjectPage({ params }: { params: Promise<{ slug: 
           </div>
         </div>
       </section>
+
+      {/* ─── Current Paper Student Reviews (Separate from Past Papers) ─── */}
+      {reviewStats.reviewCount > 0 && (
+        <section className="space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full mb-1.5">
+                <MessageSquareText className="w-3.5 h-3.5" />
+                <span>Separate Section &bull; Not Past Papers</span>
+              </div>
+              <h2 className="text-xl font-bold text-slate-900 tracking-tight">
+                Current Paper Student Reviews (2026)
+              </h2>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Practice and learn directly from {reviewStats.reviewCount} real student exam reviews (June 2026, Fall 2026, &amp; July&ndash;Aug 2026) with {reviewStats.midtermQCount + reviewStats.finaltermQCount} newly created questions.
+              </p>
+            </div>
+            <Link
+              href={`/subjects/${subject.slug}/student-reviews`}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs shadow-xs transition-colors shrink-0"
+            >
+              <MessageSquareText className="w-4 h-4" />
+              <span>Browse All {reviewStats.reviewCount} Student Reviews</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Mid-Term Student Reviews Practice Card */}
+            <div className="bg-white rounded-3xl border border-teal-200/90 p-6 shadow-xs flex flex-col justify-between space-y-4">
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="bg-teal-600 text-white font-extrabold px-3 py-1 rounded-lg text-xs">
+                    Mid-Term Student Reviews
+                  </span>
+                  <span className="text-xs font-semibold text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-md">
+                    {reviewStats.midtermReviewCount} Reviews &bull; {reviewStats.midtermQCount} Qs
+                  </span>
+                </div>
+                <h3 className="text-base font-bold text-slate-900 pt-1">
+                  June 2026 &amp; Fall 2026 Mid-Term Practice
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Covers ERD constraints (overlap/disjoint), attributes, cardinality, DFD levels, Cross Reference Matrix, 3-level architecture, and Relational Algebra (Union, Cartesian Product, Joins).
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-100 text-[11px] font-bold">
+                <Link
+                  href={`/reviews-practice/${subject.slug}?term=midterm&type=mcq`}
+                  className="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-teal-50 hover:border-teal-300 text-slate-800 text-center transition-colors"
+                >
+                  MCQs
+                </Link>
+                <Link
+                  href={`/reviews-practice/${subject.slug}?term=midterm&type=short`}
+                  className="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-teal-50 hover:border-teal-300 text-slate-800 text-center transition-colors"
+                >
+                  Short (3m)
+                </Link>
+                <Link
+                  href={`/reviews-practice/${subject.slug}?term=midterm&type=long`}
+                  className="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-teal-50 hover:border-teal-300 text-slate-800 text-center transition-colors"
+                >
+                  Long (5m)
+                </Link>
+                <Link
+                  href={`/reviews-practice/${subject.slug}?mode=qa&term=midterm`}
+                  className="p-2.5 rounded-xl border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-center transition-colors"
+                >
+                  Q&amp;A Study
+                </Link>
+              </div>
+
+              <Link
+                href={`/reviews-practice/${subject.slug}?term=midterm&type=all`}
+                className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-teal-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors"
+              >
+                <span>Start Mid-Term Reviews Practice</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            {/* Final-Term Student Reviews Practice Card */}
+            <div className="bg-white rounded-3xl border border-amber-200/90 p-6 shadow-xs flex flex-col justify-between space-y-4">
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="bg-amber-600 text-white font-extrabold px-3 py-1 rounded-lg text-xs">
+                    Final-Term Student Reviews
+                  </span>
+                  <span className="text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-md">
+                    {reviewStats.finaltermReviewCount} Reviews &bull; {reviewStats.finaltermQCount} Qs
+                  </span>
+                </div>
+                <h3 className="text-base font-bold text-slate-900 pt-1">
+                  July&ndash;August 2026 Final-Term Practice
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Covers SQL DDL/DML, Views, Indexes (Clustered vs Non-Clustered), 1NF/2NF/3NF Normalization, Partitioning, ACID, 2PL Locking, Deadlock, RAID 1, and Physical Storage Media.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-100 text-[11px] font-bold">
+                <Link
+                  href={`/reviews-practice/${subject.slug}?term=finalterm&type=mcq`}
+                  className="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-300 text-slate-800 text-center transition-colors"
+                >
+                  MCQs
+                </Link>
+                <Link
+                  href={`/reviews-practice/${subject.slug}?term=finalterm&type=short`}
+                  className="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-300 text-slate-800 text-center transition-colors"
+                >
+                  Short (3m)
+                </Link>
+                <Link
+                  href={`/reviews-practice/${subject.slug}?term=finalterm&type=long`}
+                  className="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-300 text-slate-800 text-center transition-colors"
+                >
+                  Long (5m)
+                </Link>
+                <Link
+                  href={`/reviews-practice/${subject.slug}?mode=qa&term=finalterm`}
+                  className="p-2.5 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-900 text-center transition-colors"
+                >
+                  Q&amp;A Study
+                </Link>
+              </div>
+
+              <Link
+                href={`/reviews-practice/${subject.slug}?term=finalterm&type=all`}
+                className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-amber-600 text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors"
+              >
+                <span>Start Final-Term Reviews Practice</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ─── Lecture-by-Lecture Modular Practice ─── */}
       <section className="space-y-6">

@@ -126,6 +126,38 @@ async function sync() {
         UNIQUE(client_id, lecture_id)
       );
     `);
+    await turso.execute(`
+      CREATE TABLE IF NOT EXISTS student_reviews (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        subject_id INTEGER NOT NULL REFERENCES subjects(id),
+        review_number INTEGER NOT NULL,
+        term_group TEXT NOT NULL,
+        exam_term TEXT NOT NULL,
+        course_variant TEXT DEFAULT 'CS403',
+        review_date TEXT,
+        reviewer_name TEXT,
+        pdf_pages TEXT,
+        difficulty TEXT,
+        summary_json TEXT NOT NULL
+      );
+    `);
+    await turso.execute(`
+      CREATE TABLE IF NOT EXISTS student_review_questions (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        subject_id INTEGER NOT NULL REFERENCES subjects(id),
+        exam_term TEXT NOT NULL,
+        term_group TEXT NOT NULL,
+        type TEXT NOT NULL CHECK(type IN ('mcq','short','long')),
+        stem TEXT NOT NULL,
+        options TEXT,
+        correct TEXT NOT NULL,
+        explanation TEXT,
+        urdu_answer TEXT,
+        source_refs TEXT,
+        marks INTEGER DEFAULT 1,
+        time_minutes INTEGER DEFAULT 1
+      );
+    `);
   }, 'Initialize tables');
 
   console.log('Tables initialized in Turso.');
@@ -206,6 +238,39 @@ async function sync() {
       await withRetry(() => turso.batch(lessonStatements, 'write'), 'Sync lecture_lessons');
       console.log(`  Synced ${lessons.length} interactive lecture lessons.`);
     }
+  }
+
+  console.log('\nSyncing student reviews & review questions...');
+  const hasLocalReviews = localDb.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='student_reviews'").get();
+  if (hasLocalReviews) {
+    const reviews = localDb.prepare('SELECT * FROM student_reviews ORDER BY id').all();
+    await withRetry(() => turso.execute('DELETE FROM student_reviews'), 'Clear student_reviews');
+    for (let i = 0; i < reviews.length; i += 30) {
+      const chunk = reviews.slice(i, i + 30);
+      const stmts = chunk.map(r => ({
+        sql: `INSERT INTO student_reviews (id, subject_id, review_number, term_group, exam_term, course_variant, review_date, reviewer_name, pdf_pages, difficulty, summary_json)
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        args: [r.id, r.subject_id, r.review_number, r.term_group, r.exam_term, r.course_variant, r.review_date, r.reviewer_name, r.pdf_pages, r.difficulty, r.summary_json]
+      }));
+      await withRetry(() => turso.batch(stmts, 'write'), `Sync student_reviews chunk ${i + 1}`);
+    }
+    console.log(`  Synced ${reviews.length} student review entries.`);
+  }
+
+  const hasLocalRevQs = localDb.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='student_review_questions'").get();
+  if (hasLocalRevQs) {
+    const rqs = localDb.prepare('SELECT * FROM student_review_questions ORDER BY id').all();
+    await withRetry(() => turso.execute('DELETE FROM student_review_questions'), 'Clear student_review_questions');
+    for (let i = 0; i < rqs.length; i += 30) {
+      const chunk = rqs.slice(i, i + 30);
+      const stmts = chunk.map(q => ({
+        sql: `INSERT INTO student_review_questions (id, subject_id, exam_term, term_group, type, stem, options, correct, explanation, urdu_answer, source_refs, marks, time_minutes)
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        args: [q.id, q.subject_id, q.exam_term, q.term_group, q.type, q.stem, q.options, q.correct, q.explanation, q.urdu_answer, q.source_refs, q.marks ?? 1, q.time_minutes ?? 1]
+      }));
+      await withRetry(() => turso.batch(stmts, 'write'), `Sync student_review_questions chunk ${i + 1}`);
+    }
+    console.log(`  Synced ${rqs.length} student review questions.`);
   }
 
   console.log('\nVerifying Turso row counts...');
